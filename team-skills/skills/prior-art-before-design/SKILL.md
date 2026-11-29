@@ -13,7 +13,7 @@ adota-a e adapta-a; reinventar custa tempo e acrescenta defeitos.
 Esta Skill informa a preparação de uma recomendação. Não concede autorização para instalar,
 contratar, gastar nem criar contas; essas decisões continuam com quem as tem.
 
-**Evidência.** Um dia de coordenação de uma plataforma de agentes (2026-11): quatro
+**Evidência.** Dois dias de coordenação de uma plataforma de agentes (2026-11): cinco
 recomendações do coordenador mudaram depois de pesquisa ou de uma pergunta do dono. Ver
 [references/casos-2026-11.md](references/casos-2026-11.md).
 

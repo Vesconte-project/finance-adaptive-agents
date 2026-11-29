@@ -23,7 +23,9 @@ estação). Não são universais: confirma no teu ambiente e usa só os que corr
 - **`docker pull` no WSL com «error getting credentials»**: o `credsStore` aponta para o
   Docker Desktop do Windows. Para imagens públicas usa um `DOCKER_CONFIG` temporário com `{}`;
   não alteres a configuração do utilizador.
-- **Login OAuth de uma CLI no WSL**: o browser do Windows pode não alcançar o retorno em
-  `127.0.0.1` do WSL. Com a CLI à espera, reenvia de dentro do WSL o endereço de retorno que o
-  dono colar (código de uso único, expira depressa).
+- **Login OAuth de uma CLI no WSL** (só com o dono presente, que inicia o login e pede ajuda
+  para o retorno; nunca durante operação sem o dono, nunca com contas pessoais dele): o
+  browser do Windows pode não alcançar o retorno em `127.0.0.1` do WSL. Com a CLI à espera,
+  reenvia de dentro do WSL o endereço de retorno que o dono colar. O código é de uso único e
+  expira depressa: não o guardes, registes nem reencaminhes para outro sítio.
 - **«Não está instalado»** só depois de confirmar que uma imagem Docker já não resolve.
