@@ -100,6 +100,37 @@ executores existentes. O que muda entre eles é o perfil, não o mecanismo. Enqu
 interativos correrem com o UID do dono (ou no grupo `docker`), continuam cooperativos: o passo
 seguinte é corrê-los em contentor e, por fim, dar as credenciais a outro utilizador ou máquina.
 
+## Onde corre o agente: uma VM com Docker próprio
+
+Agentes que implementam precisam de Docker (testes com bases de dados descartáveis, `compose`).
+Dar-lhes o Docker do host é dar-lhes o host; tirar-lhes o Docker parte os testes dos
+projetos. A saída provada (2026-11) é uma **microVM por agente com Docker Engine próprio**
+(por exemplo Docker Sandboxes, `sbx`): os scripts dos projetos correm sem alterações e o
+agente não vê o disco nem o Docker do host.
+
+- **Credenciais por proxy, não por cópia.** Logins por subscrição (OAuth) rodam o token de
+  renovação: dois clientes com a mesma sessão invalidam-se. Copiar o ficheiro de sessão para
+  um contentor também põe o token ao alcance do agente. Preferir um proxy no host que injeta
+  a credencial e renova-a; a VM vê só um valor sentinela. Um login por máquina e por conta.
+- **Git sem o `.git` canónico.** Um worktree aponta para o `.git` do clone principal; montá-lo
+  com escrita deixa o agente plantar hooks ou configuração que correm no host. Dá à VM um
+  clone autónomo do commit (`--no-local`, sem template, hooks, config nem remotos) e recebe o
+  resultado por bundle validado pelo broker. O host não corre Git nem scripts nessa cópia.
+- **Retira ao agente as ferramentas de orquestração do harness.** Se o implementador na VM
+  conseguir pedir ao harness para lançar outro agente fora da VM, a VM deixa de servir.
+  Ferramentas de lançar e controlar agentes, merge e pedidos de segredos ficam fora; as de
+  trabalho vêm do broker, com o mandato da tarefa.
+- **Rede negada por omissão, recusas explícitas por cima das permissões dos kits.** Os kits
+  dos agentes trazem permissões implícitas (por exemplo o GitHub); recusa-as por sandbox e
+  revê a lista a cada versão. Um serviço do host só é alcançável com regra por porta.
+- **Limites e limpeza.** Fixa CPU e memória por VM e o número de VMs simultâneas para a
+  máquina; limpa só sandboxes e imagens com o teu prefixo.
+- A fronteira é o hipervisor: dentro da VM o agente pode ser root. Domínios largos na lista
+  de permitidos continuam a ser canais de exfiltração.
+
+O isolamento é uma escolha de modo, não uma obrigação: o dono pode manter chats sem sandbox
+para o seu próprio fluxo e usar a VM quando quer isolamento ou para agentes da pipeline.
+
 ## Ordem de implementação que funcionou
 
 Recomendação a partir de um caso, não sequência obrigatória.

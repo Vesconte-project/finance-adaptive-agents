@@ -110,15 +110,32 @@ ver o que os outros já fazem.
 ## 5.1 Pedidos vindos de outro agente
 
 Alguns agentes recusam começar quando o pedido não vem diretamente do dono, mesmo com a
-autorização citada e o registo indicado. Quando o ambiente for assim, avisa o dono ao lançar
-(«confirma no fio do agente»), ou usa uma conta que o dono autorizou e que não exige essa
-confirmação. Não tentes contornar a recusa com texto mais insistente.
+autorização citada e o registo indicado. Essa verificação é deliberada: não a contornes
+(nem com outra conta, nem com texto mais insistente). Avisa o dono ao lançar («confirma no
+fio do agente») e, enquanto esperas, passa a outro trabalho.
+
+Escreve o pedido sem pôr em dúvida uma autorização que já foi dada, mas mantém sempre uma
+saída estreita: se um passo for além dos limites declarados (produção, credenciais, dinheiro,
+trabalho de outros agentes) ou a autorização não for clara, o agente para e reporta.
 
 ## 5.2 Plataforma temporária
 
 Se o dono diz que a máquina é temporária, não instales nem extraias software em locais
 avulsos. Usa imagens de contentor e o repositório, documenta o que fica no host (caminhos,
 imagens, unidades, retenção de cópias) e como desinstalar sem perder cópias.
+
+Pensa além desta instalação: o que montas deve ser reproduzível noutra máquina (instalador
+idempotente, versões fixas, verificação, desinstalação), voltar sozinho depois de um
+reinício (unidades com arranque automático) e não deixar lixo (limpeza periódica só do que é
+teu, identificado por prefixo ou etiqueta).
+
+Pastas temporárias (`/tmp`, scratchpads) desaparecem num reinício. Relatórios de agentes
+que vais precisar depois vão para o registo do projeto ou para uma pasta de artefactos
+persistente, não para `/tmp`.
+
+Contas usadas pela infraestrutura de agentes são contas próprias (de pipeline), nunca as
+contas pessoais do dono nem entradas por «Sign in with GitHub» pessoal: enquanto os agentes
+partilham o utilizador do host, leem os tokens de sessão guardados em disco.
 
 ## 6. Agentes mortos e reservas presas
 
