@@ -144,6 +144,12 @@ independentemente executável que os reproduza.
 - Testes verdes de um helper cujas entradas, permissões ou respostas foram
   todas escritas pelo próprio autor do helper.
 
+Reproduzir a CI num contentor local também é uma prova com dimensões próprias. Dá falhas
+falsas quando o `.git` de um worktree aponta para fora do volume montado (o Git não encontra o
+repositório) ou quando os modos dos ficheiros do clone local diferem dos do checkout da CI (por
+exemplo por outro `umask`). Monta o diretório Git real e iguala os modos antes de tratar a
+falha como defeito do código.
+
 Estes sinais justificam investigar a fidelidade da prova; isoladamente, não
 estabelecem que o código ou a prova estejam errados.
 
