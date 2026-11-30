@@ -40,6 +40,11 @@ def test_canonical_skill_catalog_is_safe_and_portable():
 
     assert [(skill.id, skill.name, skill.state) for skill in catalog.skills] == [
         ("agent-authority-broker", "agent-authority-broker", "active"),
+        (
+            "agent-diagnostics-without-data-copies",
+            "agent-diagnostics-without-data-copies",
+            "active",
+        ),
         ("agent-operating-agreement", "agent-operating-agreement", "active"),
         (
             "availability-holds-from-provider-signals",
@@ -61,6 +66,7 @@ def test_canonical_skill_catalog_is_safe_and_portable():
             "active",
         ),
         ("codex-mcp-project-scope", "codex-mcp-project-scope", "active"),
+        ("compatibility-ordered-rollout", "compatibility-ordered-rollout", "active"),
         ("credential-source-cutovers", "credential-source-cutovers", "active"),
         ("deploy-outcome-visibility", "deploy-outcome-visibility", "active"),
         ("diagnose-host-failures", "diagnose-host-failures", "active"),
