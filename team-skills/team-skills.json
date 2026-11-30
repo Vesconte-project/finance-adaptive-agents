@@ -7,6 +7,9 @@
     "finance-production-release-channel"
   ],
   "organization_only_skill_ids": [
-    "finance-production-release-channel"
+    "finance-production-release-channel",
+    "vesconte-ui-builder",
+    "vesconte-ui-critic",
+    "vesconte-ui-writer"
   ]
 }
