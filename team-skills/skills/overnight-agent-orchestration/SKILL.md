@@ -96,6 +96,10 @@ ver o que os outros já fazem.
 - Segue a ordem de contas que o dono definiu; muda para a seguinte só com um sinal de
   esgotamento (limite de uso, créditos esgotados) e regista a hora. Os textos exatos variam
   por fornecedor; os observados estão nos casos.
+- **Uma conta esgotada fica fora até o dono dizer que voltou.** Regista o esgotamento no
+  registo durável e não lhe mandes trabalho novo nem relançamentos, mesmo de unidades que lá
+  começaram. Relançar numa conta que já se sabe esgotada gasta uma execução para receber o
+  mesmo erro. Não testes a conta "para ver se já voltou" com trabalho real.
 - Uma ligação ao fornecedor que fecha logo no arranque pode ser transitória: confirma que o
   agente não reservou nada nem escreveu, e relança uma vez na mesma conta antes de descer.
   Isto vem de um só caso; se repetir, trata como indisponível.
@@ -129,6 +133,12 @@ idempotente, versões fixas, verificação, desinstalação), voltar sozinho dep
 reinício (unidades com arranque automático) e não deixar lixo (limpeza periódica só do que é
 teu, identificado por prefixo ou etiqueta).
 
+Ferramentas que gravam estado global da máquina (CLIs de catálogo, de configuração, de
+registo de fontes) nunca correm a partir de um clone temporário ou scratch: podem registar
+esse diretório como fonte canónica e, quando ele desaparece, todas as chamadas seguintes
+falham. Corre-as a partir do repositório de produto ou do checkout que a própria ferramenta
+gere.
+
 Pastas temporárias (`/tmp`, scratchpads) desaparecem num reinício. Relatórios de agentes
 que vais precisar depois vão para o registo do projeto ou para uma pasta de artefactos
 persistente, não para `/tmp`.
@@ -152,6 +162,15 @@ Mantém atualizado, no registo do projeto, um resumo no topo e um diário por en
 dono pergunta o estado, responde em quatro partes: o que se fez (com PRs e SHAs), o que está a
 correr (com ligações), o que decidiste e porquê, e o que precisa dele, ordenado por urgência.
 Separa "integrado", "instalado localmente" e "provado de ponta a ponta": não são a mesma coisa.
+
+- **Merge não é instalação.** Depois do merge, reporta o estado da release a partir da
+  verificação de deploy do próprio sistema (recibo, check de release no commit integrado). Se
+  o coordenador não a consegue ler, diz "integrado; instalação não verificada" em vez de
+  deixar entender que já está a correr.
+- **Antes de dizer ao dono que algo "funciona"** ou que "os agentes já conseguem fazer X",
+  corre-o de ponta a ponta com a identidade e na máquina em que vai ser usado. Um helper com
+  testes verdes não está utilizável se as credenciais ou as máquinas de que depende ainda não
+  existem; nesse caso diz o que falta e quem o cria.
 
 ## Ferramentas que falham de forma previsível
 

@@ -13,8 +13,9 @@ restrict which jobs or identities can read the value. Existing authorisation app
 its scope; obtain it when missing before changing protected paths. Never put the URL in a
 repository, log, ticket, or chat.
 
-**Evidence scope.** One Healthchecks.io account, 2026-09, five checks. Confirm plan limits and
-current API behaviour for your account.
+**Evidence scope.** One Healthchecks.io account: five checks wired in 2026-09; an alert-noise
+investigation and new checks in 2026-11. Confirm plan limits and current API behaviour for your
+account.
 
 ## Two different kinds of check
 
@@ -65,6 +66,40 @@ current API behaviour for your account.
 - Signal completion as well as failure. A channel that only reports failures leaves the operator
   unable to tell "done" from "silently stuck".
 
+## Locate noise from the provider's history first
+
+When people complain about noisy or flapping alerts, find *which* check flips before changing
+any code. Reasoning from the code first pointed at the wrong check in the recorded case: the
+deploy check everyone suspected had 2 flips in two weeks, while two host-monitor checks with a
+1-minute period had more than 130 each.
+
+- A **read-only API key** is enough: list the checks (`GET /api/v3/checks/`) and, for each,
+  its state changes (`GET /api/v3/checks/<unique_key>/flips/`). With a read-only key the list
+  returns a `unique_key` instead of the UUID and ping URL. Count flips per check and per day.
+- A read-only key **cannot read ping bodies**: the pings endpoint needs the full-access key.
+  Decide whether the bodies are needed before asking for that key; flip counts and timing
+  usually locate the noisy check.
+- Keep the read-only key in the same kind of protected store as other credentials; it still
+  reveals check names, schedules and history.
+
+## Monitors that hold back transient observation failures
+
+A monitor that tolerates a few failed observations (API timeout, probe error) before alerting
+must, for each held-back cycle, send **neither `/fail` nor a success ping**. A success would
+clear a real DOWN that another cycle reported; a `/fail` alerts at once (see above).
+
+Silence is then measured by the check: the longest run of held-back cycles times the monitor
+interval must stay **below the check's period plus grace**. Otherwise the check goes down from
+silence before the monitor decides, and the hold-back threshold is meaningless. Test the
+boundary: N−1 held cycles stay green, the next real failure sends `/fail`, recovery sends
+success.
+
+## Creating checks
+
+Create checks through the Management API with the full-access key, writing the returned ping
+URL straight into the sender's protected configuration without printing it. Do not create a
+check in the dashboard and paste its URL into a chat or ticket to hand it over.
+
 ## Failure bodies
 
 A `/fail` ping can carry a diagnostic body. Build it from a whitelist of safe fields (component,
@@ -79,7 +114,7 @@ signal nobody reads is indistinguishable from no detector.
 
 ## Current references
 
-Checked 2026-10-20: [Pinging API](https://healthchecks.io/docs/http_api/),
+Checked 2026-10-20 (Management API endpoints for checks and flips used 2026-11): [Management API](https://healthchecks.io/docs/api/), [Pinging API](https://healthchecks.io/docs/http_api/),
 [check schedules](https://healthchecks.io/docs/configuring_checks/), and
 [reliability tips](https://healthchecks.io/docs/reliability_tips/). Self-hosted versions and
 account settings may differ; no account was accessed or configuration verified for this revision.

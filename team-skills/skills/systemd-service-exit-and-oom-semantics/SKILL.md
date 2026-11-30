@@ -1,6 +1,6 @@
 ---
 name: systemd-service-exit-and-oom-semantics
-description: Use when a systemd service that spawns job processes is stopped by an OOM kill, when choosing MemoryMax or OOMPolicy for such a worker, when adding an exit code that must not count as a failure to a unit and its callers, or when a later lookup of a transient systemd-run oneshot unit or its InvocationID fails. Not for writing ordinary units or for tuning application memory use.
+description: Use when a systemd service that spawns job processes is stopped by an OOM kill, when choosing MemoryMax or OOMPolicy for such a worker, when adding an exit code that must not count as a failure to a unit and its callers, or when a later lookup of a finished oneshot unit (transient or static) or its InvocationID fails. Not for writing ordinary units or for tuning application memory use.
 ---
 
 # systemd service exit and OOM semantics
@@ -83,6 +83,22 @@ created through the manager API (`systemd-run`); location alone does not establi
 Capture the `InvocationID` while the relevant execution is observable and verify only its
 journal (for example `journalctl _SYSTEMD_INVOCATION_ID=<captured-id>`), preserving evidence
 before cleanup. A missing or ambiguous ID means the lookup did not establish that invocation.
+
+**A static oneshot started by hand (observed on one host, 2026-11).** A static unit (no
+`[Install]` section) started directly, with no timer, job or dependent unit referencing it, was
+unloaded as soon as it finished: `systemctl show -p InvocationID --value <unit>` returned empty
+seconds later, and a verification step that depended on it refused. Prove such a run without
+the manager's state:
+
+- **Its own receipt.** The program writes a receipt file at the end of the run, including the
+  `INVOCATION_ID` environment variable that systemd sets for the process, the exit outcome and
+  the inputs that matter.
+- **The journal.** Find the run's entries by the trusted field, for example
+  `journalctl -u <unit> -o json --output-fields=_SYSTEMD_INVOCATION_ID,MESSAGE` and then
+  `journalctl _SYSTEMD_INVOCATION_ID=<id>`, and check that the ID matches the receipt. The
+  journal must still retain that period; confirm retention before relying on it.
+
+A receipt without a matching journal invocation, or the reverse, does not establish the run.
 
 For an authorised disposable oneshot probe, `RemainAfterExit=yes` can retain `active (exited)`
 after success; another `start` then does not rerun it until it is stopped. Validate that lifecycle
