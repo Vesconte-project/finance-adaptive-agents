@@ -28,9 +28,9 @@ Reader questions the builder wrote down (round 3):
 
 What made A work: every question is answered in the first viewport by a mark, not a
 sentence; the five numbers stay readable; the strip per dimension carries range, median and
-rank; nothing is highlighted until the reader points, focuses or pins; missing is "QAS —"
-with the accessible name "QAS no score" (the dash is an open inconsistency with the
-ticker-page rules; see the playbook's "Known inconsistencies").
+rank; nothing is highlighted until the reader points, focuses or pins; a missing score was
+shipped as "QAS —" and, after the founder chose the dashed mark (FV-19, 2026-12-01), is the
+`MissingValue` mark with "Not scored" in its name, its tip and on a tap.
 
 ## Locked ranking: an overlay, not a card
 

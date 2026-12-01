@@ -206,6 +206,8 @@ def test_canonical_skill_catalog_is_safe_and_portable():
     assert "Tune each theme separately" in ui_builder
     assert "never `<body>`" in ui_builder
     assert "**Privacy**: no public IP, city" in ui_builder
+    assert "**A missing value is the dashed mark with its reason**" in ui_builder
+    assert "**Dates are month first, in UTC, from `lib/format-date.ts` only**" in ui_builder
     for reference in ("encodings-and-contract-truth.md", "capture-and-checks.md"):
         assert reference in ui_builder
         assert (ui_skill_dir / "vesconte-ui-builder/references" / reference).is_file()
@@ -215,6 +217,8 @@ def test_canonical_skill_catalog_is_safe_and_portable():
     assert "**One term per thing**" in ui_writer
     assert '"OK", "Warning", "Problem", never "Positive" or "Negative"' in ui_writer
     assert (ui_skill_dir / "vesconte-ui-writer/references/shipped-2026-12-01.md").is_file()
+    assert "**One date format on the whole site, month first, in UTC**" in ui_writer
+    assert '"—" is never a value' in ui_writer
     ui_critic = flat(skills["vesconte-ui-critic"].skill_text)
     assert "**Information inventory**" in ui_critic
     assert "**and every earlier round the founder saw**" in ui_critic
@@ -240,6 +244,8 @@ def test_canonical_skill_catalog_is_safe_and_portable():
     assert "none ruled on individually" in ui_calibration
     assert "só notas se tiveres a prestar atençao" in ui_calibration
     assert "## Critic calls the founder tested" in ui_calibration
+    assert "o C é capaz de ser o melhor" in ui_calibration
+    assert "podes seguir com o A para deixarmos tudo igual" in ui_calibration
     ui_orchestrator = flat(skills["vesconte-ui-orchestrator"].skill_text)
     assert "## 3. Split units, one owner per shared thing" in ui_orchestrator
     assert "launch a new critic with fresh context" in ui_orchestrator
