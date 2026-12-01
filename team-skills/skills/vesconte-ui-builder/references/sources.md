@@ -29,6 +29,22 @@ are in the critic's calibration set (`vesconte-ui-critic/references/calibration.
 produced: questions before words, a lost visual is a regression, add PromptPanel variants
 instead of plain cards, locked previews use fake client-side placeholders.
 
+## Round 3 and integration (2026-12-01)
+
+Round 3 rebuilt the watchlist (two directions, then three fix rounds), drew the locked
+ranking as a PromptPanel overlay over a fake client-side picture, added the header menu
+backdrop, and redesigned alerts and `/account`. Independent critics blocked six times in
+round 3 (eight across rounds 2 and 3) before passing; their blocking and minor findings name
+the checks now in this Skill (missing drawn at 0, glyph with no key, figure/ground, sticky
+panels at 375 px, dark dim too strong, tone colours that read as advice, thresholds the
+contract does not send, a plan table that was not the gating code, focus lost after an
+action, IP and city in captures). The five units shipped together in
+finance-frontoffice PR #156. The founder: "está bastante bom … pronto para fazermos pr e
+metermos merge" (11:30), then after testing the merged site "testei e honestamente está muito
+fixe" (12:49). Worked examples: [encodings-and-contract-truth.md](encodings-and-contract-truth.md).
+Repo-side record: finance-frontoffice `docs/design/founder-verdicts.md` and
+`docs/design/playbook.md`.
+
 ## Rules and where they come from
 
 | Rule | Source |
@@ -53,6 +69,14 @@ instead of plain cards, locked previews use fake client-side placeholders.
 | Erase non-data ink, not data: cutting decoration must not cut information | Tufte, *The Visual Display of Quantitative Information* (2nd ed., 2001), data-ink ratio |
 | Access control enforced in the browser can be bypassed by editing page state; gated data never reaches an unentitled client | OWASP Top 10 2021 A01 *Broken Access Control*, https://owasp.org/Top10/A01_2021-Broken_Access_Control/ |
 | Look at the rendered page; one batched look, one fix batch, one confirming look | impeccable; nutlope/hallmark; Anthropic, *Harness design for long-running application development*, https://www.anthropic.com/engineering/harness-design-long-running-apps |
+| Chart legibility: a key for every glyph, missing off the scale, nothing lit on load, fixed number baseline, figure/ground | Round-3 watchlist critiques A1–A3, B1–B3 (2026-12-01); missing ≠ 0 from raphaelsalaja `states` |
+| Four PromptPanel surfaces (dialog, page, inline band, overlay); 404 is `error` | finance-frontoffice `docs/design/design-system.md` "States" after PR #156; navigation critique 2026-12-01 |
+| Leak test with canaries and a positive control; request log at the proxy | States-overlay critique 2026-12-01; OWASP A01 above |
+| Show only what the contract serves; tone in the contract's words, no green/red advice; no inferred thresholds | Alerts critique 2026-12-01; Bazley et al. 2021 (red raises risk aversion) |
+| Phones 320/360/375/390 with sticky share of viewport ≤ ~45 % | Watchlist A3 critique and A4 fix, 2026-12-01 |
+| Each theme tuned separately; measure contrast loss under overlays | Header backdrop critique 2026-12-01; founder "só notas se tiveres a prestar atençao" |
+| Focus after every action; touch targets ≥24 px | WCAG 2.2 SC 2.4.3 Focus Order and 2.5.8 Target Size (Minimum), https://www.w3.org/TR/WCAG22/ ; alerts and watchlist critiques 2026-12-01 |
+| No IP, city or device list in captures | Account critique 2026-12-01 (Clerk Active devices) |
 
 ## Limits
 
@@ -62,3 +86,8 @@ instead of plain cards, locked previews use fake client-side placeholders.
 - Budgets are founder-approved starting values, to be tuned after the first review round;
   tuned values go to `docs/design/design-system.md` once recorded.
 - No third-party pack is vendored here; rules are restated with links.
+- The ~45 % sticky threshold was adopted on one page (the watchlist) and the contrast-loss
+  target on one effect (the header backdrop). Treat them as starting values; a founder
+  verdict on another page overrides them.
+- The founder accepted the round-3 wave as a whole, with nitpicks still to come; he did not
+  rule on each piece separately.
