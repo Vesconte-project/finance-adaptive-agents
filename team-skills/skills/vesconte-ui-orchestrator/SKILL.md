@@ -84,6 +84,37 @@ critic to simulate the merge of overlapping branches before the founder sees eit
 - A critic PASS covers one SHA. Polish applied later is either small and listed for the
   integration critic, or gets its own critic.
 
+## 4b. Cost discipline (founder, 2026-12-01)
+
+Measured from session logs: one redesign thread used 1.91B context tokens in about 27 h; the 12
+agents at `xhigh` used 1.19B (about 99M each), the 45 at `high` 0.72B (about 16M each); one
+"lead" agent that ran four builders and critics as subagents in one process for 7 h used 574M
+(1,495 calls at about 384k context, 178 Monitor polls, 55 background commands, 153 screenshot
+reads) and produced nothing reviewable. Small single-page units at `high` with a fresh critic
+produced PRs #154–#160 at 5–30M each. Rules:
+
+1. **Effort and model.** Default `high`. Mechanical work (fix rounds, PR/CI/publish, captures)
+   at `medium`, on Sonnet 5.5 where possible. `xhigh` only occasionally, when the task truly
+   needs maximum intelligence, with the reason written in the brief. `max` only if the founder
+   asks. Opus 5.5 for the orchestrator, design builders and critics; Sonnet 5.5 at `medium` for
+   mechanical work and multi-source reading.
+2. **One agent per page or unit.** No lead agent that runs several builders inside its own
+   process; the orchestrator launches each unit directly.
+3. **No polling.** No Monitor loops, heartbeats or "wait until test N/51" watchers: every
+   wake-up re-reads the whole context. Use one blocking wait, or end the turn and be woken on
+   completion. Never leave background commands pending.
+4. **Context hygiene.** Read few images back: build one contact sheet and view it once. Send
+   long logs to files and grep them; never cat them.
+5. **Fresh agents for new rounds.** After a rate limit or for a fix round, start a new agent
+   from the branch with a short summary; never resume an agent with a bloated context.
+6. **Parallelism fits the machine.** At most two heavy UI units (dev server plus Playwright) at
+   once on the 15 GB laptop; one Next server per unit; reuse installed `node_modules` where the
+   station allows.
+7. **Cost reporting and stop.** Every unit report states approximate token use (calls and
+   context). Stop any unit that passes about 40M tokens or 2 h without a contact sheet, and ask
+   the founder before continuing.
+8. **Show something early.** A first contact sheet within about 1 h beats a long silent run.
+
 ## 5. Fix rounds and escalation
 
 - At most **two fix rounds** per unit, the same limit the station applies to CI fixes. If a
@@ -103,7 +134,7 @@ critic to simulate the merge of overlapping branches before the founder sees eit
   screen, findings ≥2, **at most three decisions**, each a choice with a recommendation.
 - Integration: the whole wave before/after, **at most five decisions**.
 - Redact IP, city and personal data before a sheet leaves the station.
-- Show key images inline in the conversation as you go, not only at the end; when the founder
+- Build the sheet once and view it once; do not read captures back one by one. Show key images inline in the conversation as you go, not only at the end; when the founder
   is about to leave, share what exists ("começa a partilhar screenshots").
 
 ## 7. Integrate, publish, merge
@@ -173,4 +204,4 @@ A brief that asks for explanatory sentences; two branches editing PromptPanel or
 `state-copy.ts`; a critic reusing the builder's screenshots; one critic pass reused after a
 fix round; a third fix round nobody announced; a contact sheet with seven questions; a PR
 opened before the founder saw the screens; a founder verdict that lives only in the chat; a
-wave closed without a retro.
+wave closed without a retro; a unit with no effort or model line in its brief; a lead agent running builders; a Monitor or heartbeat; a unit past 40M tokens or 2 h with no contact sheet.

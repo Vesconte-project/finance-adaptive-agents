@@ -25,6 +25,10 @@ measurements, leak test, privacy). Evidence: [references/sources.md](references/
 This Skill guides implementation. It grants no permission to merge, deploy, add a new
 design-system pattern or change the visual identity; those stay with the founder.
 
+## Cost discipline
+
+One unit, one agent, effort and model as the brief says. No Monitor, heartbeat or polling; one blocking wait for tests. Few images read back: make one contact sheet, view it once, send it within about 1 h. Logs to files, grep them. Commit often. End your report with approximate token use (calls, context); past about 40M tokens or 2 h without a contact sheet, stop and say so.
+
 ## 0. Runtime truth wins
 
 Before touching UI, read on the current `origin/main` of finance-frontoffice:
