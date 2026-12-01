@@ -4,25 +4,30 @@ Read these before critiquing. Agreement with past founder verdicts is the critic
 before a wave, check your pairwise calls against the entries below; if you would have
 passed a rejected screen, tighten your reading before trusting your findings.
 
-Format for new entries: date · screen · verdict · founder's reason (verbatim, original
-language) · rule it produced · where the rule now lives.
+Format for new entries: date · screen · verdict (accepted / rejected / adjusted / direction,
+as in `founder-verdicts.md`, with its FV number) · the founder's words (verbatim, original
+language) · a one-line English gist · rule it produced · where the rule now lives. The
+repo-side record of every verdict is finance-frontoffice `docs/design/founder-verdicts.md`;
+this file keeps the ones a critic calibrates on. Where a verdict contradicts or confirms a
+critic call, say so: that is the calibration.
 
 ## Accepted
 
-**2026-10-07 · light theme and homepage network** · accepted
+**2026-10-07 · light theme and homepage network** · accepted (FV-02)
 Neutral-paper light mode: white panels on a neutral grey page, near-black ink, one blue
 accent. Network: ETF nodes in the accent, light fading along links, no glow (choice H9);
 faint universe behind ticker pages (choice B).
 Rule: `design-system.md` colour roles and network section.
 
-**2026-11-04 · Financials flow and selected history** · accepted (founder-requested)
+**2026-11-04 · Financials flow and selected history** · accepted (FV-05, founder-requested)
 Sales in the theme accent, positive results `--up`, costs/taxes a soft terracotta derived
 from `--down`; terracotta marks a category, not a worsening; negative results keep the full
 down colour and their sign; missing inputs neutral and dashed; zero is a value.
 Rule: `design-system.md`, scoped exception. Calibration point: colour on marks with a
 meaning, never decoration.
 
-**2026-11-09 · Fundamentals measure colours** · accepted, with one rejection inside
+**2026-11-09 · Fundamentals measure colours** · accepted, with one rejection inside (FV-07,
+recorded there as adjusted)
 One colour per chapter, latest year in full, earlier years mixed into mid grey, colour on
 marks and hairlines, never on areas, solid panels, hairlines between chapters.
 Rejected inside the same review: background washes (they read as haze, per
@@ -30,9 +35,100 @@ Rejected inside the same review: background washes (they read as haze, per
 Rule: `design-system.md`, scoped exception. Calibration point: a wash or tinted area is a
 regression even when it "adds identity".
 
+**2026-11-30 · states foundation: PromptPanel on dialog, page and inline** · accepted (FV-13)
+> concordo contigo em tudo
+
+Gist: yes to the 12 states (4 statuses × 3 surfaces, 7–25 words each against 50–90 in wave 1),
+to the shorter watchlist-star copy replacing his earlier wording, to keeping "Being built" only
+as an in-block research placeholder, to the new strings, and to a maximum width for wide
+inline blocks. Seen on a contact sheet rendered from `/qa/states`.
+Rule: `design-system.md` "States" and "Copy", `lib/state-copy.ts`, the copy lint
+(finance-frontoffice PR #154).
+
+**2026-12-01 · integrated redesign wave (finance-frontoffice PR #156)** · accepted (FV-17, FV-18)
+> está bastante bom. posso dar nitpicking de algumas coisas mas em geral está bastante bom e
+> diria queu está pronto para fazermos pr e metermos merge para depois passarmos para outras
+> tópicos e páginas
+
+and, after using the merged site:
+> testei e honestamente está muito fixe. há coisas que podem ainda melhorar para além do que
+> está em aberto que dizes.
+
+Gist: good enough to merge and move on; nitpicks to come; it can still improve.
+Screens: watchlist A (segmented sort back, a five-petal rose per company with a key, a strip
+per dimension with range, median and "3rd of 11"); the locked ranking as a PromptPanel overlay
+over a fake client-side picture; the header menu backdrop (blur and a discreet gradient dim)
+with compact Today and account rows; alerts (a timeline by day, tone as ink shapes in the
+backend's words, a 30-day pulse, a card per source); `/account` with our Profile · Security ·
+Plan tabs and a PromptPanel invite; every state on a PromptPanel surface.
+Calibration point: what the accepted screens share is that every reader question is answered
+in the first viewport by a visual; the prose is close to zero (labels and numbers); states keep
+the constellation; effects are noticed only by looking; nothing is drawn that the contract
+does not serve. Critic calls consistent with this acceptance, none ruled on individually: A
+over B; the dark dim cut from 46 % to 22 %; tone colours replaced by shapes; the leak test on
+the overlay; the 45 % sticky rule on small phones. `founder-verdicts.md` lists direction A and
+the other choices under "Orchestrator calls": reversible until he confirms them.
+Rules: builder sections 2, 4, 5 and 7; critic sections 0, 1 and 3 D–F.
+
+## Direction
+
+A direction is a request for what to build or change, not a judgement of a finished screen.
+
+**2026-11-30 · target language: Financials, Fundamentals, homepage, Rankings header** ·
+direction (FV-08): the model for every other page
+> eu diria que as unicas paginas que estão de acordo com o estilo que queremos estão em
+> paginas como financials, fundamentals, home page ... pelo menos em cores e organizacao.
+
+> precisamos de mudar compeltamente a versao antiga. tipo mudar para a nova completamente e
+> apagar a antiga.
+
+Gist: these pages (and the Rankings header in his screenshots) are the style; move everything
+else to it and delete the old version.
+Rule: briefs name these exemplars; the card/`PageHeader` language is deleted, not kept beside
+the new (`design-system.md`, `visual-references.md`).
+
+**2026-12-01 · header menu backdrop** · direction (FV-15): the open menu sat over a white page
+> o que está a branco nao deveria estar a branco. deveria ser a pagina onde estavamos mas a
+> baço. estilo transição que quando clicamos para expandir coisas nesse header, o resto nao
+> interessa e fica a baço
+
+> e nao é simplesmente escurecida do tipo tudo igual, devia ser em forma de gradiente de cima
+> para baixo, do tipo onde temos o header naao nos interessa o fundo entao fica mais
+> escurecido. o gradiente acho que é daqueles casos que melhora o design mas tem que ser feito
+> de forma discreta de forma a que só notas se tiveres a prestar atençao, e nao ser marcante
+> para os olhos de forma a achar estranho para quem vê
+
+Gist: keep the page visible behind the menu, blurred; dim it with a top-to-bottom gradient,
+so discreet you notice it only by looking.
+Rule: `design-system.md` "Scoped exception — header menu backdrop". Calibration point: the
+first dark value cut text contrast by 67 % against 20 % in light; the critic blocked it as not
+discreet and it was tuned before the founder saw it. "Discreet" is measured per theme.
+Part of the capture lesson: the first screenshot was over an empty test page, which made the
+problem look like "tudo a branco".
+
+**2026-12-01 · alerts and Manage account, as they were on main** · direction (FV-16):
+redesign both
+> gostava que se tiveres tempo e tal também dessem uma vista de olhos na pagina de alertas e
+> desenhassem como deverá ficar para o futuro. e também a pagina de manage account. ambas
+> estão muito más e precisam de complete overall
+
+Gist: both pages are very bad and need a complete overhaul.
+What was there: Clerk's generic account modal (its colours, a purple avatar, covering the
+page on phones) and the earlier Model Lab alerts page.
+Redesigned in round 3 and accepted with the wave. Calibration point: a vendor's default UI
+dropped into the site reads as "muito más"; bring it into our page, tabs and states.
+Rule: builder section 5 (a plan table is the gating code; tone in the contract's words);
+`design-system.md` "States"; `/account` and `/models/alerts` as shipped in PR #156.
+
 ## Rejected
 
-**2026-11-30 · redesign wave 1 (states, personal area, markets, signals)** · rejected
+**2026-11-30 · redesign wave 1 (states, personal area, markets, signals)** · rejected (FV-10)
+> eu gostava que as nossas paginas de erro e warnings e isso tudo fossem oficialmente aqueles
+> pop ups que criámos. […] outra coisa que reparei na maior parte das paginas que criaste, tem
+> todas muito texto longo. não percebo o porque? ttipo uma pessoa vê isso e pensa
+> automaticamente em slop website. um website é suposto ter design, ser fluido,... os teus
+> agentes não devem ter as skills necessários para o trabalho profundo que queremos.
+
 Founder's reasons (30/11): pages read as a "slop website", full of explanatory paragraphs;
 copy leaked internals and justified itself; a new empty/error pattern was invented instead
 of reusing PromptPanel; review was tests and contrast only.
@@ -55,7 +151,7 @@ No accepted rewrite of these states exists yet. Proposed rewrites are not calibr
 until the founder rules on them. Any breach of an approved budget or banned term is at
 least severity 3.
 
-**2026-12-01 · redesign round 2: watchlist and locked Picks** · rejected
+**2026-12-01 · redesign round 2: watchlist and locked Picks** · rejected (FV-14)
 The first screens built under these Skills. Both had passed an independent critic: the
 personal-area critic said the new watchlist beat every old screen; the states critic passed
 the locked Picks (18 of 19 screens won).
@@ -93,9 +189,18 @@ budgets is necessary, not sufficient; fewer facts or visuals than before is a re
 Rules produced: questions before words with a visual encoding each; lost visuals are a
 regression; budgets limit words, not information; PromptPanel variants instead of plain
 cards; locked previews over static fake client-side placeholders, never API data (builder
-section 1 and 3, writer section 1, critic sections 1 and 3).
+sections 2 and 4, writer section 1, critic sections 1 and 3).
+
+## Critic calls the founder tested
+
+| Date | Critic call | Founder | Lesson |
+| --- | --- | --- | --- |
+| 2026-12-01 | round-2 watchlist beats every old screen | rejected, "boring" | cleanliness and budgets are not quality; inventory every round |
+| 2026-12-01 | round-2 locked Picks on a plain card pass | rejected | a plain card where a PromptPanel variant belonged is H4, 3 |
+| 2026-12-01 | round-3 blocks (A1–A3, F1, ≤375 px, dark dim, tone colours, thresholds, plan table) | accepted the fixed wave as a whole, none ruled on individually | consistent with measured blocks being worth the rounds |
 
 ## Gaps
 
-No founder-accepted screen built under these Skills yet. Round 3 (watchlist directions,
-locked Picks variant) is the next entry.
+The founder's nitpicks on the accepted wave are still to come; record each with his words and
+the verdict `founder-verdicts.md` gives it. No verdict yet on a page designed from scratch
+under these Skills outside this wave.

@@ -1,17 +1,26 @@
 ---
 name: vesconte-ui-builder
-description: Use when building or changing a page, block or state in the Vesconte frontoffice (finance-frontoffice, Next.js). Sets the mode before the style, gives each reader question a visual encoding before any copy, treats a lost information-carrying visual as a regression, makes the agent prove reuse before adding any component, routes every invite, locked, error and empty state through PromptPanel (adding a variant rather than a plain card; locked previews use fake client-side data only), applies the finance data presentation rules and ends with a batched screenshot look-and-fix. Not for reviewing someone else's screens (use a separate critic) or for writing copy alone.
+description: Use when building or changing a page, block or state in the Vesconte frontoffice (finance-frontoffice, Next.js). Sets the mode before the style, gives each reader question a legible visual encoding before any copy, treats a lost information-carrying visual as a regression against every earlier round, makes the agent prove reuse before adding a component, routes every invite, locked, error and empty state through a PromptPanel surface (dialog, page, inline band, overlay; locked previews are fake client-side pictures held by a leak test), shows nothing the contract does not serve (no tone colour that reads as buy or sell, no inferred threshold), applies the finance data rules and ends with a measured capture matrix (four phone sizes with sticky elements measured, both themes tuned separately, focus after actions, no IP or city in captures) and one batched look-and-fix. Not for reviewing someone else's screens (use a separate critic), copy alone, or running a multi-agent wave.
 ---
 
 # Build Vesconte frontoffice screens
 
 The decision this Skill changes: **the screen comes from our design system and the reader's
-task, not from the model's idea of a good website.** The wave rejected by the founder on
-2026-11-30 filled app pages with explanatory paragraphs, leaked internal language and invented
-a new empty/error pattern while PromptPanel already existed. Every rule below closes one of
-those gaps. The round-2 correction of 2026-12-01 adds the other half: **short copy focuses
-the eye; it does not empty the screen.** The freed space carries information through charts
-and images (section 1). Evidence and sources: [references/sources.md](references/sources.md).
+task, not from the model's idea of a good website.** Three founder verdicts shaped it:
+
+- **2026-11-30, wave 1 rejected**: explanatory paragraphs ("slop website"), leaked internals,
+  an invented empty/error pattern beside PromptPanel.
+- **2026-12-01, round 2 rejected as "boring"**: cutting copy to budget also cut the sort
+  control and the chart. Short copy focuses the eye; the freed space carries information
+  through charts and images.
+- **2026-12-01, round 3 accepted** ("está bastante bom"): every reader question answered by a
+  legible visual, states on PromptPanel surfaces, discreet effects. Sections 4, 5 and 7 are
+  what independent critics caught on the way there.
+
+Detail: [references/encodings-and-contract-truth.md](references/encodings-and-contract-truth.md)
+(the watchlist worked example, chart legibility, contract truth) and
+[references/capture-and-checks.md](references/capture-and-checks.md) (capture matrix,
+measurements, leak test, privacy). Evidence: [references/sources.md](references/sources.md).
 
 This Skill guides implementation. It grants no permission to merge, deploy, add a new
 design-system pattern or change the visual identity; those stay with the founder.
@@ -20,11 +29,16 @@ design-system pattern or change the visual identity; those stay with the founder
 
 Before touching UI, read on the current `origin/main` of finance-frontoffice:
 
-- `docs/design/design-system.md` and `app/globals.css`: colour and type roles,
-  components, scoped exceptions. Copy budgets move there once recorded; until then the
-  founder-approved list in section 4 is binding, and when both exist the doc wins.
-- `docs/design/visual-references.md` (exemplars) and `components/ui/` (primitives).
-- `components/ui/PromptPanel.tsx`: the state contract.
+- `docs/design/playbook.md` (how a page is designed here, step by step, and its "Known
+  inconsistencies") and `docs/design/founder-verdicts.md` (every dated founder verdict, his
+  words verbatim). Never work from a memory of them.
+- `docs/design/design-system.md` and `app/globals.css`: colour and type roles, components,
+  the "States" section (PromptPanel surfaces), scoped exceptions and copy budgets. Until a
+  budget is recorded there, the list in section 6 is binding; when both exist, the doc wins.
+- `docs/design/visual-references.md`, `docs/design/reference-board.md` (exemplars) and
+  `components/ui/` (primitives).
+- `components/ui/PromptPanel.tsx` and `lib/state-copy.ts`: the state contract and every
+  state's words.
 
 Where `visual-references.md` or `synthetic-research.md` disagrees with `design-system.md`
 or `app/globals.css` (for example Source Serif headings or `GlassPanel`), the design
@@ -39,17 +53,16 @@ borders" (we use borders, no soft shadows); Title Case (Vesconte UI uses sentenc
 
 Write one line before building: `Mode: Operate | Read | Persuade`.
 
-- **Operate**: company tabs, rankings, watchlist, saved research, Model Lab. The tool
-  disappears into the task; ambition shows as precision and restraint.
+- **Operate**: company tabs, rankings, watchlist, saved research, alerts, account, Model Lab.
+  The tool disappears into the task; ambition shows as precision and restraint.
 - **Read**: methodology, FAQ, long-form research. Prose lives in `.reading-copy` only.
 - **Persuade**: the homepage hero and marketing surfaces only.
 
 On Operate and Read, use existing vocabulary and components. "Strangeness without purpose"
 is the failure. Refinement preserves: keep identity, copy and behaviour outside the scope.
-
 Also write the one focal element and the one primary action.
 
-### Questions before words (founder, 2026-12-01)
+## 2. Questions before words (founder, 2026-12-01)
 
 Before writing any copy, list the reader's questions for the screen (start from the job in
 `docs/product/decision-register.md`) and give each one a **visual encoding**: a chart, mark,
@@ -57,17 +70,26 @@ image or control that answers it at a glance. Copy only labels what the visuals 
 
 | Reader question | Encoding | Before → after |
 | --- | --- | --- |
-| e.g. "Where is each of my companies strong or weak?" | per-dimension chart | round-1 dot strips (confusing) → redesign legible |
-| e.g. "Which is best on one dimension?" | segmented sort control + bars | cut in round 2 → restore |
+| e.g. "Where is each of my companies strong or weak?" | a 5-petal rose per row, with a key | round-1 dot strips (confusing) → legible |
+| e.g. "How do my companies compare on one dimension?" | a strip per dimension: range, named ends, median, "3rd of 11" | lost in round 2 → restored |
+| e.g. "Which is best on one dimension?" | segmented sort control | cut in round 2 → restored |
 
 - **Removing a visual or control that carried information is a regression** unless the same
-  change replaces it with a better one. A confusing chart is redesigned to be legible, never
+  change replaces it with a better one. Compare with main **and every earlier round the
+  founder saw**, not only the last one. A confusing chart is redesigned to be legible, never
   deleted. Fewer words never justifies fewer facts.
 - Go beyond the basic table: when the questions are comparisons, distributions or
   strengths and weaknesses, a plain table on an empty page is not an answer.
-- Put this table in the PR, with the before capture of every visual you changed.
+- A chart is legible when: every glyph has a key on screen; a missing value is never drawn
+  at the scale's 0 or anywhere on it (the watchlist shows "QAS —"; the dash conflicts with
+  the ticker-page rule and the founder has not ruled, so follow the nearest exemplar on the
+  same kind of surface and flag it in the brief); nothing is lit on load without a reader
+  action; numbers sit on a fixed baseline; the filled share looks bigger than the empty one
+  in both themes; reference marks (median) are labelled and distinct from data marks. Test
+  with the smallest and largest realistic counts (e.g. 4 and 12 companies) and a missing value.
+- Put the table in the PR, with the before capture of every visual you changed.
 
-## 2. Reuse ladder, written before any new component
+## 3. Reuse ladder, written before any new component
 
 Before adding a component, variant, CSS module style or token, write one line per rung and
 why it fails:
@@ -77,29 +99,28 @@ why it fails:
 existing component → 6. a new pattern.
 
 Stop at the first rung that works. "Looks similar" is not evidence that a rung fails. A new
-PromptPanel variant for a state is rung 5 and pre-approved (founder, 2026-12-01) when it keeps
-the constellation visual and the status contract; record it in `design-system.md` in the
+PromptPanel surface or variant is rung 5 and pre-approved (founder, 2026-12-01) when it keeps
+the constellation and the status contract; record it in `design-system.md` "States" in the
 same PR. Rung 6 is a design-system change: stop and ask the founder; do not build it to show
-them. Put the ladder in the PR description.
+them. A shared component another unit owns in the same wave (PromptPanel, `lib/state-copy.ts`,
+the header) is consumed, never re-created in your branch: three copies of one PromptPanel band
+in three branches had to be merged by hand. Put the ladder in the PR description.
 
-## 3. States: PromptPanel only
+## 4. States: PromptPanel only
 
-Founder decision, 2026-11-30. Invite, locked, error and empty are PromptPanel statuses:
+Invite, locked, error and empty are PromptPanel statuses (founder, 2026-11-30). Pick the
+status by what its glyph promises: `empty`'s hourglass says "nothing yet, may come"; a page
+that will not exist (404) is `error`.
 
-| Status | When |
+Pick the surface from the trigger, not the mood. `design-system.md` "States" is the contract;
+on main after 2026-12-01 it has four:
+
+| Surface | When |
 | --- | --- |
-| `invite` | An account unlocks it |
-| `locked` | A paid plan unlocks it |
-| `error` | Something failed; the action is "Try again" |
-| `empty` | Nothing is wrong; there is nothing yet (including "not published yet") |
-
-Pick the surface from the trigger, not the mood:
-
-- **dialog**: only right after a user action (pressed the star while signed out, opened a
-  locked item). Never on page load.
-- **page**: the whole route has nothing to show.
-- **inline**: one block failed or is empty; it replaces that block at its own size and the
-  rest of the page works.
+| `dialog` | Only right after a user action (pressed the star signed out). Never on load |
+| `page` | The whole route has nothing to show |
+| `inline` | One block failed, is empty, or is gated with nothing to picture; a compact constellation band, the rest of the page works |
+| `overlay` | A gated block whose shape (rows, a chart) can be drawn from made-up values; the panel over a blurred fake picture. Locked rankings only for now: using it elsewhere extends a scoped exception, so ask the founder |
 
 Rules:
 
@@ -108,80 +129,108 @@ Rules:
 - A missing value is never shown as `0`. Zero is a real value; missing is "—" with an
   accessible name, or the block's `empty` state.
 - Filtered to zero is `empty` with "Clear filters", never a create action.
-- Never create a new state component (`*Empty*`, `*Error*`, `*Unavailable*`, `*Unpublished*`,
-  dashed boxes, `if (!data) return <p>…</p>`). The wave-1 `EmptyState` redesign,
-  `UnpublishedPage` and `AvailableRoutes` were rejected and are being deleted; never
-  reintroduce them.
-- Check the contract on main before using a surface. The constellation visual is part of
-  the identity: when a state needs a surface or variant PromptPanel lacks, **add a PromptPanel
-  variant** (founder, 2026-12-01). Never fall back to a plain inline card, a new component or
-  a dialog on load. If an open PR is already adding that surface, build on it.
-- **Locked previews**: a locked block may show the panel over blurred placeholder content
-  (rows, a chart) at the content's size. The placeholder is static and fake, generated
-  client-side; the gated data is never requested for that user, so editing the JavaScript
-  reveals nothing real. Never blur real data, and never fetch it to hide it.
-- `BeingBuilt` (a block whose data has not arrived) is on main; whether it stays is a
-  founder question. Do not delete it or extend it; follow `design-system.md` once it says.
-- Before building, list every state of every data region, or mark it n/a with a reason.
+- **No state is a plain card.** Never create a state component (`*Empty*`, `*Error*`,
+  `*Unavailable*`, `*Unpublished*`, dashed boxes, `if (!data) return <p>…</p>`); when a state
+  needs a surface PromptPanel lacks, add a PromptPanel variant. The wave-1 `EmptyState`
+  redesign, `UnpublishedPage` and `AvailableRoutes` were rejected; never reintroduce them.
+- **Locked previews are static and fake, generated client-side**: a seeded picture with
+  placeholder words, symbols no exchange lists and a fixed row count. The gated data is never
+  requested for that reader and never sent to be hidden, so editing the JavaScript or
+  removing the blur reveals nothing real (founder: "não podemos de todo chamar a api").
+  Never put fake values beside a real identifier (invented prices next to a real ticker
+  mislead); use `inline` there.
+- Prove the preview with a leak test: canary rows in the fixture backend, none of them in the
+  HTML, flight data, any response or the DOM signed out and on a free account, and all of
+  them on an entitled account (so the test can fail). Recipe in the capture reference.
+- Labels: "Being built" only for a whole feature no reader has yet (a route, a tab);
+  "Empty" for data that is empty for this reader or query; "No data" is not a label. A
+  control that cannot work yet stays visible, disabled, with its reason in a tooltip.
+- `BeingBuilt` stays only as the in-block placeholder for research data that has not
+  arrived; it is not a status. Follow `design-system.md`.
+- List every state of every data region **for each audience that reaches it** (signed out,
+  free, Pro), or mark it n/a with a reason. Each audience's action leads somewhere usable,
+  never back to the same lock or to an unpublished page.
 
-## 4. Copy you write while building
+## 5. Only what the contract serves
 
-Apply the founder-approved starting budgets (2026-11-30; binding until tuned values are
-recorded in `design-system.md`): page title ≤4 words, no lede by default; sentences ≤20
-words; ≤40 words of running prose per viewport; buttons 1–3 words, a verb saying what happens;
-PromptPanel status label 1–2 words, title 2–6 words, at most one sentence ≤14 words, one
-verb button plus at most one secondary.
+- Every value, category, colour, threshold, rank, count or table row on screen maps to a
+  field the verified contract serves for that moment, or to the code that gates it. List
+  the derived ones with their source in the PR.
+- **No tone colour that reads as advice.** A status the backend calls `ok | warn | bad` is
+  shown in the backend's words (OK, Warning, Problem) with ink shapes and a legend, never as
+  green/red "Positive/Negative": "AAPL flagged" in green read as a buy signal. Green and red
+  stay for signed numbers.
+- **No inferred values.** Today's threshold drawn on a past alert can contradict the alert;
+  hide it until the alert carries its own. Same failure: counts over a paged list, a
+  benchmark named from today's text beside a return from the last test, a plan table that is
+  not what the code gates.
+- A missing field is a recorded gap (an issue, or the PR when the tracker refuses), not a guess.
 
-Budgets limit words, not information: chart labels, legends, axes, units, periods and scales
-stay. If cutting a sentence loses a fact, move the fact into a visual; never drop it.
+## 6. Copy and finance presentation
 
-Never describe the page, the product's history, how it was built or why data is missing.
-No internal terms ("scorecard readings", platform, cron, fixtures, "rebuilt", "bolted",
-"rather than", "stand behind", "we do not"). No sorry, please, oops or exclamation marks in
-states. Sentence case. When a writer Skill is available, run every visible string through it.
+Copy: founder-approved starting budgets (2026-11-30) until `design-system.md` records tuned
+values: page title ≤4 words, no lede; sentences ≤20 words; ≤40 words of running prose per
+viewport; buttons 1–3 words, a verb; PromptPanel label 1–2 words, title 2–6, at most one
+sentence ≤14 words, one verb button plus at most one secondary. Budgets limit words, not
+information: chart labels, legends, axes, units, periods and scales stay; a fact cut from a
+sentence moves into a visual. Never describe the page, the product's history, how it was
+built or why data is missing; no internal terms; sentence case. When a writer Skill is
+available, run every visible string through it.
 
-## 5. Finance data presentation
+Finance data:
 
 - **Every change shows its base and its period**: "58, was 64 on 1 Oct", "+12% · 1Y".
-  Never a bare "−6" or "dropped sharply".
 - **Every score shows its scale, its date and a peer reference**: "Quality 58/100 on
-  1 Dec · 41st of 120 peers". The method sits behind one link or disclosure, not in a
-  paragraph beside the score.
-- **Red only for losses and negative changes, always with a sign** (U+2212 minus, or an
-  arrow). Not for categories or unrelated warnings. The Financials/Fundamentals terracotta
-  for costs is a founder-approved category exception defined in `design-system.md`; do not
-  extend it. The PromptPanel `error` status colour is part of the component contract;
-  leave it as is. Nothing flashes.
-- **Long ranges by default** (e.g. 5Y or Max, not 1D), with the period labelled; show
-  returns next to price charts. Show risk as ranges or distributions, not one adjective.
-- **Numbers are verifiable**: an as-of date and a followable source; tabular figures in
-  tables; bars start at zero; quantities by position and length, not colour intensity.
+  1 Dec · 41st of 120 peers". The method sits behind one link, not in a paragraph.
+- **Red only for losses and negative changes, always with a sign** (U+2212 or an arrow).
+  The Financials/Fundamentals terracotta and the PromptPanel `error` colour are contract
+  exceptions in `design-system.md`; do not extend them. Nothing flashes.
+- **Long ranges by default** (5Y or Max, labelled); returns name their benchmark and period
+  ("+11.6% vs SPY +8.2%"). Risk as ranges or distributions, not one adjective.
+- **Numbers are verifiable**: an as-of date and a followable source; tabular figures; bars
+  start at zero; quantities by position and length, not colour intensity.
 - **No engagement tricks**: no streaks, confetti, points, leaderboards, flashing prices,
-  "top movers" or "trending" as a hero, push of daily score changes, or artificial progress.
-  Test: would this make a reader trade more often or take more risk without new information?
-  If yes, do not build it.
-- Show value before any `invite` or `locked` gate. Model output is never phrased as an
-  instruction to trade.
+  "top movers" hero, push of daily score changes, artificial progress. Would it make a reader
+  trade more or take more risk without new information? Then do not build it.
+- Show value before any `invite` or `locked` gate. Model output is never an instruction to trade.
 
-## 6. Look, then fix in batches
+## 7. Capture, measure, then fix in batches
 
-1. Capture the changed screens before and after, at 390 px and 1440 px, light and dark,
-   plus each forced state (loading, error, empty, content), from the running app.
-2. Look at them yourself: focal element obvious? One primary action? Any paragraph,
-   caption, badge or card nobody asked for? Delete it. Then check the other direction:
-   every fact, chart and control from the before capture is kept or replaced by a better
-   one, and no large region is blank where a visual could answer a listed question.
-3. Fix everything one look shows in **one batch**, then take **at most one** confirming
-   capture. Do not iterate shot by shot.
-4. Put the before/after pairs, the mode line, the question → encoding table, the state list
-   and the reuse ladder in the PR.
-   A separate critic, never you, judges the result.
+1. **Capture from the running app over real content** (a company page, a ranking), never only
+   a QA page: before (main and every earlier round of this page) and after, at 320×568,
+   360×640, 375×667, 390×844 and 1440×900 (plus 820 when the header changes), light and
+   dark, every forced state and every audience.
+2. **Measure, don't eyeball** (recipes in the capture reference):
+   - a sticky, pinned or fixed element: its height as a share of the viewport at each phone,
+     and the element the reader just acted on stays in view. Over about 45 %, it does not
+     stick. The watchlist checks ran at 390 only; at 375 the pinned strips covered 85 %.
+   - an overlay, dim or blur: the contrast the page text loses under it, per theme. Tune each
+     theme separately; dark reads stronger (46 % dim cut dark text contrast by 67 % against 20 %
+     in light), and a light blur can read as haze.
+   - keyboard: after every action (pin, unpin, mark read, filter, close) focus lands on the
+     control or its result, never `<body>`; Tab out of a menu closes it. Touch targets ≥24 px
+     (44 preferred); a tap-only control shows it can be pressed.
+   - no horizontal overflow at 320; no label truncated at any width (give a shorter variant);
+     reduced motion, reduced transparency and weak-device fallbacks for every effect.
+3. **Effects are discreet**: noticed only by someone looking for them ("só notas se tiveres a
+   prestar atençao", founder, 2026-12-01). A blur, gradient or translucency exists only as a
+   founder-approved scoped exception in `design-system.md`.
+4. **Privacy**: no public IP, city, device list, real name or email in any capture you hand
+   on. Clerk's Security tab shows IP and city: redact, or use a fixture account.
+5. Look yourself: focal element obvious? one primary action? any paragraph, badge or card
+   nobody asked for? any fact, chart or control from an earlier round missing? Fix everything
+   one look shows in **one batch**, then take **at most one** confirming capture.
+6. In the PR or handoff: before/after pairs, the mode line, the question → encoding table,
+   the state × audience list, the reuse ladder, the contract-source list and the measurements.
+   Commit as you go: an agent stopped by a usage limit loses uncommitted work.
+   A separate critic, never you, judges the result, from its own captures.
 
 ## Signals you skipped this Skill
 
 A paragraph under a page title; a new component with no ladder; a state that is not a
-PromptPanel; a state on a plain card where a PromptPanel variant belonged; a chart or control
-from the before capture gone with no better replacement; a screen that is a plain table on
-empty space; a locked preview whose blurred content came from the API; a change with no
-period; a score with no scale; red on something that is not a loss; a 1D default range;
-screenshots missing from the PR.
+PromptPanel, or a plain card where a variant belonged; a chart or control from an earlier
+round gone with no better replacement; a glyph with no key; a missing value drawn at 0; a
+plain table on empty space; a locked preview whose content came from the API; a tone in
+green and red; a threshold the contract does not send; a sticky panel measured only at 390;
+dark tuned by copying light; focus lost to `<body>`; an IP address in a screenshot; a change
+with no period; a score with no scale; a 1D default range; screenshots missing from the PR.

@@ -147,6 +147,7 @@ def test_canonical_skill_catalog_is_safe_and_portable():
         ("verify-against-the-host", "verify-against-the-host", "active"),
         ("vesconte-ui-builder", "vesconte-ui-builder", "active"),
         ("vesconte-ui-critic", "vesconte-ui-critic", "active"),
+        ("vesconte-ui-orchestrator", "vesconte-ui-orchestrator", "active"),
         ("vesconte-ui-writer", "vesconte-ui-writer", "active"),
     ]
     skills = {skill.name: skill for skill in catalog.skills}
@@ -158,6 +159,7 @@ def test_canonical_skill_catalog_is_safe_and_portable():
         "finance-production-release-channel",
         "vesconte-ui-builder",
         "vesconte-ui-critic",
+        "vesconte-ui-orchestrator",
         "vesconte-ui-writer",
     )
     assert catalog.by_id()["finance-production-release-channel"].organization_scope == "Vesconte-project"
@@ -185,21 +187,91 @@ def test_canonical_skill_catalog_is_safe_and_portable():
     ).read_text(encoding="utf-8")
     assert "schema_version" in authoring_contract
     assert "package digest" in authoring_contract
-    ui_builder = skills["vesconte-ui-builder"].skill_text
+    ui_skill_dir = ROOT / "team-skills/skills"
+
+    def flat(text: str) -> str:
+        return " ".join(text.split())
+
+    ui_builder = flat(skills["vesconte-ui-builder"].skill_text)
     assert "Questions before words" in ui_builder
     assert "Removing a visual or control that carried information is a regression" in ui_builder
-    assert "add a PromptPanel\n  variant" in ui_builder
-    assert "static and fake, generated\n  client-side" in ui_builder
-    assert "Budgets limit words, not information" in skills["vesconte-ui-writer"].skill_text
-    ui_critic = skills["vesconte-ui-critic"].skill_text
+    assert "every earlier round the founder saw" in ui_builder
+    assert "add a PromptPanel variant" in ui_builder
+    assert "**Locked previews are static and fake, generated client-side**" in ui_builder
+    assert "| `overlay` |" in ui_builder and "| `inline` |" in ui_builder
+    assert "## 5. Only what the contract serves" in ui_builder
+    assert "**No tone colour that reads as advice.**" in ui_builder
+    assert "**No inferred values.**" in ui_builder
+    assert "320×568, 360×640, 375×667, 390×844" in ui_builder
+    assert "Tune each theme separately" in ui_builder
+    assert "never `<body>`" in ui_builder
+    assert "**Privacy**: no public IP, city" in ui_builder
+    for reference in ("encodings-and-contract-truth.md", "capture-and-checks.md"):
+        assert reference in ui_builder
+        assert (ui_skill_dir / "vesconte-ui-builder/references" / reference).is_file()
+    ui_writer = flat(skills["vesconte-ui-writer"].skill_text)
+    assert "Budgets limit words, not information" in ui_writer
+    assert "**each audience that can reach it**" in ui_writer
+    assert "**One term per thing**" in ui_writer
+    assert '"OK", "Warning", "Problem", never "Positive" or "Negative"' in ui_writer
+    assert (ui_skill_dir / "vesconte-ui-writer/references/shipped-2026-12-01.md").is_file()
+    ui_critic = flat(skills["vesconte-ui-critic"].skill_text)
     assert "**Information inventory**" in ui_critic
+    assert "**and every earlier round the founder saw**" in ui_critic
     assert "**Blank screen**" in ui_critic
     assert "**Locked previews carry no real data**" in ui_critic
-    ui_calibration = (
-        ROOT / "team-skills/skills/vesconte-ui-critic/references/calibration.md"
-    ).read_text(encoding="utf-8")
-    assert "**2026-12-01 · redesign round 2: watchlist and locked Picks** · rejected" in ui_calibration
+    assert "**Capture it yourself.**" in ui_critic
+    assert "**Re-run the builder's tests, including the skipped ones.**" in ui_critic
+    assert "**One pass covers one SHA.**" in ui_critic
+    assert "**E · Measurements**" in ui_critic
+    assert "**F · Contract truth and finance.**" in ui_critic
+    assert "**Captures carry no personal data**" in ui_critic
+    assert (ui_skill_dir / "vesconte-ui-critic/references/measurements.md").is_file()
+    ui_calibration = flat(
+        (ui_skill_dir / "vesconte-ui-critic/references/calibration.md").read_text(encoding="utf-8")
+    )
+    assert "**2026-12-01 · redesign round 2: watchlist and locked Picks** · rejected (FV-14)" in ui_calibration
     assert "nao basta simplesmente reduzirmos o texto" in ui_calibration
+    assert "**2026-12-01 · integrated redesign wave (finance-frontoffice PR #156)** · accepted (FV-17, FV-18)" in ui_calibration
+    assert "está bastante bom" in ui_calibration
+    assert "testei e honestamente está muito fixe" in ui_calibration
+    assert "**2026-12-01 · header menu backdrop** · direction (FV-15)" in ui_calibration
+    assert "## Direction" in ui_calibration
+    assert "none ruled on individually" in ui_calibration
+    assert "só notas se tiveres a prestar atençao" in ui_calibration
+    assert "## Critic calls the founder tested" in ui_calibration
+    ui_orchestrator = flat(skills["vesconte-ui-orchestrator"].skill_text)
+    assert "## 3. Split units, one owner per shared thing" in ui_orchestrator
+    assert "launch a new critic with fresh context" in ui_orchestrator
+    assert "At most **two fix rounds** per unit" in ui_orchestrator
+    assert "**at most three decisions**" in ui_orchestrator
+    assert "**at most five decisions**" in ui_orchestrator
+    assert "## 8. The learning loop" in ui_orchestrator
+    assert "docs/design/founder-verdicts.md" in ui_orchestrator
+    assert "## 9. The founder's working preferences" in ui_orchestrator
+    assert "**Visual review before any PR**" in ui_orchestrator
+    assert "This Skill grants nothing." in ui_orchestrator
+    assert "**Never work around a station or tool guard.**" in ui_orchestrator
+    assert "`docs/design/brief-template.md`" in ui_orchestrator
+    assert "docs/design/research/brief-template.md" not in ui_orchestrator
+    assert "Locked rankings only for now" in ui_builder
+    assert '"No data" is not a label' in ui_writer
+    for reference in ("wave-2026-11-30.md", "learning-loop.md", "sources.md"):
+        assert reference in ui_orchestrator
+        assert (ui_skill_dir / "vesconte-ui-orchestrator/references" / reference).is_file()
+    assert catalog.by_id()["vesconte-ui-orchestrator"].organization_scope == "Vesconte-project"
+    for ui_skill_id in (
+        "vesconte-ui-builder",
+        "vesconte-ui-critic",
+        "vesconte-ui-orchestrator",
+        "vesconte-ui-writer",
+    ):
+        ui_candidate = load_candidate(
+            ui_skill_dir / ui_skill_id,
+            organization_scope="Vesconte-project",
+        )
+        assert ui_candidate.name == ui_skill_id
+        assert len(skills[ui_skill_id].skill_text.splitlines()) <= 260
     dify = skills["dify-workflow-operations"]
     assert "Workspace-dependent" in dify.skill_text
     assert "trace-repair.md" in dify.skill_text

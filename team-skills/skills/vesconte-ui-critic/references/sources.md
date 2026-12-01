@@ -24,6 +24,13 @@
 | Review loop, contact sheet ≤3 decisions, verdicts become dated rules | Founder decision 5, 2026-11-30 |
 | Information inventory and blank-screen test; locked previews carry no real data | Founder correction, 2026-12-01 (calibration set) |
 | Client-side gating can be bypassed by editing page state | OWASP Top 10 2021 A01, https://owasp.org/Top10/A01_2021-Broken_Access_Control/ |
+| Capture yourself; re-run skipped tests; one pass covers one SHA, a fresh critic per fix round | Round-2 states and navigation critiques and round-3 watchlist A2/A3 critiques, 2026-12-01 (a skipped spec hid a double-Escape bug; a fix held at 390 px and failed at 375) |
+| Information inventory against every earlier round, not only main | Watchlist round-3 critiques (R1, R2, A, B columns), 2026-12-01 |
+| Measurements: sticky share of viewport, contrast lost under overlays per theme, focus after actions, touch targets | Round-3 watchlist, header backdrop and alerts critiques, 2026-12-01; WCAG 2.2 SC 2.4.3 and 2.5.8, https://www.w3.org/TR/WCAG22/ |
+| Contract truth: tone, thresholds and plan tables must come from served fields or gating code | Round-3 alerts and account critiques, 2026-12-01 |
+| Leak test with proxy log, canaries and a positive control | Round-3 states-overlay critique, 2026-12-01 |
+| Sheet header with SHA, Skill revision and capture source; ≤3 decisions per unit, ≤5 on an integration sheet | Round-3 contact sheets and the integration sheet, 2026-12-01 |
+| Accepted, rejected, adjusted and direction verdicts with the founder's words and FV numbers | Orchestration thread 2026-11-30 → 2026-12-01; finance-frontoffice `docs/design/founder-verdicts.md` |
 
 Limits: none of the LLM-critique studies used current frontier models or data-dense finance
 screens; treat recall as setup-dependent. No third-party pack is vendored.
