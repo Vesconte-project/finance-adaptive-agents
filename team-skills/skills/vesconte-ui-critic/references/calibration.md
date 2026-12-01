@@ -55,7 +55,47 @@ No accepted rewrite of these states exists yet. Proposed rewrites are not calibr
 until the founder rules on them. Any breach of an approved budget or banned term is at
 least severity 3.
 
+**2026-12-01 · redesign round 2: watchlist and locked Picks** · rejected
+The first screens built under these Skills. Both had passed an independent critic: the
+personal-area critic said the new watchlist beat every old screen; the states critic passed
+the locked Picks (18 of 19 screens won).
+Founder's words (01/12, verbatim; the bracketed image notes are the coordinator's):
+> é assim... o watchlist ficou muito mais feio. tipo tiraste coisas como [imagem: o controlo
+> de ordenação segmentado] e [imagem: o gráfico por dimensão da ronda 1] que tornam o design
+> muito mais engraçado. tipo em termos do que tem que estar lá está lá mas está tao boring...
+> tipo um watchlist é suposto me dar certas imformações, né? tens que pensar quais sao e como
+> as posso ver. por exemplo o grafico da segunda imagem, em termos de imformação é
+> basicamente inutil porque é muito confuso mas pode-se pensar em algo que seja semelhante e
+> consiga transmitir bem a imformação. tipo nao basta simplesmente reduzirmos o texto. ao
+> reduzirmos o texto conseguimos concentrar os pontos de visualizacao e criar algo mais
+> focado. mas algo que ocupa espaço e continua a dar a mesma quantidade se nao mais
+> imformação sao graficos e imagens. têm que pensar como ir para além do básico.
+>
+> em relação aos picks bloqueados nao percebo porque é que está a usar um método diferente do
+> que tinhamos dito que era o oficial [imagem: Picks bloqueadas num cartão simples]. se nao
+> tens a variante que queres, cria mais variantes. tipo nao tem que ser sempre em pop up. é
+> só engraçado usar esse formato porque a imagem é sempre engraçada e bonita de se ver.
+> possivelmente até diria que podia fingir que tem coisas escritas nos picks mas estão a
+> baço porque temos o "pop up" por cima. ou outra ideia. só no sentido de enriquecermos o
+> website visualmente em vez de ser tudo tão blank. mas aviso se fores para fazer isso, não
+> podemos de todo chamar a api para este tipo de casos. não queremos tornar num exploit que
+> as pessoas manipulam o javascript para poder ver o que está por trás e tal.
+
+What a critic must have blocked:
+- the round-2 watchlist without the segmented sort and the per-dimension chart, with no
+  better replacement (information inventory: lost visuals; severity 3, loses pairwise);
+- the round-1 dot-strip chart was confusing; the right finding was "redesign legible", not
+  "remove";
+- the locked Picks on a plain card instead of a PromptPanel variant with its constellation
+  visual (H4, severity 3).
+Calibration point: both critics rewarded cleanliness and word counts. Compliance with the
+budgets is necessary, not sufficient; fewer facts or visuals than before is a regression.
+Rules produced: questions before words with a visual encoding each; lost visuals are a
+regression; budgets limit words, not information; PromptPanel variants instead of plain
+cards; locked previews over static fake client-side placeholders, never API data (builder
+section 1 and 3, writer section 1, critic sections 1 and 3).
+
 ## Gaps
 
-No founder verdict yet on a screen built under these Skills. The first contact sheet's
-verdicts are the next entries.
+No founder-accepted screen built under these Skills yet. Round 3 (watchlist directions,
+locked Picks variant) is the next entry.

@@ -185,6 +185,21 @@ def test_canonical_skill_catalog_is_safe_and_portable():
     ).read_text(encoding="utf-8")
     assert "schema_version" in authoring_contract
     assert "package digest" in authoring_contract
+    ui_builder = skills["vesconte-ui-builder"].skill_text
+    assert "Questions before words" in ui_builder
+    assert "Removing a visual or control that carried information is a regression" in ui_builder
+    assert "add a PromptPanel\n  variant" in ui_builder
+    assert "static and fake, generated\n  client-side" in ui_builder
+    assert "Budgets limit words, not information" in skills["vesconte-ui-writer"].skill_text
+    ui_critic = skills["vesconte-ui-critic"].skill_text
+    assert "**Information inventory**" in ui_critic
+    assert "**Blank screen**" in ui_critic
+    assert "**Locked previews carry no real data**" in ui_critic
+    ui_calibration = (
+        ROOT / "team-skills/skills/vesconte-ui-critic/references/calibration.md"
+    ).read_text(encoding="utf-8")
+    assert "**2026-12-01 · redesign round 2: watchlist and locked Picks** · rejected" in ui_calibration
+    assert "nao basta simplesmente reduzirmos o texto" in ui_calibration
     dify = skills["dify-workflow-operations"]
     assert "Workspace-dependent" in dify.skill_text
     assert "trace-repair.md" in dify.skill_text
