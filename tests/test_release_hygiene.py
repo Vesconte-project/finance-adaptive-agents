@@ -145,6 +145,7 @@ def test_canonical_skill_catalog_is_safe_and_portable():
             "active",
         ),
         ("verify-against-the-host", "verify-against-the-host", "active"),
+        ("vesconte-model-selection", "vesconte-model-selection", "active"),
         ("vesconte-ui-builder", "vesconte-ui-builder", "active"),
         ("vesconte-ui-critic", "vesconte-ui-critic", "active"),
         ("vesconte-ui-orchestrator", "vesconte-ui-orchestrator", "active"),
@@ -157,6 +158,7 @@ def test_canonical_skill_catalog_is_safe_and_portable():
     )
     assert catalog.descriptor.organization_only_skill_ids == (
         "finance-production-release-channel",
+        "vesconte-model-selection",
         "vesconte-ui-builder",
         "vesconte-ui-critic",
         "vesconte-ui-orchestrator",
@@ -265,8 +267,34 @@ def test_canonical_skill_catalog_is_safe_and_portable():
     for reference in ("wave-2026-11-30.md", "learning-loop.md", "sources.md"):
         assert reference in ui_orchestrator
         assert (ui_skill_dir / "vesconte-ui-orchestrator/references" / reference).is_file()
+    assert "`vesconte-model-selection`" in ui_orchestrator
+    model_selection = flat(skills["vesconte-model-selection"].skill_text)
+    assert "## 1. Decision table" in model_selection
+    assert "## 3. Effort: default, escalate, step down" in model_selection
+    assert "## 5. Our measurements" in model_selection
+    assert "## 6. Updating this skill" in model_selection
+    assert "Last reviewed: **2026-12-01**" in model_selection
+    assert "**Never switch a tier silently:**" in model_selection
+    assert "`effort: xhigh because <reason>; budget <N>M tokens; stop if <condition>`" in model_selection
+    assert "| M1 |" in model_selection and "**running**" in model_selection
+    assert "Founder sees the change." in model_selection
+    table_rows = [
+        line
+        for line in skills["vesconte-model-selection"].skill_text.splitlines()
+        if line.startswith("| ") and line.split("|")[1].strip().isdigit()
+    ]
+    assert 1 <= len(table_rows) <= 15
+    for reference in (
+        "evidence.md",
+        "sources.md",
+        "measurements.md",
+        "update-procedure.md",
+    ):
+        assert reference in model_selection
+        assert (ui_skill_dir / "vesconte-model-selection/references" / reference).is_file()
     assert catalog.by_id()["vesconte-ui-orchestrator"].organization_scope == "Vesconte-project"
     for ui_skill_id in (
+        "vesconte-model-selection",
         "vesconte-ui-builder",
         "vesconte-ui-critic",
         "vesconte-ui-orchestrator",
