@@ -81,9 +81,8 @@ image or control that answers it at a glance. Copy only labels what the visuals 
 - Go beyond the basic table: when the questions are comparisons, distributions or
   strengths and weaknesses, a plain table on an empty page is not an answer.
 - A chart is legible when: every glyph has a key on screen; a missing value is never drawn
-  at the scale's 0 or anywhere on it (the watchlist shows "QAS —"; the dash conflicts with
-  the ticker-page rule and the founder has not ruled, so follow the nearest exemplar on the
-  same kind of surface and flag it in the brief); nothing is lit on load without a reader
+  at the scale's 0 or anywhere on it: its place holds the dashed missing-value mark with its
+  reason ("QAS" and the mark in a strip head; founder FV-19, 2026-12-01); nothing is lit on load without a reader
   action; numbers sit on a fixed baseline; the filled share looks bigger than the empty one
   in both themes; reference marks (median) are labelled and distinct from data marks. Test
   with the smallest and largest realistic counts (e.g. 4 and 12 companies) and a missing value.
@@ -126,8 +125,15 @@ Rules:
 
 - Render order is loading → error → empty → content. Loading keeps the layout (skeleton at
   the content's size); never flash "No data" while loading.
-- A missing value is never shown as `0`. Zero is a real value; missing is "—" with an
-  accessible name, or the block's `empty` state.
+- **A missing value is the dashed mark with its reason** (`components/ui/MissingValue.tsx`,
+  founder FV-19, 2026-12-01), never "—", a blank or `0`; zero is a real value. The reason is
+  in the accessible name, in a tip on hover, keyboard focus and tap, or written on the mark
+  (`label`) where there is room. Formatters return `null` and the caller draws the mark. A
+  whole block with nothing is its `empty` state; a feature not arrived stays `BeingBuilt`.
+- **Dates are month first, in UTC, from `lib/format-date.ts` only** (founder FV-20,
+  2026-12-01): `Nov 28, 2026`, `Nov 28` in the current year, `Nov 28, 14:12 UTC`, `Nov 2026`;
+  compact ticks `Nov`, `Nov '26`. Never `toLocaleDateString` or `Intl.DateTimeFormat` in a
+  component; `tests/format-guard.test.ts` fails on both and on a value drawn as a dash.
 - Filtered to zero is `empty` with "Clear filters", never a create action.
 - **No state is a plain card.** Never create a state component (`*Empty*`, `*Error*`,
   `*Unavailable*`, `*Unpublished*`, dashed boxes, `if (!data) return <p>…</p>`); when a state
@@ -229,7 +235,8 @@ Finance data:
 
 A paragraph under a page title; a new component with no ladder; a state that is not a
 PromptPanel, or a plain card where a variant belonged; a chart or control from an earlier
-round gone with no better replacement; a glyph with no key; a missing value drawn at 0; a
+round gone with no better replacement; a glyph with no key; a missing value drawn at 0, as
+"—" or blank; a date formatted outside `lib/format-date.ts`; a
 plain table on empty space; a locked preview whose content came from the API; a tone in
 green and red; a threshold the contract does not send; a sticky panel measured only at 390;
 dark tuned by copying light; focus lost to `<body>`; an IP address in a screenshot; a change

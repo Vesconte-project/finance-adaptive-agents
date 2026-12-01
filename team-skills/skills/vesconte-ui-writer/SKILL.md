@@ -107,9 +107,11 @@ What shipped: "The weekly ranking stays free." with [See plans] [Sign in].
 
 - A scale once per screen ("Scores 0–100"), not on every cell.
 - A rank with its base: "3rd of 11". A reference mark named once: "median 61".
-- A missing value is "—" after its name ("QAS —"), with an accessible name ("QAS no score").
-  Open inconsistency: the ticker-page rules ban dashes in place of values and the founder has
-  not ruled; follow the nearest exemplar on the same kind of surface and flag it.
+- A missing value is the dashed mark with its reason, never "—", a blank or 0 (founder FV-19,
+  2026-12-01). The reason is 1–3 words in the reader's terms, one term per reason: "Not
+  scored", "Not reported", "Not calculated", "Not known" (`lib/missing-value.ts`), with the
+  source's own hint as the detail. Its accessible name starts with what is missing: "Income:
+  Not scored". Write the reason, never why it is missing internally.
 - A return names its benchmark and period: "+11.6% vs SPY +8.2%". A total names its window:
   "Last 30 days shown", once, not twice beside each other.
 - A glyph legend in one line, in the data's own words: "✓ 4 OK · – 4 Warning · ✕ 1 Problem".
@@ -123,13 +125,16 @@ What shipped: "The weekly ranking stays free." with [See plans] [Sign in].
 - Headings alone must give the gist of the screen.
 - No two sibling list items start with the same word.
 - Sentence case everywhere. No period in titles, headings, buttons or tooltips' titles.
-- Use digits, contractions ("didn't"), the U+2212 minus sign and "—" only as the
-  missing-value glyph. No "&", "e.g.", "etc." or emoji. No em dash inside sentences
-  (proposal, not yet founder-approved).
+- Use digits, contractions ("didn't") and the U+2212 minus sign. "—" is never a value. No
+  "&", "e.g.", "etc." or emoji. No em dash inside sentences (proposal, not yet
+  founder-approved).
 - **One term per thing** on a page and across pages: "picks", "ranking" and "rankings" on one
   screen became "ranking". The same verb for the same action everywhere.
-- One date format within a page, the one its exemplar uses. The site has not settled one
-  (the watchlist writes `Nov 28`, the account page en-GB); do not invent a third.
+- **One date format on the whole site, month first, in UTC** (founder FV-20, 2026-12-01):
+  `Nov 28, 2026`; `Nov 28` in the current year where the surface omits the year; `Nov 28,
+  14:12 UTC` with a time; `Nov 2026` for a month; `14:12` only beside a once-stated "Times in
+  UTC". All from `lib/format-date.ts`. Reading dates in each reader's locale and language is
+  a recorded future initiative; do not build it.
 
 ## 6. Procedure
 
@@ -150,4 +155,5 @@ A subtitle under a page title; "rather than" anywhere; a state that explains why
 missing; a button that is not a verb; Title Case; "please"; a description repeating its
 title; a sentence over 20 words; a chart that lost its legend, axis or units in a copy cut;
 "Positive" or "Negative" on a status; a sign-in that leads back to the same lock; two terms
-for one thing; a placeholder cut off at a tablet width.
+for one thing; a placeholder cut off at a tablet width; "—" for a missing value; a date
+written day first.

@@ -120,6 +120,27 @@ dropped into the site reads as "muito más"; bring it into our page, tabs and st
 Rule: builder section 5 (a plan table is the gating code; tone in the contract's words);
 `design-system.md` "States"; `/account` and `/models/alerts` as shipped in PR #156.
 
+**2026-12-01 · missing values, the whole site** · direction (FV-19): a dashed mark, not "—"
+> o C é capaz de ser o melhor. retira todo o tipo de confusoes acho.
+
+Gist: of the options put to him, the dashed empty mark with its reason (the "Being built"
+dashed language at the size of one value) removes the confusion between missing, zero and
+punctuation. Calibration point: "QAS —" in the accepted watchlist is now a finding; a mark
+whose reason shows only on hover fails touch and is a finding too.
+Rule: `design-system.md` "Missing values"; `components/ui/MissingValue.tsx`.
+
+**2026-12-01 · dates, the whole site** · direction (FV-20): month first, UTC, everywhere
+> podes seguir com o A para deixarmos tudo igual. mas acho que deixa um ponto para o futuro
+> que é a forma como as pessoas à volta do mundo lêem. se calhar deveriamos estar a mudar de
+> acordo onde estás. mas isso também fica uma situação para o futuro. que podemos mudar as
+> linguas e tal
+
+Gist: one format everywhere (`Nov 28, 2026`); locale-aware dates and languages are a later
+initiative, recorded and not built. Calibration point: `28 Nov` (en-GB) beside `Nov 28` on
+another page, or a day that moves with the reader's zone, is a finding.
+Rule: `design-system.md` "Dates"; `lib/format-date.ts`; playbook "Future: locale-aware dates
+and languages".
+
 ## Rejected
 
 **2026-11-30 · redesign wave 1 (states, personal area, markets, signals)** · rejected (FV-10)
