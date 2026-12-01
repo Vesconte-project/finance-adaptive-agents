@@ -15,6 +15,7 @@
 | One owner per shared file; conflict hotspots; integration order | The wave's integration (2026-12-01): three copies of one PromptPanel band, six conflicts in `lib/state-copy.ts`, a duplicated search button |
 | Commit often under usage limits | A round-2 fix round lost with nothing committed, 2026-12-01 |
 | Merge is not installed | Station agreement, "PR CI and release status" |
+| Model, provider and effort per task type, from public benchmarks | Skill `vesconte-model-selection` (its `references/sources.md`), 2026-12-01 |
 
 Limits: one wave on one product. The rules are the team's practice after that wave, not
 tested elsewhere. The founder accepted the wave as a whole; his nitpicks are still to come.

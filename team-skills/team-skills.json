@@ -8,6 +8,7 @@
   ],
   "organization_only_skill_ids": [
     "finance-production-release-channel",
+    "vesconte-model-selection",
     "vesconte-ui-builder",
     "vesconte-ui-critic",
     "vesconte-ui-orchestrator",
