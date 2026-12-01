@@ -1,0 +1,42 @@
+# Our measurements
+
+One entry per comparison on a real unit. Add the entry the day the unit closes, from the unit's
+report and the critic's verdict, not from memory. Fields: date, unit and repo, which model, provider
+and effort ran each arm, calls and typical context (tokens), total tokens, fix rounds, critic or
+check verdict, cost estimate, caveats (what differed between arms: brief, scope, critic, time of
+day). A single run is an observation; do not change the table on one entry.
+
+Cost estimate = input tokens at the cache-read price + fresh input + output, at the model's list
+price ([evidence.md](evidence.md) section 1); say so when it is an estimate.
+
+## M1: listing-states round-3 fix, Sonnet 5.5 high instead of Opus 5.5 high (running)
+
+Started 2026-12-01 by the orchestrator at the founder's request. The fresh critic's verdict and
+the unit's token use will be recorded here by whoever closes the unit. If this entry is still
+"running" after two weeks, ask the orchestrator for the outcome.
+
+Recorded before the result, so it can be falsified:
+
+- Public evidence for Sonnet: Anthropic says Sonnet 5.5 is "strongest at well-scoped everyday
+  tasks, fixing bugs" and "a sharp eye for design", and scores within 2 to 3 points of Opus 5.5 at
+  `max` on CursorBench, OSWorld and GDPval-AA.
+- Public evidence against: on FrontierCode 1.1 (would a maintainer merge the change) Sonnet 5.5 at
+  `max` scores 46.2 against Opus 5.5's 54.4, an 8-point gap; on the Artificial Analysis index at
+  `high`, Sonnet 5.5 scores 41 and Opus 5.5 52 (Opus at `medium` 48); in the Coding Agent Index Sonnet is only listed at `max`
+  (56.3, $11.40, 87 minutes, 26M tokens).
+- Prediction: the fix is well scoped, so Sonnet 5.5 high passes the critic in at most the same
+  number of rounds as the Opus 5.5 high baseline, at up to 50% lower list-price cost if token counts
+  are equal. If Sonnet needs one more round or uses more tokens, the saving disappears (at `max`
+  Sonnet used 26M tokens per task against Opus's 16M in the coding index).
+- Decision rule: Sonnet 5.5 high becomes the default for row 3 fix rounds (not new builds) only if
+  two units in a row match the Opus baseline on rounds and verdict.
+
+| Arm | Model · effort | Rounds | Critic verdict (SHA) | Tokens (calls × context) | Cost estimate | Notes |
+| --- | --- | --- | --- | --- | --- | --- |
+| A | Sonnet 5.5 · high | | | | | |
+| baseline | Opus 5.5 · high (earlier rounds of the same unit, or the closest comparable unit) | | | | | |
+
+## Other comparisons
+
+M2 to M10 are listed in SKILL.md section 5. Copy the entry template above, one heading per
+comparison, when they run.
