@@ -18,6 +18,8 @@
 | AI style vocabulary as a flag list (not proof of authorship) | Kobak et al. https://arxiv.org/abs/2406.07016 ; Wikipedia list above |
 | Approved budgets and banned terms | Founder decision 1, 2026-11-30 |
 | Budgets limit words, not information; never cut a label that makes a chart legible | Founder correction, 2026-12-01 (verbatim in `vesconte-ui-critic/references/calibration.md`) |
+| Copy per audience, no dead ends; "Pro has no checkout yet." cut; one term ("ranking"); contract words for tone (OK, Warning, Problem); shorter variant instead of a truncated placeholder | Round-3 critiques (navigation, account, alerts), 2026-12-01; shipped in finance-frontoffice PR #156, accepted by the founder 2026-12-01 ([shipped-2026-12-01.md](shipped-2026-12-01.md)) |
+| Budgets, note ≤5 words, the reader's own words kept in a heading, the copy lint and its baseline | finance-frontoffice `docs/design/design-system.md` "Copy" on main after PR #156 |
 
 Limits: the reading studies date from 1997–2011 (direction still holds per NN/g). Budgets are
 starting values; tuned values live in finance-frontoffice `docs/design/design-system.md`.
