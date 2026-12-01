@@ -19,6 +19,16 @@ anything. The agents had loaded generic skills that pull the other way: `fronten
 ("take one real aesthetic risk"), `make-interfaces-feel-better` ("shadows over borders"),
 Vercel `web-design-guidelines` (Title Case).
 
+## Round-2 correction (2026-12-01)
+
+Round 2 followed the budgets, and the critic passed it, but the founder found the watchlist
+"boring": cutting copy had also removed the segmented sort control and the per-dimension
+chart. A confusing chart was deleted instead of being redesigned. The locked Picks used a
+plain card although PromptPanel was the agreed pattern. Founder's words (verbatim, Portuguese)
+are in the critic's calibration set (`vesconte-ui-critic/references/calibration.md`). Rules
+produced: questions before words, a lost visual is a regression, add PromptPanel variants
+instead of plain cards, locked previews use fake client-side placeholders.
+
 ## Rules and where they come from
 
 | Rule | Source |
@@ -39,6 +49,9 @@ Vercel `web-design-guidelines` (Title Case).
 | Engagement features raise trading frequency and risk | FCA 2024 experiment https://www.fca.org.uk/publications/research-notes/research-note-digital-engagement-practices-trading-apps-experiment ; FCA 2022 https://www.fca.org.uk/publications/research-articles/gaming-trading-how-trading-apps-could-be-engaging-consumers-worse |
 | Quantities by position and length, not colour | NN/g https://www.nngroup.com/articles/dashboards-preattentive/ |
 | Verifiable sources, visible dates, value before asking | Stanford Web Credibility Guidelines https://credibility.stanford.edu/guidelines/index.html ; NN/g https://www.nngroup.com/articles/trustworthy-design/ |
+| Reader questions get a visual encoding; a lost visual is a regression; redesign a confusing chart, don't delete it; beyond the basic table; PromptPanel variants over plain cards | Founder correction, 2026-12-01 |
+| Erase non-data ink, not data: cutting decoration must not cut information | Tufte, *The Visual Display of Quantitative Information* (2nd ed., 2001), data-ink ratio |
+| Access control enforced in the browser can be bypassed by editing page state; gated data never reaches an unentitled client | OWASP Top 10 2021 A01 *Broken Access Control*, https://owasp.org/Top10/A01_2021-Broken_Access_Control/ |
 | Look at the rendered page; one batched look, one fix batch, one confirming look | impeccable; nutlope/hallmark; Anthropic, *Harness design for long-running application development*, https://www.anthropic.com/engineering/harness-design-long-running-apps |
 
 ## Limits

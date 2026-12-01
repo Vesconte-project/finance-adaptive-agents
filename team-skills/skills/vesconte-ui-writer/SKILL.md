@@ -1,6 +1,6 @@
 ---
 name: vesconte-ui-writer
-description: Use when writing or reviewing any visible string in the Vesconte frontoffice (titles, headings, buttons, labels, PromptPanel invite, locked, error and empty states, captions, tooltips). Applies the founder-approved word budgets, the banned-phrase list, the state message structure, front-loading and sentence case, with before→after rewrites from the rejected 2026-11-30 wave. Not for long-form research prose, PR text or Notion pages.
+description: Use when writing or reviewing any visible string in the Vesconte frontoffice (titles, headings, buttons, labels, PromptPanel invite, locked, error and empty states, captions, tooltips). Applies the founder-approved word budgets (which limit words, never information or the labels that make a chart legible), the banned-phrase list, the state message structure, front-loading and sentence case, with before→after rewrites from the rejected 2026-11-30 wave. Not for long-form research prose, PR text or Notion pages.
 ---
 
 # Write Vesconte interface copy
@@ -9,7 +9,9 @@ The decision this Skill changes: **default to no words.** Data, labels and contr
 the screen; a sentence earns its place only if removing it loses a fact. People scan: on an
 average page they read about 20–28% of the words, and concise, scannable, objective text
 tested 124% more usable (NN/g). The wave the founder rejected on 2026-11-30 failed on words
-first. Rewrites from it: [references/rewrites-2026-11-30.md](references/rewrites-2026-11-30.md).
+first. Round 2 then over-corrected and the founder rejected it too (2026-12-01): "não basta
+simplesmente reduzirmos o texto". Fewer words should focus the eye on the data, not empty the
+screen. Rewrites from the first wave: [references/rewrites-2026-11-30.md](references/rewrites-2026-11-30.md).
 Sources: [references/sources.md](references/sources.md).
 
 ## 0. Where the numbers live
@@ -34,6 +36,11 @@ site-wide extension of `tests/ticker-reader-copy.test.ts`), run it; it is the re
 | PromptPanel actions | one verb button, plus at most one secondary |
 
 Count words in the rendered text, not the source. Over budget means cut, not shrink type.
+
+**Budgets limit words, not information.** Chart labels, legends, axis titles, units, periods,
+scales and control labels (a segmented sort's options) are labels, outside the prose budget.
+Never cut one to save words: a chart without them is illegible. If a sentence over budget
+carries a fact, hand the fact to a visual (with the builder) instead of dropping it.
 
 ## 2. Banned
 
@@ -93,6 +100,7 @@ Every invite, locked, error and empty state is a PromptPanel. Write it in this o
 1. Inventory every visible string on the changed screens, rendered, in a table: place,
    element, text, word count, budget.
 2. Cut first: for each sentence, delete it and ask what fact was lost. No fact lost, it goes.
+   A fact lost means it stays, or it moves into a chart, mark or label; it is never dropped.
 3. Rewrite what remains to budget and structure; check the banned list.
 4. Read it aloud: would a person say this to a colleague? Could it be pasted onto any other
    product unchanged? Then it is filler.
@@ -102,4 +110,4 @@ Every invite, locked, error and empty state is a PromptPanel. Write it in this o
 
 A subtitle under a page title; "rather than" anywhere; a state that explains why data is
 missing; a button that is not a verb; Title Case; "please"; a description repeating its
-title; a sentence over 20 words.
+title; a sentence over 20 words; a chart that lost its legend, axis or units in a copy cut.

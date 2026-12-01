@@ -22,6 +22,8 @@
 | Corrections become dated rules; a check beats a sentence | emilkowalski `learn-taste` |
 | Finance presentation checks (red, ranges, engagement) | Bazley et al. 2021; Glaser et al. 2019; FCA 2024 https://www.fca.org.uk/publications/research-notes/research-note-digital-engagement-practices-trading-apps-experiment |
 | Review loop, contact sheet ≤3 decisions, verdicts become dated rules | Founder decision 5, 2026-11-30 |
+| Information inventory and blank-screen test; locked previews carry no real data | Founder correction, 2026-12-01 (calibration set) |
+| Client-side gating can be bypassed by editing page state | OWASP Top 10 2021 A01, https://owasp.org/Top10/A01_2021-Broken_Access_Control/ |
 
 Limits: none of the LLM-critique studies used current frontier models or data-dense finance
 screens; treat recall as setup-dependent. No third-party pack is vendored.

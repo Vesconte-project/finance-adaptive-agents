@@ -1,6 +1,6 @@
 ---
 name: vesconte-ui-critic
-description: Use when reviewing Vesconte frontoffice screens built by another agent before the founder sees them. A separate, skeptical, read-only evaluator with fresh context runs scripted checks first, then compares before against after, rates Nielsen heuristic findings 0–4 (3–4 block), runs the 5-second, headings-only and removal tests, calibrates against founder-accepted and founder-rejected screens, and returns one contact sheet with at most three decisions. Not for the builder reviewing its own work, and not a substitute for the founder's verdict.
+description: Use when reviewing Vesconte frontoffice screens built by another agent before the founder sees them. A separate, skeptical, read-only evaluator with fresh context runs scripted checks first, then compares before against after (including an information and visual-richness inventory: less information or fewer meaningful visuals than before fails), checks that locked previews carry no real data, rates Nielsen heuristic findings 0–4 (3–4 block), runs the 5-second, headings-only, blank-screen and removal tests, calibrates against founder-accepted and founder-rejected screens, and returns one contact sheet with at most three decisions. Not for the builder reviewing its own work, and not a substitute for the founder's verdict.
 ---
 
 # Critique Vesconte frontoffice screens
@@ -45,6 +45,12 @@ sorry, please, oops and exclamation marks; search the diff for new components na
 `*Empty*`, `*Error*`, `*Unavailable*`, `*Unpublished*`, `*Locked*` that are not PromptPanel.
 Any breach of an approved budget or banned term is severity 3 or higher.
 
+**Locked previews carry no real data** (founder, 2026-12-01). For every locked or invite
+block with content behind the panel, load it signed out and on a free account with the
+network log open: no request to the gated data's endpoint, and nothing in any response, the
+DOM (hidden and blurred nodes included) or inline page data matches what an entitled account
+sees (compare tickers, values and dates). Real data present → severity 4, blocks.
+
 ## 2. Inputs you need
 
 Before and after captures of every changed screen at 390 px and 1440 px, light and dark,
@@ -60,6 +66,13 @@ score out of 10: designers agree poorly on absolute quality (α 0.37), and an of
 model was near chance even on pairwise choices. So make a forced call against the baseline
 with a named reason, and treat it as a first pass.
 
+**Information inventory** (founder, 2026-12-01), before the pairwise call: list every fact,
+chart, meaningful image and control (a sort, a filter, a toggle) in the before capture, and
+mark each in the after: kept, replaced by a better one (name it) or lost. Anything lost
+without a better replacement, or fewer meaningful visuals than before, is severity 3 and the
+after loses the pairwise call, however much cleaner it looks. Fewer words is not a gain by
+itself; round 2 passed this critic on cleanliness and the founder rejected it as "boring".
+
 **B · Heuristics.** Nielsen's ten, each finding rated after the pass, 0–4:
 0 not a problem · 1 cosmetic · 2 minor · 3 major · 4 catastrophe. Watch especially H2
 (internal language), H4 (a state not on PromptPanel, a new pattern), H8 (paragraphs,
@@ -69,8 +82,14 @@ unrequested UI), H9 (errors without a way on).
 - **5-second**: from the first viewport, say what the page is and its primary action. If
   you cannot, severity ≥3.
 - **Headings-only**: read only headings and first words; the gist must survive.
+- **Blank screen**: list the screen's reader questions; for each, point to the visual that
+  answers it in the first viewport. A question answered only by a plain table or text, or
+  large empty regions where a visual could answer one, → severity 3. A state on a plain card
+  where a PromptPanel variant belonged → H4, severity 3.
 - **Removal**: for each lede, caption, badge, pill, card, icon tile and paragraph, name its
   job and delete it mentally. Clarity improves or nothing is lost → finding "remove".
+  Never "remove" a chart, legend, axis or control that carries information: a confusing
+  chart gets "redesign legible".
 
 **D · Finance and behaviour.** Every change has a base and a period; every score has a
 scale, a date and a peer reference; red only for losses, with a sign; long default range;
