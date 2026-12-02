@@ -40,7 +40,13 @@ veredito que diz o que bloqueia, o que é só para saber e o que o humano tem de
 5. **Olha para os lados, quando aplicável.** Havendo PRs concorrentes, verifica sobreposição,
    integração e ordem de merge; usa `git merge-tree` se disponível e adequado. Se existir
    deploy associado, verifica gates e janelas relevantes. Num relatório ou bloco sem estes
-   mecanismos, assinala que não se aplicam; a sua ausência não é um defeito.
+   mecanismos, assinala que não se aplicam; a sua ausência não é um defeito. Se a mudança
+   altera um payload, uma configuração ou um contrato que outro repositório consome, identifica
+   o consumidor e exige o resultado dos seus testes de contrato ou de política contra o
+   candidato; CI verde do produtor e a tua leitura não o substituem. Se não tiveres acesso ou
+   autorização para os correr, não assumas resultado: pede-o ao autor, nomeia o consumidor e o
+   comando, e põe "consumidor não testado" na lista do que bloqueia. Método em
+   `compatibility-ordered-rollout`, se estiver disponível.
 6. **Pergunta pelos modos de falha.** Falha parcial que bloqueia tudo, custo sem trabalho,
    verificação que só prova existência, ausência de dado a fabricar dado, rollback testado e
    passos humanos em falta. Lê cada caminho de erro como se fosse acontecer amanhã.
@@ -67,6 +73,7 @@ a ser decisões do dono.
 - O veredito repete a descrição do autor.
 - Não identifica o objeto nem distingue provas verificadas de afirmações do autor.
 - Omite a base instalada ou PRs paralelos quando influenciam a decisão.
+- Aprova uma mudança de contrato sem dizer que consumidor a lê nem se os testes dele correram.
 - Omite limites de verificação ou passos humanos necessários; se não existirem, diz isso.
 - Repete suites completas sem dizer que mudança ou dúvida nova essa repetição esclarece.
 
