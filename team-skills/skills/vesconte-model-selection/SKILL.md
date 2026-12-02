@@ -1,180 +1,256 @@
 ---
 name: vesconte-model-selection
-description: Use when choosing or changing the model, provider and effort level for a Vesconte agent or delegate, or when a new model ships and the choice must be updated. Gives a benchmark-based decision table from task type (orchestration, frontend build, visual critic, backend/data/finance code, code and security review, mechanical fixes and CI, long-horizon autonomous work, research, UX copy, quant/ML research, cheap reads) to a default among Claude (Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5) and Codex (GPT-6.2 Astra and Sol, 6.1 Terra, 6 Luna), when xhigh is justified and must carry a written reason, when to step down, cost and context rules, the station's own measurements, and the procedure to place a new model. Not for prompt wording, and it grants no spending, account or merge authority.
+description: Use when choosing or changing the model, provider account and effort for a Vesconte agent or delegate, when a subscription or provider is added or dropped, when a usage limit is hit, or when a new model ships. Three layers. Layer 1 is a stable, provider-neutral table from task type (orchestration, hard calls, frontend build, visual critic, backend/data/SQL/finance, code and security review, mechanical CI and PR work, long-horizon autonomous work, research, UX copy, quant/ML, cheap reads) to a capability tier, traits, relative effort, escalation and step-down rules, and whether a reviewer from another model family is required. Layer 2 is a dated placement of today's models into those tiers, with benchmark evidence. Layer 3 is the roster of paid accounts, with quota limits, preference order and parallel caps. Also gives the selection rule and the procedures for provider changes, new models and the monthly refresh. Not for prompt wording. Grants no spending, account or merge authority.
 ---
 
 # Choose the model, provider and effort
 
-The decision this Skill changes: **pick the cheapest model and effort that clears the unit's
-check, and pay more only for a stated reason.** Cost per completed unit decides, not price per
-token and not the vendor's top benchmark number. The founder's rule (2026-12-01): start from public
-evaluations, not from our own trials, then measure on real units. Evidence with sources and dates:
-[references/evidence.md](references/evidence.md) and [references/sources.md](references/sources.md).
-Our own comparisons: [references/measurements.md](references/measurements.md). Last reviewed:
-**2026-12-01**; if this is more than 90 days old or a new model is listed by
-`orchestrator_capabilities`, run section 6 first.
+**The decision:** pick the cheapest available model and effort that meets the task's capability
+requirement. Take it from the highest-preference account that still has quota. Pay more only for a
+stated reason. Cost per completed unit decides, not price per token or a vendor's best benchmark.
 
-This Skill grants nothing. Spending, provider accounts, merging and deploying follow the founder's
-standing authorization and the station workflow. **Never switch a tier silently:** when you pick a
-different model or effort than the table says, say so and why in the brief and the report.
+This Skill grants nothing; spending, accounts, merging and deploying follow the station workflow.
+**Never switch a tier silently:** if you pick a different model, account or effort than this Skill
+gives, say so and why in the brief and in the report.
 
-## 1. Decision table
+## 1. Three layers, three change rates
 
-"Codex" is the station's ChatGPT accounts (cf, then ls) used through T3; "Claude" is `claudeAgent`.
-Station order (founder, 28–30/11): Codex while it has tokens; when it reports a usage limit or out
-of credits, use the Claude column for new and retried work and do not retry Codex that day. The
-order is a budget rule, not a quality claim. Bold marks the pick with the strongest evidence when you
-may choose either provider. Effort is `high` unless the row says otherwise.
-Confidence: **H** two independent sources agree; **M** one independent or consistent vendor
-evidence; **P** provisional, vendor numbers or station experience only, and a measurement in
-section 5 will settle it.
-
-| # | Task | Codex has tokens | Claude (Codex out) | Step up, reason required | Step down or avoid | Conf. |
-| --- | --- | --- | --- | --- | --- | --- |
-| 1 | Orchestrator: briefs, splitting units, integration, talking to the founder | Astra 6.2 medium | **Opus 5.5 high** (medium while only dispatching or waiting) | Fable 5.2 high for one hard decision turn | No lead that runs builders in its own process; not Sonnet or Haiku | P |
-| 2 | One-off hard call: architecture, correctness proof, bug two attempts failed | Astra 6.2 high (xhigh only measured) | **Fable 5.2 high** | none above this; never `max` | Do not keep the session; hand the result to a cheaper agent | M |
-| 3 | Frontend build, one page or unit | **Sol 6.2 high** | Opus 5.5 high | Astra 6.2 high or Fable high when the critic found the same structural miss twice | Sonnet 5.5 high is being measured (M1); not Haiku, Luna or Terra | P |
-| 4 | Visual critic: screenshots, contact sheet, fresh per round, on the exact SHA | Astra 6.2 high, only when the builder was Claude | **Opus 5.5 high**, the usual case: the builder is Codex | Fable 5.2 high for the integration critic only | Other family than the builder; Sonnet or Terra only after M3 | P |
-| 5 | Backend, data pipelines, SQL, finance logic with tests | **Sol 6.2 high**; Astra 6.2 high when money, schema or several services are involved | Opus 5.5 high; Sonnet 5.5 high only for a well-scoped unit | Fable 5.2 high after one failed fresh attempt | Sol medium for scripted edits; not Haiku or Luna | M |
-| 6 | Code review (correctness) | Astra 6.2 high on Claude-authored code | **Opus 5.5 high** on Codex-authored code | Second family for finance or schema diffs | Sol medium for a first triage; never the author's own family alone | M |
-| 7 | Security review | Astra 6.2 high, second pass | **Opus 5.5 high**, first pass; union of both, each finding reproduced | Fable 5.2 high for a whole-repo audit, founder aware of the cost | Not Haiku or Luna; see cyber fallback in section 2 | P |
-| 8 | Mechanical: fix rounds, CI, PR, publish, captures | **Sol 6.2 medium** | Sonnet 5.5 medium | Raise one level only if the check shows a skipped step | Sol low for pure renames; never Haiku or Luna for writes | M |
-| 9 | Long-horizon autonomous work (over 1 h) | Astra 6.2 high | **Opus 5.5 high** | Fable 5.2 high when Opus failed twice; xhigh only per section 3 | Stop at about 40M tokens or 2 h without a deliverable | M |
-| 10 | Research: read many sources, compare, extract | Sol 6.2 medium; Luna for lookups | **Sonnet 5.5 medium**; Haiku 5.5 medium for lookups; synthesis on Opus 5.5 high | Fable 5.2 high for open-ended synthesis | Fan-out of several agents costs about 15× a chat: only when the answer is worth it | M |
-| 11 | UX copy and microcopy under word budgets | Astra 6.2 low | **Opus 5.5 medium** | none; the copy lint and critic decide | Sonnet 5.5 medium; not Luna | P |
-| 12 | Quant and ML research, data debugging | **Astra 6.2 high** | Fable 5.2 high; Opus 5.5 high | More wall-clock time before more effort | Not Sonnet or Haiku; seeds and scripts committed | M |
-| 13 | Cheap high-volume reads: logs, grep summaries, classification, compaction | **Luna 6 medium** | Haiku 5.5 medium | none | Read-only, bounded output; never a decision or a write | M |
-
-Per-token prices ($ input/output per million): Fable 5.2 8/40, Opus 5.5 4/20, Sonnet 5.5 2/10,
-Haiku 5.5 0.10/0.50, Astra 6.2 8/40, Sol 6.2 2/10, Terra 6.1 1/5, Luna 6 0.10/0.50. On the
-independent coding sets Sol and Astra finish a task for a tenth to a sixth of the cost of the best
-Claude row (evidence section 2); on Design Arena the top four builders are within noise.
-
-## 2. Why these defaults, in one screen
-
-- **Quality ceiling is Fable 5.2, value is Opus 5.5 or Sol 6.2.** Artificial Analysis: Fable
-  `high` 62 equals `xhigh` 62 at 61% of the time; Opus `medium` 48, `high` 52, `xhigh` 58;
-  Astra `high` 60; Sol `high` 55. Coding-agent index with real cost per task: Fable `high` 58.2
-  at $7.51 matches Opus `max` 58.2 at $12.61; Sol `high` 47.5 at $0.76; Astra `high` 52.3 at $2.37.
-- **Sonnet 5.5 `high` is a real step down** on the general index (41, below Opus `medium` 48). The
-  vendor says it matches Opus on benchmarks at `max` and is strongest on well-scoped work, so use
-  it where the unit is well specified and measure it (M1).
-- **Haiku 5.5 and Luna are for reading.** Coding-agent index 29.6 and 25.9; Anthropic says Haiku
-  skips searches and checks at `low` in long prompts.
-- **Different family reviews.** One review pass by a single model misses defects that independent
-  families find (single preprint, models unnamed); the builder is never its own critic. Use the
-  other provider where the table has one.
-- **Security.** Claude's cyber safeguards can hand a task to an older Claude model; Artificial
-  Analysis logged about 10% such fallbacks on one eval. Treat a review that looks shallow as
-  possibly a fallback, ask for the model used, and require a reproduction for every finding
-  (independent papers show high false-positive rates for LLM detectors).
-- **Benchmarks that do not match our work** (frontend, visual critique, orchestration, SQL and
-  finance, copy): [references/evidence.md](references/evidence.md) section 3 lists each gap. Rows
-  marked P rest on vendor numbers or station experience.
-
-## 3. Effort: default, escalate, step down
-
-- **Default `high`; `medium` for mechanical work, scripted edits and reading.** Vendor docs agree:
-  Fable and Opus "start with high" or the model default; Sonnet "medium for well-specified tasks";
-  Haiku "medium"; Codex "Sol at medium". Founder default: `high`; `medium` for mechanical work.
-  Defaults differ by surface (Opus 5.5 API `medium`, Sonnet 5.5 `high`; T3 Codex 6.2 Astra defaults to
-  `low`, Sol to `low` on cf and `medium` on ls): **write the model and effort in every delegate brief and
-  pass them explicitly in `delegate_task`.**
-- **`xhigh` only when all of these hold, written in the brief:** (a) the task is hard and long
-  (Anthropic: over 30 minutes, token budgets in the millions) or a one-off hard decision; (b) a
-  fresh attempt at `high` already failed the unit's check, or a measurement shows a gain; (c) a
-  test, critic or reproduction will verify the result, so the extra tokens buy checked work;
-  (d) a token budget and a stop condition are named; (e) it is one agent, never a batch (12
-  `xhigh` agents used 1.19B tokens on 2026-12-01 without a clearly better verdict). Brief line:
-  `effort: xhigh because <reason>; budget <N>M tokens; stop if <condition>`.
-- **Never `max`, Codex `ultra`, `ultracode`, `ultrathink` or fast mode** unless the founder asks.
-  Fable 5.2 `max` scored below Fable `high` on the coding index at 5.9× the cost; Codex `ultra`
-  spawns subagents; fast mode is 2× the price.
-- **Raise effort or raise the model?** Anthropic: if the agent skipped a file, a test or half a
-  refactor, raise effort; if it had all context, tried, and was wrong, raise the model. Lower
-  effort is not always cheaper per task (Fable `low` $2.49 against `medium` $2.89).
-- **Step down** after two consecutive units at a level pass the critic or tests in round 1 with
-  only minor findings and under half the token budget: try one level lower (or the cheaper model)
-  on the next unit and record it in section 5. Step back up on the first skipped check.
-- **Time beats effort for research problems.** On ML debugging, more wall-clock time moved results
-  far more than effort did; give the agent time and a checkpointed budget before raising effort.
-
-## 4. Cost and context rules
-
-Cost per task is roughly context size × number of calls × cache-read price, plus output. Station
-measurement 2026-12-01: 1.19B context tokens in 12 `xhigh` sessions (about 99M each), 0.72B in 45
-`high` sessions (about 16M each), one lead with 1,495 calls at about 384k context.
-
-1. **One agent per unit.** No lead that runs builders as subagents in its own process. The
-   orchestrator launches each unit directly with its own model and effort line in the brief.
-2. **No polling.** No Monitor loops, heartbeats or sleep-checks: each wake-up re-sends the whole
-   context. One blocking wait (`ci wait`, `t3_background_wait`) or end the turn. Stop background
-   commands you do not need; idle check-ins also resend the full context.
-3. **Keep context small.** Logs to files and grep; never cat them. Build one contact sheet and
-   read it once (a 1920×1080 screenshot is about 2,700 tokens, re-read on every later call). Read
-   only the file ranges you need. Delegate verbose reads to a cheap read-only agent (row 13).
-4. **Fresh agent per round.** After a rate limit or for a fix round, start a new agent from the
-   branch with a short summary; never resume a bloated one. `/clear` is free; compaction is a large
-   request.
-5. **Parallelism has a price.** Several agents resend their own contexts; a multi-agent fan-out
-   costs about 15× a chat. Fan out only when units are independent and the value justifies it.
-6. **Report cost.** Every unit report states approximate tokens (calls and typical context), the
-   model, effort and rounds used. Stop a unit at about 40M tokens or 2 hours without something to
-   show, and tell the founder.
-7. **Set `max_tokens` generously at `xhigh`** and use the prompt, not effort, to control reply
-   length (Anthropic: effort barely changes reply length).
-
-## 5. Our measurements
-
-Public benchmarks set the starting table; each row below is a comparison to run on a real unit and
-write into [references/measurements.md](references/measurements.md) (date, unit, models and
-efforts, calls and context, tokens, rounds, critic verdict, cost). A result changes the table only
-through section 6 and with the founder seeing the change. One run is an observation, not a rule;
-two agreeing runs on different units justify a change.
-
-| ID | Comparison | Metric | Status |
+| Layer | What it says | Changes when | Where |
 | --- | --- | --- | --- |
-| M1 | Frontend fix unit, Sonnet 5.5 high against Opus 5.5 high (listing-states round-3 fix) | fresh critic verdict, rounds, tokens | **running**; prediction recorded in the log |
-| M2 | Frontend build of one page: Sol 6.2 high against Opus 5.5 high, same brief, critic from the other family | critic findings, founder verdict, tokens | to run |
-| M3 | Visual critic on one SHA: Opus 5.5 high against Sonnet 5.5 high, Astra 6.2 high and Terra 6.1 medium, against the calibration set | agreement with recorded founder verdicts, false alarms | to run |
-| M4 | Code review: Opus 5.5 high against Astra 6.2 high on the same diff with known defects | defects found, false positives | to run |
-| M5 | Mechanical fix round: Sol 6.2 medium against Sonnet 5.5 medium against Haiku 5.5 medium | pass on first CI run, tokens | to run |
-| M6 | One declared hard unit at `high` against `xhigh` | critic verdict, tokens | to run, only with a stated reason |
-| M7 | Backend unit: Sol 6.2 high against Astra 6.2 high on finance-data-ops | tests, review findings, tokens | to run |
-| M8 | Copy pass: Opus 5.5 medium against Sonnet 5.5 medium against Astra 6.2 low | lint pass, founder acceptance | to run |
-| M9 | Cheap read: Luna 6 medium against Haiku 5.5 medium on log triage with planted facts | facts recovered, tokens | to run |
-| M10 | Opus 5.5 medium against Fable 5.2 high against Astra 6.2 high on one coding unit (no public Opus row below max) | tokens, rounds | to run |
+| Layer 1 | Task → capability tier, traits, relative effort, escalation, second-family rule | Our kind of work changes (rarely) | This file, section 2 |
+| Layer 2 | Each available model → tier and traits, with evidence and confidence | A model ships or a benchmark moves; it carries an expiry date | [references/placement.md](references/placement.md) |
+| Layer 3 | Paid accounts → models, limits, preference, parallel cap; today's resolved picks | A plan or subscription changes | [references/roster.md](references/roster.md) |
 
-## 6. Updating this skill
+This file names no model, vendor or account. If one appears here, move it to Layer 2 or 3.
 
-Trigger: a model appears in `orchestrator_capabilities` or a vendor release, a price or default
-effort changes, a row's measurement finishes, or the last-reviewed date is over 90 days old.
-Fetch recipes and the exact pages: [references/update-procedure.md](references/update-procedure.md).
+Evidence: [references/evidence.md](references/evidence.md), [references/sources.md](references/sources.md).
+Our comparisons: [references/measurements.md](references/measurements.md).
 
-1. **Vendor facts first** (price, context, default and recommended effort, retirement): Anthropic
-   models overview and effort pages; OpenAI model-selection page and the model's API page. Record
-   them in the evidence file with the fetch date. Tag every figure vendor-reported.
-2. **Independent evidence in this order:** Artificial Analysis model page (index by effort,
-   minutes) and Coding Agent Index (cost per task by agent and effort); Terminal-Bench leaderboard;
-   Design Arena; Epoch Capabilities Index; then the task-specific sources in the update procedure.
-   Skip any board that says it is no longer updated or lists only older models; note that.
-3. **Compare like with like:** same effort, same harness, and cost per task, not per token. Note
-   when the vendor's number is at `max` and ours would run at `high`.
-4. **Place the model.** It replaces a default only if on at least two independent sources it is at
-   least as good as the current default at lower or equal cost per task, or clearly better at a
-   cost the founder accepts. Otherwise it enters as a challenger in section 5. A cheaper tier of
-   an existing model line is judged on the same rule against the current row.
-5. **Edit:** table, section 2 numbers, evidence file, sources, the last-reviewed date, and add a
-   dated line to the change log in the evidence file. Keep the table at or under 15 rows.
-6. **Founder sees the change.** The PR description carries a change summary (old default, new
-   default, evidence, expected cost effect, rows still provisional). Do not merge a table change
-   without the founder having seen it; never switch a running unit's model silently.
-7. **Check the tests:** the catalog tests assert the skill's structure; run them (isolated HOME).
+**Check that Layer 2 is current before you choose.** It is stale when its expiry date has passed or
+`orchestrator_capabilities` lists a model id it does not. If stale, run section 6 first; meanwhile
+use the old placement and say so in the brief.
 
-## 7. Signals you skipped this Skill
+## 2. Layer 1: task → capability requirements
 
-A brief with no model and effort line; `xhigh` or `max` with no written reason; the same family as
-builder and reviewer; a lead agent running builders; a Monitor, heartbeat or sleep-poll; a Haiku or
-Luna agent writing to a repository; a resumed agent with a huge context after a rate limit; a unit
-past 40M tokens or 2 hours with nothing shown; a new model used by default before section 6; a
-cost figure quoted per token instead of per completed unit.
+### Capability vocabulary
+
+These are the same names as `model_requirements` in company-os `agents/profiles`. That file
+already has `strong-reasoning`, `code`, `cheap-reading`, `tool-use`, `quantitative-analysis` and
+`conversation-continuity`. This Skill adds five names: `frontier-reasoning`, `standard-reasoning`,
+`vision-judgement`, `long-horizon` and `concise-writing`. **company-os should adopt the same five
+names**, so that a profile's requirements and this table mean the same thing.
+
+**Tiers.** Each task needs the lowest tier that meets it. A higher tier always satisfies a lower one.
+
+- `frontier-reasoning` (new) is the top band of the current market. Use it when a wrong answer is
+  expensive and either two fresh attempts failed or the decision is irreversible.
+- `strong-reasoning` handles open-ended, multi-file work that needs judgement and little guidance.
+  It is the daily driver.
+- `standard-reasoning` (new) is reliable on well-specified, well-scoped work, provided a check
+  catches its mistakes.
+- `cheap-reading` covers bounded reading, extraction, summaries and classification. It never writes
+  to a repository and never decides.
+
+The numeric bands that place a model in a tier are in Layer 2.
+
+**Traits.** A task lists the traits it needs, and the model must have all of them.
+
+- `code`: edits and runs code in an agent harness, and passes the tests.
+- `tool-use`: reliable multi-step tool calls.
+- `vision-judgement` (new): judges screenshots and rendered UI against a brief and a calibration
+  set. Describing them is not enough.
+- `long-horizon` (new): works autonomously for over an hour without drifting, skipping checks or
+  stopping early.
+- `concise-writing` (new): short UI copy under word budgets, in Portuguese and in English.
+- `quantitative-analysis`: statistics, finance and ML reasoning on data.
+- `conversation-continuity`: keeps a long relationship context. Only personal agents use it, not the
+  rows below.
+
+**Relative effort** runs `light` < `standard` < `deep` < `extended` < `ceiling`. Layer 2 maps each
+level to the names each provider uses.
+
+**Second family.** A second family means a reviewer from another vendor's model lineage. A smaller
+or newer model from the same vendor does not count. The reviewer starts fresh from the diff and the
+spec. "Required" means the unit is not done without that review. When only one family is available,
+section 6 says what replaces it.
+
+### The table
+
+| # | Task | Requirement | Effort | Step up (reason in the brief) | Step down, or never | Second family |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | Orchestrator: briefs, splitting units, integration, talking to the founder | `strong-reasoning`, `tool-use` | `deep`; `standard` while it only dispatches or waits | `frontier-reasoning` for one hard decision turn, then hand back | Never below `strong-reasoning`. It never runs builders inside its own process | No; the founder sees its plans |
+| 2 | One-off hard call: architecture, correctness proof, a bug that two fresh attempts failed | `frontier-reasoning` | `deep`; `extended` only under section 4 | Nothing above; never `ceiling` | Do not keep the session; hand the result to a cheaper agent | Required when irreversible (schema, money, security) |
+| 3 | Frontend build, one page or unit | `strong-reasoning`, `code` (visual judgement is the critic's, row 4) | `deep` | `frontier-reasoning` when the critic finds the same structural miss twice | `standard-reasoning` for fix rounds only after M1 passes; never `cheap-reading` | The critic (row 4) is from the other family |
+| 4 | Visual critic: screenshots, contact sheet, fresh per round, on the exact SHA | `strong-reasoning`, `vision-judgement` | `deep` | `frontier-reasoning` for the integration critic only | No step down until M3 calibrates one | Required: never the builder's family |
+| 5 | Backend, data pipelines, SQL, finance logic with tests | `strong-reasoning`, `code`; add `quantitative-analysis` for finance | `deep` | `frontier-reasoning` after one failed fresh attempt | `standard-reasoning` at `standard` for scripted edits; never `cheap-reading` | Required for money, schema or multi-service diffs |
+| 6 | Code review (correctness) | `strong-reasoning`, `code` | `deep` | Add a `frontier-reasoning` second reviewer for finance or schema diffs | `standard-reasoning` only for a first triage pass | Required: never the author's family alone |
+| 7 | Security review | `strong-reasoning`, `code` | `deep` | `frontier-reasoning` for a whole-repo audit, with the founder aware of the cost | Never `cheap-reading`; reproduce every finding | Required: two families, union of their findings |
+| 8 | Mechanical: fix rounds, CI, PR, publish, captures | `standard-reasoning`, `code`, `tool-use` | `standard` | One level up only if the check shows a skipped step | `light` for pure renames; never `cheap-reading` for writes | No; CI and the check decide |
+| 9 | Long-horizon autonomous work (over 1 h) | `strong-reasoning`, `code`, `long-horizon` | `deep` | `frontier-reasoning` after two failures; `extended` only under section 4 | Stop at about 40M tokens or 2 h without a deliverable | Required on the final diff |
+| 10 | Research: read many sources, compare, extract | `standard-reasoning` (collection may use `cheap-reading`); `strong-reasoning` for synthesis | `standard`; `deep` for synthesis | `frontier-reasoning` for open-ended synthesis that sets a decision | Fan out only when the answer is worth about 15× a chat | No; every claim carries its source |
+| 11 | UX copy and microcopy under word budgets | `strong-reasoning`, `concise-writing` | `standard` | None; the copy lint and the critic decide | `standard-reasoning` only after M8 | No |
+| 12 | Quant and ML research, data debugging | `strong-reasoning`, `code`, `quantitative-analysis`, `long-horizon` | `deep` | Give it more wall-clock time before more effort, then `frontier-reasoning` | Never below `strong-reasoning`; commit seeds and scripts | Required for the methodology critic |
+| 13 | Cheap high-volume reads: logs, grep summaries, classification, compaction | `cheap-reading` | `standard` (at `light`, small models skip checks) | None | Read-only with bounded output; never a decision or a write | No |
+
+## 3. Capacity self-check, then the selection rule
+
+**Capacity self-check.** Every orchestrator or agent runs this before it chooses a model, and again
+before it launches parallel units. Reason from what you observe now. Do not rely on a stored table
+of plans or limits.
+
+1. **What is available?** List the providers and accounts that are enabled right now, using
+   `orchestrator_capabilities` or the environment's equivalent.
+2. **What has hit a limit?** Look at recent usage-limit or out-of-credit errors in this thread, the
+   child reports and the delegate results. Note for each account when it resets. An account that
+   has hit its limit is unavailable until then.
+3. **What is already running?** Agents per account, and how many are heavy, against Layer 3's cap.
+4. **What does this run need?** Units, how many are heavy, expected tokens and hours.
+5. **What does each unit need?** Take its tier and traits from Layer 1, then find which available
+   account has a model in Layer 2 that meets them.
+6. **Is there a cheaper fit?** For mechanical or reading units, check whether a lower tier still
+   meets the row.
+
+Write the answers in two or three lines of the brief or the plan. Ask the human only when no
+available option meets a requirement, or when the run would exceed every account's cap.
+
+**Selection rule.**
+
+1. Take the requirement (tier and traits) and the effort from the task's row in section 2.
+2. Go through the accounts in Layer 3's preference order. Take the first account that:
+   - is enabled;
+   - has quota left now, according to the self-check;
+   - offers a model that Layer 2 places at or above the tier, with every required trait.
+
+   On that account, choose the qualifying model with the lowest cost per completed task. If two tie,
+   take the one with the higher-confidence placement.
+3. If the row requires a second family, repeat step 2 using only accounts whose models are from
+   another family than the builder or author.
+4. Map the relative effort to the provider's name using Layer 2. **Always pass the model, account
+   and effort explicitly**, both in the brief and in `delegate_task`. Never rely on a surface's
+   default: defaults differ per account and per model.
+5. Respect the account's parallel cap in Layer 3. If the cap is full, queue the unit. Do not
+   overflow to a less-preferred account unless the founder's preference allows it.
+6. **When the weekly budget is tight, step down mechanical and reading work first.** The budget is
+   tight when a limit warning appears, when the founder says so, or when the short window was hit
+   twice this week. Step down rows 13 and 10 (collection) and then row 8 to the cheapest model that
+   still meets their tier. Never step down critic or design work first (rows 3, 4, 6 and 7).
+7. **When a limit is hit mid-unit,** commit what exists and record where the unit stopped. Resume it
+   after the reset, with a fresh agent on the same account. Do not switch provider mid-unit unless
+   the founder says otherwise.
+8. **If no account meets the requirement,** for example because a family is gone, follow section 6
+   "Losing a provider" and tell the founder. Never lower the tier silently.
+
+Today's resolved picks, from Layer 1 × Layer 2 × Layer 3, are in
+[references/roster.md](references/roster.md) section 3.
+
+## 4. Effort: default, escalate, step down
+
+- **Defaults.** Use `deep` for judgement work. Use `standard` for mechanical work, scripted edits and
+  reading. Vendor guidance at this snapshot agrees; Layer 2 section 4 lists it.
+- **Use `extended` only when all five conditions hold, and write them in the brief:**
+  - (a) the task is hard and long (over 30 minutes, with a budget in the millions of tokens), or it
+    is a one-off hard decision;
+  - (b) a fresh attempt at `deep` already failed the unit's check, or a measurement shows a gain;
+  - (c) a test, a critic or a reproduction will verify the result;
+  - (d) a token budget and a stop condition are named;
+  - (e) it is one agent, never a batch. On 2026-12-01, 12 agents at the `extended` level used 1.19B
+    tokens without a clearly better verdict.
+
+  Brief line: `effort: extended (<provider's name for it>) because <reason>; budget <N>M tokens; stop if <condition>`.
+- **Use `ceiling`, and every fan-out or speed mode, only when the founder asks.** Today these are
+  max, ultra, ultracode, ultrathink and fast mode. At this snapshot the ceiling level scored below
+  `deep` on the agentic coding index, at about 6× the cost. Fan-out modes spawn subagents, and speed
+  modes double the price.
+- **Raise the effort or raise the tier?** If the agent skipped a file, a test or half a refactor,
+  raise the effort. If it had all the context, tried, and was still wrong, raise the tier. Lower
+  effort is not always cheaper per task.
+- **Step down** after two consecutive units at a level pass the critic or the tests in round 1, with
+  only minor findings and under half the token budget. Try one level lower, or a cheaper model of the
+  same tier, on the next unit, and record it in the measurements. Step back up at the first skipped
+  check.
+- **For research problems, time beats effort.** In ML debugging, more wall-clock time moved results
+  far more than effort did. Give the agent time and a checkpointed budget before you raise effort.
+
+## 5. Cost and context rules
+
+Cost per task is roughly context size × number of calls × the cache-read price, plus output. On
+2026-12-01, 12 sessions at the `extended` level used 1.19B context tokens, about 99M each. 45
+sessions at `deep` used 0.72B, about 16M each. One lead made 1,495 calls at about 384k context.
+
+1. **One agent per unit.** No lead runs builders as subagents inside its own process. The
+   orchestrator launches each unit directly, with a model and effort line in its brief.
+2. **No polling.** No Monitor loops, heartbeats or sleep-checks: each wake-up re-sends the whole
+   context. Use one blocking wait (`ci wait`, `t3_background_wait`) or end the turn.
+3. **Keep context small.** Write logs to files and grep them. Build one contact sheet and read it
+   once: a full-HD screenshot is about 2,700 tokens, and every later call re-reads it. Delegate
+   verbose reads to a row 13 agent.
+4. **Fresh agent per round.** After a rate limit, or for a fix round, start a new agent from the
+   branch with a short summary. Never resume a bloated agent.
+5. **Parallelism has a price.** A multi-agent fan-out costs about 15× a chat. Keep within the
+   account's parallel cap in Layer 3.
+6. **Report the cost.** Every unit report states approximate tokens, the model, the account, the
+   effort and the rounds used. Stop a unit at about 40M tokens or 2 hours without something to show,
+   and tell the founder.
+
+## 6. Procedures
+
+**Provider added** (a new subscription or API key, or a disabled provider turned on):
+
+1. Add the account to Layer 3: models, limits, preference position and cap. Layer 1 does not change.
+2. Place its models in Layer 2 using the rule in `placement.md` section 1. Use three sources:
+   - public benchmarks, from the sources in [references/update-procedure.md](references/update-procedure.md);
+   - a short placement run on the **Agents OS profile eval cases** (company-os);
+   - the founder's review of a one-screen summary. **Defaults change only after the founder sees it.**
+3. Until it is placed, the provider is used only as a labelled challenger in a measurement.
+
+**Provider dropped**, for example a subscription ends:
+
+- Update only Layer 3: remove the account or mark it ended, with the date.
+- Keep its models in Layer 2, marked "not available", so that the placement history stays.
+- Re-resolve `roster.md` section 3.
+- Then check the next procedure.
+
+**Losing a provider family:** when only one family remains, the rows that require a second family
+lose their independent reviewer. These are rows 2 (irreversible calls), 3 and 4 (the critic), 5
+(money and schema), 6, 7, 9 (the final diff) and 12. Replace that reviewer, in this order:
+
+1. a different model line of the remaining vendor, at the same tier or higher, with a fresh context
+   and only the spec and the diff;
+2. stronger deterministic checks: tests, property tests and the critic calibration set;
+3. founder review of every money, schema or security diff.
+
+Same-family reviewers share blind spots, so state this weaker coverage in every affected unit
+report. Adding a provider from another family becomes a founder decision to raise. `roster.md`
+section 4 spells out both of today's cases.
+
+**New model shipped.** If `orchestrator_capabilities` shows a model id that Layer 2 does not list,
+either as placed or as unplaced or superseded, the table is stale. The orchestrator flags this to
+the founder and starts a placement. The new model is not a default until it is placed.
+
+**Monthly refresh: not scheduled yet (founder, 2026-12-02).** This is a recorded future item, not an
+active pipeline. Until it runs, an expired Layer 2 is handled like a new model: the orchestrator
+flags the stale placement. When the refresh runs, one agent does the work:
+
+- It runs at the `standard-reasoning` tier at `standard` effort, with a budget of about 10M tokens.
+- It re-checks the sources named in `update-procedure.md` section 2 and `orchestrator_capabilities`.
+- It opens a catalog PR with the diff and a short "what changed" summary: old and new tier per
+  model, new or removed models, changed prices or defaults, and rows still provisional.
+- **It never merges its own PR.** The founder sees the summary first.
+
+## 7. Our measurements
+
+Public benchmarks set the starting placement. Real units then test it.
+
+- The comparisons are M1–M10 in [references/measurements.md](references/measurements.md).
+- M1 is **running**: a frontend fix unit at `standard-reasoning` against `strong-reasoning`.
+- A result changes Layer 2, or a row's step-down, only through section 6, with the founder seeing the
+  change. One run is an observation. Two agreeing runs on different units justify a change.
+
+## 8. Signals you skipped this Skill
+
+A brief with no model, account and effort line, or no capacity self-check. `extended` or `ceiling`
+with no written reason. Builder and reviewer from one family when a second was available. A lead
+running builders. A Monitor, heartbeat or sleep-poll. A `cheap-reading` agent writing to a repo. A
+resumed, bloated agent after a rate limit. More heavy agents on one account than its cap. A
+provider switched mid-unit after a limit. An unplaced model used by default. A model or vendor
+name in this file. A cost quoted per token instead of per completed unit.
