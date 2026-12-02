@@ -212,6 +212,22 @@ regression; budgets limit words, not information; PromptPanel variants instead o
 cards; locked previews over static fake client-side placeholders, never API data (builder
 sections 2 and 4, writer section 1, critic sections 1 and 3).
 
+**2026-12-02 · Model Lab thesis page, information architecture** · rejected (founder verdict
+2026-12-02, FV pending: not yet on `founder-verdicts.md` main)
+> tem duas vezes secções de tabs. tipo isto é um óbvio flaw que fica mal visualmente. não só
+> isso como por exemplo temos uma tab chamada alerts quando já a temos aqui? tipo como user eu
+> penso 'temos dois tipos de alertas?' os checks também têm que ser pensados tipo isso vai
+> mudar com o tipo de modelo
+
+Gist: two stacked tab rows are an obvious visual flaw; an "Alerts" tab when the site already
+has Alerts makes a user ask whether there are two kinds of alerts; the checks must be designed
+for what changes with the model type.
+What a critic must have blocked: two tab rows on one page (count navigation rows); the same
+label for two different things (sweep labels site-wide, one object one home); checks built
+for one model kind that will change with the next (design for the variation, not the first
+case). Both versions had the flaw, so a pairwise comparison passed the page.
+Rule produced: critic pass H (section 3 H). Where the rule now lives: `SKILL.md` section 3 H.
+
 ## Critic calls the founder tested
 
 | Date | Critic call | Founder | Lesson |
@@ -219,12 +235,13 @@ sections 2 and 4, writer section 1, critic sections 1 and 3).
 | 2026-12-01 | round-2 watchlist beats every old screen | rejected, "boring" | cleanliness and budgets are not quality; inventory every round |
 | 2026-12-01 | round-2 locked Picks on a plain card pass | rejected | a plain card where a PromptPanel variant belonged is H4, 3 |
 | 2026-12-01 | round-3 blocks (A1–A3, F1, ≤375 px, dark dim, tone colours, thresholds, plan table) | accepted the fixed wave as a whole, none ruled on individually | consistent with measured blocks being worth the rounds |
-| 2026-12-02 | Model Lab thesis page passes (two stacked tab rows; an "Alerts" panel tab holding settings, colliding with the site's Alerts) | rejected the IA: two tab rows, Alerts in five places, checks that "make no sense" | a pairwise pass cannot see a flaw both versions share; pass H counts nav rows, sweeps labels site-wide and walks the path from the account menu |
+| 2026-12-02 | Model Lab thesis page passes (two stacked tab rows; an "Alerts" panel tab holding settings, colliding with the site's Alerts) | rejected the IA: two tab rows, Alerts in five places, checks that must be thought through per model type (words verbatim in the entry above) | a pairwise pass cannot see a flaw both versions share; pass H counts nav rows, sweeps labels site-wide and walks the path from the account menu |
 
 ## Gaps
 
-The 2026-12-02 Model Lab IA verdict is recorded from the coordinator's design note, not the
-founder's verbatim words; add them, and its FV number, when `founder-verdicts.md` records it.
+The 2026-12-02 Model Lab IA verdict now carries the founder's verbatim words; its FV number is
+still pending. Replace "FV pending" with the number when finance-frontoffice
+`docs/design/founder-verdicts.md` on main records it.
 
 The founder's nitpicks on the accepted wave are still to come; record each with his words and
 the verdict `founder-verdicts.md` gives it. No verdict yet on a page designed from scratch

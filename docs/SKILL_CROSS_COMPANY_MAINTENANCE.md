@@ -86,3 +86,12 @@ As outras 19 skills alteradas (incluindo as 5 vesconte-*) já estão entre as 42
 ## Uso
 
 Os subprocessos avaliadores Claude fizeram 41 chamadas, que custariam cerca de **$6,07** a preço de lista, segundo a contabilidade do próprio CLI. O detalhe por modelo está no JSON. O Codex fez uma tentativa indisponível, sem tokens.
+
+## Adenda (2026-12-03)
+
+Três skills alteradas sobre `main` (08a2c24):
+
+- **compatibility-ordered-rollout** e **independent-review-of-agent-work:** regra nova, genérica e sem nomes privados. Antes do merge de uma mudança a um payload, configuração ou contrato que outro repositório consome, corre-se o teste de contrato ou de política do consumidor contra a mudança, nomeia-se o consumidor no PR, e "consumidor não testado" fica como pré-condição em aberto. O texto completo está só em compatibility-ordered-rollout (com o caso anonimizado de 2026-12); a revisão independente remete para ele. Motivo: uma mudança de contrato passou revisão independente e CI verde do produtor, mas 25 de 75 testes de política do consumidor falhavam.
+- **vesconte-ui-critic:** a entrada de calibração de 2026-12-02 (página de tese do Model Lab) tem agora as palavras literais do fundador. O número FV continua pendente: `founder-verdicts.md` em `main` termina em FV-21 e não tem esta entrada.
+
+Validação Claude (Opus 5.5, high, comando real do repositório): compatibility-ordered-rollout teve uma ronda `needs_revision` (o passo assumia acesso ao repositório do consumidor, impunha um bloqueio de merge e escrevia no PR sem condição; passou a condicional, a recomendação e com alternativa de relatório) e ficou `ready`; as outras duas ficaram `ready`. Codex indisponível (cf sem login; ls sem veredito em 300 s), pelo que as três skills continuam em `codex_pending`. Testes: 328 sem falhas, com HOME e XDG isolados.

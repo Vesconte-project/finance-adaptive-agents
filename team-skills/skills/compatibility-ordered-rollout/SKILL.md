@@ -1,6 +1,6 @@
 ---
 name: compatibility-ordered-rollout
-description: Ordenar a instalação de uma mudança que atravessa componentes que se validam ou leem uns aos outros (validadores estritos, inventários que recusam chaves desconhecidas, exportadores, consumidores fixados a uma release, repositórios com deploy no merge e infraestrutura instalada à mão). Usa ao planear ou rever a sequência de merge e instalação de uma chave, campo ou versão de política nova. Não para uma mudança contida num só componente nem para escolher a janela de instalação.
+description: Ordenar a instalação de uma mudança que atravessa componentes que se validam ou leem uns aos outros (validadores estritos, inventários que recusam chaves desconhecidas, exportadores, consumidores fixados a uma release, repositórios com deploy no merge e infraestrutura instalada à mão). Usa ao planear ou rever a sequência de merge e instalação de uma chave, campo ou versão de política nova, e antes do merge de uma mudança a um payload, configuração ou contrato que outro repositório consome. Não para uma mudança contida num só componente nem para escolher a janela de instalação.
 ---
 
 # Primeiro quem lê, depois quem escreve
@@ -16,9 +16,12 @@ passos. Não concede autorização para fazer merge, instalar ou mudar credencia
 
 **Evidência.** Uma ronda de alterações num host de produção único com vários componentes
 (monitor do host, inventário de segredos, publicador de dados, feature store, release engine),
-2026-11. Todos os casos foram observados ou evitados nessa ronda; ver
-[references/casos-2026-11.md](references/casos-2026-11.md). É um único ambiente: os mecanismos
-repetem-se noutros sistemas, as ferramentas concretas não.
+2026-11, e um caso posterior (2026-12) de um contrato recusado por um consumidor estrito. Os
+casos da ronda foram observados ou evitados nela; ver
+[references/casos-2026-11.md](references/casos-2026-11.md). O caso de 2026-12 é um único
+incidente, apanhado antes da instalação; ver
+[references/caso-2026-12-contrato-do-consumidor.md](references/caso-2026-12-contrato-do-consumidor.md).
+São poucos ambientes: os mecanismos repetem-se noutros sistemas, as ferramentas concretas não.
 
 ## 1. Mapeia quem lê o que vais escrever
 
@@ -35,6 +38,20 @@ de política) e o que faz com algo que não conhece:
 
 Inclui caminhos raros: backups, restauro, verificação de recuperação, relatórios e exportações
 noturnas. São os que falham dias depois.
+
+**Corre os testes do consumidor antes do merge.** Quando a mudança altera um payload, uma
+configuração ou um contrato que outro repositório consome, a CI e a revisão do produtor não
+chegam: nenhuma delas corre o código de quem recusa. Com acesso ao repositório do consumidor
+e autorização para correr os seus testes (num ambiente de teste, nunca em produção), executa
+os testes de contrato ou de política contra a mudança (a versão candidata do produtor, ou o
+payload que ela gera) e junta o resultado ao PR. Um consumidor que reconstrói o pedido a
+partir de um modelo fixado e recusa qualquer diferença falha em todos os pedidos novos, não só
+nos raros. Nomeia o consumidor e o comando no PR, se puderes editá-lo; senão, põe-nos no
+relatório para um humano acrescentar. Se não puderes correr os testes, não assumas
+resultado: regista "consumidor não testado" como pré-condição em aberto, com o consumidor e
+o comando que um responsável deve correr, e recomenda que o merge espere por esse resultado.
+A decisão de merge segue as regras do projeto. Ver
+[references/caso-2026-12-contrato-do-consumidor.md](references/caso-2026-12-contrato-do-consumidor.md).
 
 ## 2. A ordem
 
@@ -71,8 +88,8 @@ confirmar.
 Repositórios com deploy automático no merge e infraestrutura instalada à mão (ou por um
 caminho selado com janela) avançam a ritmos diferentes. Um PR de aplicação que depende de
 código de infraestrutura ainda não instalado **fica por integrar**, mesmo com CI verde: o
-merge seria a instalação. Integra-o logo depois de confirmares a instalação da
-infraestrutura. Escreve a dependência no PR, para quem fizer merge.
+merge seria a instalação. Fica elegível para merge logo depois de confirmada a
+instalação da infraestrutura; quem tem autoridade pelas regras do projeto faz o merge. Escreve a dependência no PR, se o puderes editar (senão, no relatório), para quem fizer merge.
 
 ## 5. Consumidores fixados a uma release
 
@@ -93,6 +110,8 @@ dependa de alguém se lembrar.
   ambiente.
 - Um campo interno aparece numa exportação ou projeção sem nenhum erro.
 - O produtor tem release nova e um consumidor continua a reportar o SHA antigo.
+- Os testes de contrato ou de política de um consumidor falham contra a mudança do produtor, ou
+  nunca foram corridos antes do merge.
 - O rollback de uma ativação exige reinstalar binários ou reverter vários repositórios.
 
 ## Quando não aplicar
