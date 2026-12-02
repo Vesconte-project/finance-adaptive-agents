@@ -317,7 +317,9 @@ def test_canonical_skill_catalog_is_safe_and_portable():
     roster = flat((model_selection_dir / "roster.md").read_text(encoding="utf-8"))
     assert "capacity self-check" in roster
     measurements = (model_selection_dir / "measurements.md").read_text(encoding="utf-8")
-    assert "| M1 |" in measurements and "**running**" in measurements
+    assert "| M1 |" in measurements and "**observed once**" in measurements
+    assert "not a fair comparison" in measurements
+    assert "**Fable 5.2:** use `high`; never `xhigh` or `max` unless the founder approves a measured experiment." in placement
     assert catalog.by_id()["vesconte-ui-orchestrator"].organization_scope == "Vesconte-project"
     for ui_skill_id in (
         "vesconte-model-selection",

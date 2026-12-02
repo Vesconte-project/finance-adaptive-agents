@@ -22,9 +22,11 @@ Sources: [references/sources.md](references/sources.md).
 The budgets below are the founder's approved starting values (2026-11-30). They are recorded
 in finance-frontoffice `docs/design/design-system.md` ("Copy"), with any tuned values and
 budgets for other elements; read it on `origin/main` before writing. When both exist, the doc
-wins. Every state's words live in `lib/state-copy.ts`. Run the copy lint
-(`tests/site-copy-lint.test.ts`); it is the referee, and a file may never get worse than its
-baseline.
+wins; if you cannot read it, use the §1 budgets and say in the output that the doc was not
+checked. Every state's words live in `lib/state-copy.ts`; with `lib/missing-value.ts` and
+`lib/format-date.ts`, follow what is on `origin/main` and flag any difference from this Skill. Run
+the copy lint (`tests/site-copy-lint.test.ts`); it is the referee, and a file may never get worse
+than its baseline. If you cannot run it, say so; the copy is then not passed.
 
 ## 1. Approved budgets
 
@@ -145,6 +147,7 @@ What shipped: "The weekly ranking stays free." with [See plans] [Sign in].
 3. Rewrite what remains to budget and structure; check the banned list.
 4. Check the rendered text at every width (320 to 1440): nothing truncated ("Search tickers
    or com" got a shorter variant, "Search tickers", below 1100 px), nothing wrapped mid-word.
+   If you cannot render it, report the check as not done, never as passed.
 5. Read it aloud: would a person say this to a colleague? Could it be pasted onto any other
    product unchanged? Then it is filler.
 6. Put the table (before → after, counts) in the PR.
