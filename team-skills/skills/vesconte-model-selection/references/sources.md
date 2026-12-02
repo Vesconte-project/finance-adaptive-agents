@@ -1,4 +1,4 @@
-# Sources (fetched 2026-12-01)
+# Sources (fetched 2026-12-01; station rows to 2026-12-02)
 
 Type: **V** vendor-reported, **I** independent, **L** public leaderboard (submitter not verified),
 **S** station data, **P** preprint. A source that says it is no longer updated is listed under
@@ -32,7 +32,11 @@ Type: **V** vendor-reported, **I** independent, **L** public leaderboard (submit
 | LLM vulnerability detectors have high false-discovery rates | https://arxiv.org/html/2604.13764 (RealVuln) and https://arxiv.org/html/2601.19239 | P |
 | Separate, skeptical evaluator | https://www.anthropic.com/engineering/harness-design-long-running-apps | V |
 | 12 `xhigh` and 45 `high` sessions, lead agent, polling, screenshots | the redesign thread 2026-11-30 → 2026-12-01 (thread 551b9be0); founder's memory note `delegate-effort-high-not-xhigh` | S |
-| Codex-first, Claude-last routing; high not xhigh by default; no Monitor | founder, 2026-11-28 → 2026-12-01 | S |
+| Claude first while it has quota, Codex when Claude is out or asked (replaces Codex-first of 28–30/11); high not xhigh by default; no Monitor | founder, 2026-11-28 → 2026-12-02 | S |
+| Provider-neutral layers; plans are not stored, agents run a capacity self-check; monthly refresh not scheduled yet | founder, 2026-12-02 | S |
+| Five parallel Claude agents hit the 5-hour limit together, three units failed | station, 2026-12-01 | S |
+| Accounts, models, effort options and surface defaults | T3 `orchestrator_capabilities`, 2026-12-02 | S |
+| Capability vocabulary (`model_requirements`, `acceptable_models`) | company-os `agents/profiles/README.md` at 72b1410 | S |
 
 ## Checked and not used
 

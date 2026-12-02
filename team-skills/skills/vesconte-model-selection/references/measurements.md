@@ -9,6 +9,22 @@ day). A single run is an observation; do not change the table on one entry.
 Cost estimate = input tokens at the cache-read price + fresh input + output, at the model's list
 price ([evidence.md](evidence.md) section 1); say so when it is an estimate.
 
+| ID | Comparison | Metric | Status |
+| --- | --- | --- | --- |
+| M1 | Frontend fix unit (listing-states round-3 fix): Sonnet 5.5 high (`standard-reasoning`) against Opus 5.5 high (`strong-reasoning`) | Fresh critic verdict, rounds, tokens | **running**; the prediction is recorded below |
+| M2 | Frontend build of one page: Sol 6.2 high against Opus 5.5 high, same brief, critic from the other family | Critic findings, founder verdict, tokens | To run |
+| M3 | Visual critic on one SHA, against the calibration set: Opus 5.5 high against Sonnet 5.5 high, Astra 6.2 high and Terra 6.1 medium | Agreement with recorded founder verdicts, false alarms; settles `vision-judgement` | To run |
+| M4 | Code review on the same diff with known defects: Opus 5.5 high against Astra 6.2 high | Defects found, false positives | To run |
+| M5 | Mechanical fix round: Sol 6.2 medium against Sonnet 5.5 medium against Haiku 5.5 medium | Passes on the first CI run, tokens | To run |
+| M6 | One declared hard unit at `deep` against `extended` | Critic verdict, tokens | To run, only with a stated reason |
+| M7 | Backend unit on finance-data-ops: Sol 6.2 high against Astra 6.2 high | Tests, review findings, tokens | To run |
+| M8 | Copy pass: Opus 5.5 medium against Sonnet 5.5 medium against Astra 6.2 low | Lint pass, founder acceptance; settles `concise-writing` | To run |
+| M9 | Cheap read on log triage with planted facts: Luna 6 medium against Haiku 5.5 medium | Facts recovered, tokens | To run |
+| M10 | One coding unit: Opus 5.5 medium against Fable 5.2 high against Astra 6.2 high (there is no public Opus row below max) | Tokens, rounds | To run |
+
+These comparisons name today's models because they test Layer 2. When a model is replaced, keep the
+row and its result, and add the successor as a new arm.
+
 ## M1: listing-states round-3 fix, Sonnet 5.5 high instead of Opus 5.5 high (running)
 
 Started 2026-12-01 by the orchestrator at the founder's request. The fresh critic's verdict and
@@ -38,5 +54,5 @@ Recorded before the result, so it can be falsified:
 
 ## Other comparisons
 
-M2 to M10 are listed in SKILL.md section 5. Copy the entry template above, one heading per
+M2 to M10 are listed in the table at the top. Copy the entry template above, one heading per
 comparison, when they run.
