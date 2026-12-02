@@ -22,4 +22,7 @@ several nearly identical Skills for routine work.
 When consolidating Skills before consumers have installed them, a clean replacement can be
 appropriate. Once active consumers may have materialized an old Skill, use the catalog's
 explicit lifecycle/revocation mechanism so synchronizations can remove it safely; do not delete
-it in a way that leaves consumers with untracked stale copies.
+it in a way that leaves consumers with untracked stale copies. If installed consumers may
+exist and the catalog documents no revocation mechanism, find evidence of how consumers
+remove stale copies before recommending deletion. If that behavior is unknown, leave the
+retirement pending and name the missing evidence.

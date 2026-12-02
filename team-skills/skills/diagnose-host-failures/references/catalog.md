@@ -28,8 +28,8 @@ proveniência de cada caso não é estabelecida por este catálogo.
 ### Unit instalada diferente da do repositório
 - **Sintoma:** um PR "endurece" uma unit e na verdade remove hardening que já lá estava.
 - **Causa possível:** o autor partiu do ficheiro do repo, que estava desatualizado.
-- **Sonda:** comparação de `sha256sum` entre repo e `/etc/systemd/system`.
-- **Correção:** o repositório passa a ser a verdade **depois** de uma reconciliação explícita, nunca antes.
+- **Sonda:** identifica primeiro o fragmento ativo e os drop-ins aplicáveis (`systemctl show -p FragmentPath,DropInPaths <unit>`, ou `systemctl cat <unit>`), porque um hash de um ficheiro em `/etc/systemd/system` pode não incluir a definição que governa o serviço. Compara as definições de hardening efetivas (`systemctl show -p NoNewPrivileges,ProtectSystem,... <unit>`) e os ficheiros que as definem com o repositório.
+- **Correção:** a fonte autoritativa segue a política de deploy do ambiente; quando é o repositório, ele só passa a ser a verdade **depois** de uma reconciliação explícita, nunca antes.
 
 ## Git
 

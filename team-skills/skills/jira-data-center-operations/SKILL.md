@@ -1,6 +1,6 @@
 ---
 name: jira-data-center-operations
-description: Use for engineering work on Jira Data Center issues and workflows through an authorized API or automation; not for installing, upgrading, or administering Jira servers.
+description: Use for authorized API or script-driven reads, issue creation and updates, and workflow transitions on existing Jira Data Center issues; not for installing, upgrading, or administering Jira servers, or for editing workflows, schemes, screens, custom fields, permissions, or Jira Automation rules.
 ---
 
 # Jira Data Center operations
@@ -16,6 +16,11 @@ Do not use this Skill for installing or upgrading Jira Data Center, administerin
 Java runtime, configuring systemd, databases, clustering, shared storage, reverse proxies, TLS,
 backups, or platform maintenance. Those tasks require separately validated server-operations
 knowledge; sharing the Jira Data Center product name does not make this Skill applicable.
+
+Also out of scope: project or global configuration administration inside the application, such
+as editing workflows or workflow schemes, screens, creating custom fields, permission or
+notification schemes, and writing Jira Automation rules. Those need separately validated
+administration knowledge.
 
 ## Choose the smallest operation
 

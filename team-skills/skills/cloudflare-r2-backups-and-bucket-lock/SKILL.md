@@ -1,6 +1,6 @@
 ---
 name: cloudflare-r2-backups-and-bucket-lock
-description: Use when an rclone upload to Cloudflare R2 fails with 403 AccessDenied, when restic through rclone serve fails on R2 with an index that "does not exist", or when designing, testing, changing, or removing Cloudflare R2 Bucket Lock retention rules. Not for routine R2 uploads that already work, or for AWS S3 Object Lock.
+description: Use when an rclone upload to Cloudflare R2 fails with 403 AccessDenied, when a restic `prune` against R2 through `rclone serve restic` reports that an index it has just written "does not exist", or when designing, testing, changing, or removing Cloudflare R2 Bucket Lock retention rules. Not for routine R2 uploads that already work, or for AWS S3 Object Lock.
 ---
 
 # Cloudflare R2 backups and Bucket Lock
@@ -74,7 +74,9 @@ and what your own token can read before relying on any of it.
   `409 ObjectLockedByBucketPolicy`. It keeps no prior versions; uploads under new names continue;
   reads are unaffected.
 - **Evaluated dynamically.** Protection follows the rules configured *now*. Removing a rule
-  immediately restores overwrite/delete, including for objects written while it was active. This
+  immediately restores overwrite/delete, including for objects written while it was active,
+  unless another rule still covers the object. Before predicting the effect of removing one
+  rule, check every rule whose prefix covers the target. This
   is unlike S3 Object Lock, which stamps a retain-until date on each object at write time.
 - **Retroactive.** A new rule protects objects already present under its prefix.
 - **Age counts from each object's upload, not from rule creation.** A 42-day rule protects only
@@ -82,7 +84,7 @@ and what your own token can read before relying on any of it.
   objects stay deletable by the host credential, permanently.
 - **Indefinite retention captures whatever is already in the prefix**, including test markers
   and partial uploads. The only exit is an administrator removing the rule for the whole prefix.
-- The bucket token cannot administer rules, which is the point: Bucket Lock is a boundary
+- The tested bucket token (Object Read & Write) could not administer rules, which is the point: Bucket Lock is a boundary
   against the host credential, **not** against the account owner, and not a replacement for a
   second copy under independent credentials.
 

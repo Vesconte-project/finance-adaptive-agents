@@ -18,10 +18,12 @@ pedido a cada release é sinal para o integrar na observabilidade autorizada.
   globais antes e depois. Um lock partilhado só coordena escritores que usam o mesmo
   lock exclusivo; não promete isolamento de comandos externos.
 - **Identidade e efeitos:** obtém a ligação da configuração efetiva confirmada, apenas em
-  memória, e verifica a identidade PostgreSQL efetiva. Quando a prova inclui permissões
+  memória, e verifica a identidade efetiva na fonte de metadados (em PostgreSQL, por exemplo,
+  `current_user` e `session_user`). Quando a prova inclui permissões
   de ficheiros/processos, reproduz também a identidade de sistema relevante. Nunca
   troques para uma role mais poderosa para fazer o leitor passar.
-- **Leitura limitada:** declara transação `READ ONLY`, timeout de statements e de locks;
+- **Leitura limitada:** quando a fonte confirmada é PostgreSQL (ou outra base com
+  transações), declara transação `READ ONLY`, timeout de statements e de locks;
   limita linhas e duração. Se precisares de snapshots coerentes, usa o isolamento
   apropriado e declara se as fases partilham a mesma transação. Um nome de função
   `inspect` não impede efeitos: exclui publicação, flows, fornecedores, alertas e
@@ -47,9 +49,11 @@ entradas teria mudado o denominador que se tentava explicar.
 
 ## Falhas e resultados úteis
 
-Dá nome às fases e devolve código estático, classe e SQLSTATE, sem mensagem bruta, SQL
-com parâmetros ou ambiente. Depois de uma query falhar, usa uma transação/savepoint novo
-antes de continuar fases independentes. Falhas de integridade, autorização ou admissão
+Dá nome às fases e devolve código estático, classe e (em PostgreSQL) SQLSTATE, sem
+mensagem bruta, SQL com parâmetros ou ambiente. Em PostgreSQL, depois de uma query falhar
+a transação fica abortada e não aceita um savepoint novo: faz rollback para um savepoint
+criado **antes** da query que falhou, ou faz rollback da transação e abre uma nova
+transação só de leitura com os mesmos limites, antes de continuar fases independentes. Falhas de integridade, autorização ou admissão
 global terminam a leitura; uma fase dependente não pode inventar inputs para passar.
 
 Distingue `completo`, `parcial` e `não observado`. Uma fase falhada não deve esconder as

@@ -1,6 +1,6 @@
 ---
 name: stripe-entitlement-reconciliation
-description: Use when integrating Stripe Checkout, subscription lifecycle webhooks, Stripe Entitlements and an application's local access projection; prevent incorrect paid-access grants, stale subscription state and webhook ordering bugs.
+description: Use when an application controls paid feature or resource access through Stripe Billing subscriptions and/or Stripe Entitlements and keeps a local record of that access (Checkout for subscriptions, lifecycle webhooks, local access projection); prevent incorrect paid-access grants, stale subscription state and webhook ordering bugs. Not for one-time payments, plain e-commerce Checkout, Connect, Tax or invoicing-only work.
 ---
 
 # Billing is not an authorization check
@@ -54,8 +54,13 @@ accounts when billing state is unknown.
 
 ## Verification checklist
 
+Run these checks in Stripe test mode or a sandbox with synthetic accounts by default. Creating
+Checkout Sessions, replaying or resending webhooks, forcing reconciliation failures and running
+concurrent purchase tests never target Live mode or production endpoints without explicit
+authorization for that environment.
+
 - Unauthorized or wrong-environment Price, altered quantity/discount; two concurrent purchases for one account; mismatched Customer; modified `client_reference_id`; webhook replay; cancellation before renewal event; late entitlement event; forced reconciliation failure; concurrent downgrade/job create.
-- Compare local projection with Stripe by account and `environment`; record why access was granted/denied.
+- When read-only Stripe credentials for that environment are available and authorized, compare the local projection with Stripe by account and `environment`; otherwise list the comparison as pending. Record why access was granted/denied.
 - Stop before changing active prices, subscriptions or production webhooks without an explicit authorized change.
 
 ## Sources to re-check

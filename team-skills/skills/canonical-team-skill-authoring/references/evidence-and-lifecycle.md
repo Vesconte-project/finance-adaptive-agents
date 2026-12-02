@@ -14,9 +14,9 @@ from "installed by consumers" and use the defined lifecycle mechanism for the la
 ## Canonical identity and version contract
 
 Treat a catalog's descriptors as a compatibility contract, not free-form metadata. Inspect the
-target parser and documentation before changing or requiring a schema. The following concrete
-contract belongs to the finance-adaptive-agents catalog; apply it only after confirming that the
-target uses this format. Other catalogs may have different descriptors or lifecycle mechanisms:
+target parser and documentation before changing or requiring a schema. The following is an
+example format: a catalog that uses a root descriptor and per-Skill `team-skills.json`
+descriptors. Apply it only after confirming that the target uses this format. Other catalogs may have different descriptors or lifecycle mechanisms:
 
 - the root `team-skills.json` identifies the source and has its own `schema_version`;
 - every Skill directory contains `team-skills.json` with the catalog-supported
@@ -28,7 +28,7 @@ Keep the target catalog's stable identity across ordinary content changes. In th
 the canonical Git revision and package digest are the durable provenance of materialized
 content; do not invent another version field or provider-specific frontmatter. Change a schema,
 descriptor shape, or lifecycle meaning only as an explicit contract change with corresponding
-compatibility and distribution validation, rather than assuming this format for another bank.
+compatibility and distribution validation, rather than assuming this format for another catalog.
 
 Validate proportionally:
 
