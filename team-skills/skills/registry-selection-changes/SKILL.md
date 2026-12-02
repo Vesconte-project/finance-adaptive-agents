@@ -44,9 +44,10 @@ funcionavam. Foi uma prova contra os dados reais, antes do merge, que o apanhou.
 ## Prova obrigatória antes do merge: diff de seleção com dados reais
 
 Testes sintéticos não conhecem os padrões que o registo real acumulou. Com autorização e
-só em leitura, corre o loader e o resolver **do head do PR** contra o registo real (a
-mesma identidade e o mesmo SELECT que o worker usa, numa transação só de leitura) e
-compara com o código instalado:
+só em leitura, corre o loader e o resolver **do head do PR** contra o registo real (uma
+identidade explicitamente autorizada para leitura, com grants equivalentes aos do worker
+para provar o acesso às colunas, e o mesmo SELECT, numa transação só de leitura) e compara
+com o código instalado:
 
 - entidades que **entram** e que **saem**, por região ou partição;
 - contagens de decisão (ativa, excluída, por validar, ambígua ou bloqueada) e códigos;
@@ -57,6 +58,12 @@ Critério: as entradas esperadas entram, **as saídas são zero ou cada uma tem 
 justificação explícita**, e não há bloqueios inesperados. Repete a prova a cada head novo.
 A saída só leva identificadores públicos, contagens e códigos, nunca chaves internas, notas
 livres nem valores de negócio.
+
+Sem autorização explícita ou sem acesso de leitura ao registo real, não obtenhas
+credenciais por tua conta nem uses a identidade do worker. Não marques a prova como
+passada: reporta-a como pendente ou bloqueada, entrega a um humano autorizado as queries
+ou comandos exatos de leitura e o critério acima, e deixa a recomendação de merge
+condicionada a esse resultado.
 
 ## Limpeza de dados não substitui a correção
 

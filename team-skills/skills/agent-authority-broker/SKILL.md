@@ -53,10 +53,14 @@ Antes de chamar a uma garantia "imposta", verifica no ambiente real, com as sond
   Monta um ficheiro derivado mínimo, gerado no host com modo 0600.
 - A conta de máquina que publica PRs pode também fazer merge se as regras do ramo não o
   impedirem. Confirma. Em repositórios privados, as regras do ramo podem exigir um plano pago
-  do fornecedor; sem elas, o merge só fica impedido para quem não tem ferramenta de merge
-  (agentes em contentor) e é cooperativo para quem tem o token.
+  do fornecedor. A falta de uma ferramenta de merge no broker só prova que o broker não tem
+  essa operação. Antes de declarar o merge impossível, verifica todos os caminhos até ao
+  efeito: acesso direto ao fornecedor com algum token ao alcance do agente, ferramentas
+  delegadas e jobs de CI que façam merge. Sem essa evidência, o impedimento é cooperativo.
 - Workflows de CI podem expor segredos a PRs de ramos internos: um push do agente corre código
-  com esses segredos. Alterações à definição da CI (no GitHub, `.github/**`) passam a exigir aprovação.
+  com esses segredos. Alterações à definição da CI (no GitHub, `.github/**`) passam a exigir
+  aprovação, e também todo o código editável pelo agente que esses jobs executam (scripts,
+  Makefiles, configuração de testes fora de `.github/**`).
 - A chave de assinatura do humano não pode estar ao alcance dos agentes (não reutilizar a chave
   SSH pessoal). Sem verificador configurado, as operações que pedem aprovação ficam em espera
   com um erro claro. Ver «Aprovação humana» abaixo antes de pedir hardware.
@@ -65,8 +69,11 @@ Antes de chamar a uma garantia "imposta", verifica no ambiente real, com as sond
 
 A pergunta útil não é «quem tem a chave», é «onde corre a verificação e quem a consegue
 alterar». No mesmo host, um agente com o UID do dono consegue trocar a lista de chaves aceites,
-por isso uma chave de hardware não fecha esse buraco. Contra agentes em contentor, qualquer
-verificador fora do contentor chega.
+por isso uma chave de hardware não fecha esse buraco. Um verificador fora do contentor só
+chega se houver evidência de que o agente não consegue alterar o verificador, as identidades
+em que ele confia nem a sua configuração, nem agir através da conta autenticada do aprovador.
+Um webhook assinado autentica o evento do fornecedor; a aprovação humana depende ainda de quem
+controla a conta que envia e de que ação guardada a resposta autoriza.
 
 - Preferir um canal fora de banda que o dono já usa (padrão CIBA: o pedido chega ao telemóvel e
   é aprovado lá) a comprar hardware.
@@ -77,7 +84,8 @@ verificador fora do contentor chega.
 - A resposta leva um código curto derivado do digest, do id da operação e do epoch, com
   validade e uso único. «Sim» sem código não conta.
 - Um canal ligado à conta pessoal do dono (sessão tipo QR) permite ao assistente responder
-  como o dono: retira esse acesso ou usa outro número como aprovador.
+  como o dono. Recomenda ao dono que retire esse acesso ou use outro número como aprovador;
+  é uma decisão dele sobre as suas contas, não uma ação do agente.
 
 ## Custódia: o cofre não é a fronteira
 
@@ -102,16 +110,21 @@ seguinte é corrê-los em contentor e, por fim, dar as credenciais a outro utili
 
 ## Onde corre o agente: uma VM com Docker próprio
 
-Agentes que implementam precisam de Docker (testes com bases de dados descartáveis, `compose`).
-Dar-lhes o Docker do host é dar-lhes o host; tirar-lhes o Docker parte os testes dos
-projetos. A saída provada (2026-11) é uma **microVM por agente com Docker Engine próprio**
-(por exemplo Docker Sandboxes, `sbx`): os scripts dos projetos correm sem alterações e o
-agente não vê o disco nem o Docker do host.
+Começa por confirmar se a carga de trabalho precisa mesmo de Docker e que autoridade tem o
+daemon que o agente alcança. Quando agentes que implementam precisam de Docker (testes com
+bases de dados descartáveis, `compose`), dar-lhes um daemon do host com autoridade sobre o
+host é dar-lhes o host; tirar-lhes o Docker parte os testes dos projetos. A recomendação, não
+verificada nas fases de evidência desta Skill, é uma **microVM por agente com Docker Engine
+próprio**. Docker Sandboxes (`sbx`) é um exemplo, conforme a disponibilidade: os scripts dos
+projetos correm sem alterações e o agente não vê o disco nem o Docker do host. Confirma o
+isolamento no teu ambiente antes de o tratar como imposto.
 
 - **Credenciais por proxy, não por cópia.** Logins por subscrição (OAuth) rodam o token de
   renovação: dois clientes com a mesma sessão invalidam-se. Copiar o ficheiro de sessão para
   um contentor também põe o token ao alcance do agente. Preferir um proxy no host que injeta
-  a credencial e renova-a; a VM vê só um valor sentinela. Um login por máquina e por conta.
+  a credencial e renova-a; a VM vê só um valor sentinela. Confirma primeiro como o emissor
+  trata tokens de renovação; se ele rodar o token a cada uso, usa um login por máquina e por
+  conta.
 - **Git sem o `.git` canónico.** Um worktree aponta para o `.git` do clone principal; montá-lo
   com escrita deixa o agente plantar hooks ou configuração que correm no host. Dá à VM um
   clone autónomo do commit (`--no-local`, sem template, hooks, config nem remotos) e recebe o
@@ -124,7 +137,9 @@ agente não vê o disco nem o Docker do host.
   dos agentes trazem permissões implícitas (por exemplo o GitHub); recusa-as por sandbox e
   revê a lista a cada versão. Um serviço do host só é alcançável com regra por porta.
 - **Limites e limpeza.** Fixa CPU e memória por VM e o número de VMs simultâneas para a
-  máquina; limpa só sandboxes e imagens com o teu prefixo.
+  máquina. Apagar sandboxes ou imagens exige confirmação do operador e fica limitado aos
+  recursos que ele confirmou pertencerem a esta configuração (por exemplo, os com o teu
+  prefixo).
 - A fronteira é o hipervisor: dentro da VM o agente pode ser root. Domínios largos na lista
   de permitidos continuam a ser canais de exfiltração.
 

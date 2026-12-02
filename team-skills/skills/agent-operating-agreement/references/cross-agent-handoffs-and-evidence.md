@@ -15,7 +15,7 @@ dada e próximo passo. Distingue:
 - **hipótese**, com a observação mínima que a confirmaria ou recusaria.
 
 Fecha com condição de sucesso, STOP, janela e recuperação aplicáveis. Não dependas
-de "como ontem", do histórico do chat nem de o fundador voltar a explicar o caso.
+de "como ontem", do histórico do chat nem de alguém voltar a explicar o caso.
 Uma referência a evidência só serve se o destinatário a conseguir ler; quando não
 consegue, entrega um resumo sanitizado suficiente e a sua proveniência. Deixa os
 originais privados no alvo. Não peças logs ou bases inteiras quando datas,
@@ -33,8 +33,10 @@ correção manual, e uma sugestão do revisor não equivale a execução pelo op
 Regista separadamente proposto, revisto, testado, integrado, instalado e verificado
 para o objetivo concreto. Usa os estados do workflow existente, sem inventar
 etapas obrigatórias para tarefas simples. "Aceite" pode significar pedido em fila
-ou aprovação humana: escreve qual. Para o protocolo de resultados de deploy,
-consulta `deploy-outcome-visibility`; não cries outro protocolo no handoff.
+ou aprovação humana: escreve qual. Se o ambiente já tem um protocolo de resultados
+de deploy, segue-o e não cries outro no handoff. Se não tem, regista no handoff qual
+etapa a evidência disponível prova (por exemplo, recibo de instalação) e que critério
+de aceitação continua aberto (por exemplo, verificação funcional pendente).
 
 CI verde prova os checks que correram. Se o workflow já espera e valida o deploy,
 usa esse resultado e recibo; não peças uma nova bateria manual por rotina. Uma
@@ -45,17 +47,21 @@ continua a ser prova local, não CI verde inferida.
 Também distingue sucesso do flow de cobertura dos dados e de disponibilidade do
 produto. Uma correção pode recuperar seleção sem reparar dados antigos; mudar um
 filtro pode voltar a selecionar dados desatualizados. Reporta universo antes/depois,
-exclusões e frescura no ponto de consumo quando essa for a decisão. Os contratos
-específicos pertencem às skills de seleção, cobertura e disponibilidade; este
+exclusões e frescura no ponto de consumo quando essa for a decisão. Se a equipa
+tiver contratos próprios de seleção, cobertura ou disponibilidade, aplica-os; este
 acordo só exige que o handoff não esconda a lacuna entre essas provas.
 
 ## Registos duráveis sem duplicar estado
 
-Usa a issue existente no Linear para ação, responsável, dependências, estado e
-resultado curto, ligado ao PR e à evidência. Usa a página existente no Notion para
-contexto, razões, decisões e interpretação histórica, com ligações à execução.
-Confirma a convenção local: esses sistemas não são universalmente fontes de
-aceitação. Não copies um diário completo para ambos nem cries uma segunda issue
+Segue o fluxo de registo que a equipa já usa e para o qual tens autorização de
+escrita. Se existir um gestor de tarefas (por exemplo, Linear ou Jira), usa o item
+existente para ação, responsável, dependências, estado e resultado curto, ligado
+ao PR ou à alteração revista e à evidência. Se existir uma base de conhecimento
+(por exemplo, Notion ou uma wiki), usa a página existente para contexto, razões,
+decisões e interpretação histórica. Confirma a convenção local: esses sistemas não
+são universalmente fontes de aceitação. Se nenhum destino estiver configurado ou
+puder ser escrito, entrega o texto do handoff e identifica o que falta registar e
+onde. Não copies um diário completo para ambos nem cries uma segunda issue
 para a mesma ação. Corrige uma afirmação antiga indicando data e âmbito da
 substituição; um comentário novo não torna toda a página atual.
 
@@ -66,41 +72,17 @@ identifica essa lacuna, sem declarar persistência. Conhecimento reutilizável v
 para a skill canónica; estado operacional e dados privados continuam nas suas
 fontes. Não materializes novas versões nos consumidores implicitamente.
 
-## Evidência e limites
+## Origem e limites
 
-Revisão de 30/10/2026 cruzou as notas operacionais de 26–30/10 com o Linear
-(ENG-172 e ENG-196) e as páginas Notion “Operações de produção V2 — releases e
-mudanças simples, repetíveis e automatizáveis” e “Operações de produção —
-contratos técnicos, investigação e evidência”. As páginas já distinguiam fases
-instaladas de fases propostas, provas sintéticas de cenários reais não exercitados
-e um recálculo concluído de ingestão/retoma ainda pendentes. O apêndice de 18–21/10
-registava baselines obsoletas e seis gerações de auxiliares quase iguais. Isso
-sustenta transferir contratos e evidência delimitada, não perpetuar scripts por
-janela como regra geral.
+Estas práticas vêm de revisões de operação de produção num projeto, onde páginas
+de contexto já separavam fases instaladas de fases propostas e provas sintéticas
+de cenários reais não exercitados, e onde auxiliares de verificação quase iguais
+se acumularam ao longo de várias janelas. Daí a regra de transferir contratos e
+evidência delimitada em vez de perpetuar scripts por janela. Exemplo genérico: um
+recibo de deploy prova a instalação, enquanto a verificação funcional continua
+pendente; o handoff diz as duas coisas e não trata um relatório de leitura como
+trabalho publicado.
 
-No caso de 26–30/10, verificadores manuais de deploy já concluído aumentaram o
-trabalho do operador; o destino proposto era tornar o resultado automático visível.
-A mesma revisão encontrou leituras que só produziram relatórios, enquanto o
-trabalho do catálogo continuava por publicar. O acordo deve nomear essa diferença,
-não afirmar que documentação ou automação propostas já estão instaladas.
-
-Estes são exemplos de coordenação neste projeto e nestas datas, não prova de que
-todas as equipas devam usar os mesmos sistemas nem de que um teste substitua
-aceitação humana onde esta for exigida.
-
-## Corrigir a descoberta da skill, sem duplicar o conteúdo
-
-Na revisão do catálogo de 30/10/2026, três descrições deixavam casos observados fora
-do seu gatilho: `agent-operating-agreement` só era descoberto perante pedido
-explícito de acordo, mesmo num handoff que já o seguia; a skill de releases
-imutáveis só descrevia a transição de checkouts, omitindo retenção posterior; a
-skill de provas de integração não nomeava o dryrun autorizado no alvo real.
-O complemento alarga essas descrições e liga referências específicas, mantendo
-as fronteiras de autorização. É correção de descoberta, não um novo workflow.
-
-O padrão "aceite ainda não é concluído" já estava em `deploy-outcome-visibility`
-e `orchestrator-runtime-ops`. As exclusões de seleção e os sinais de fornecedor
-estavam no âmbito das novas skills propostas pelo PR #9 deste catálogo. A decisão
-é reutilizar esses donos, não criar variantes com nomes diferentes. Confirma a
-versão do catálogo disponível: uma referência a trabalho proposto não demonstra
-que ele já foi integrado ou distribuído aos outros repositórios.
+São exemplos de coordenação de uma origem, não prova de que todas as equipas devam
+usar os mesmos sistemas nem de que um teste substitua aceitação humana onde esta
+for exigida.

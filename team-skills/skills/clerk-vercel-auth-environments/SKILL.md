@@ -9,6 +9,11 @@ The decisive question is which Clerk instance the **specific deployment** receiv
 Do not infer it from a successful Vercel build, a key stored elsewhere in the project,
 or a screenshot of an earlier deployment.
 
+This Skill does not grant permission to alter credentials, billing, production,
+or release state. Diagnosis is read-only. Each change below (variables, rebuilds,
+promotion, middleware, matcher or CSP) needs explicit authorization for that change
+and target; follow the target repository's authority and deployment rules.
+
 ## Trace the affected deployment
 
 1. Identify the project, deployment ID, commit, branch, target environment, and URL.
@@ -73,15 +78,23 @@ Recognizable signals, without reading any secret:
   `/__clerk/v1/client/handshake?...` and gets 404; a fresh private window renders the
   page but sign-in cannot load.
 
-Decide explicitly: either serve the proxy deliberately (middleware option plus matcher
+There are two remedies: serve the proxy deliberately (middleware option plus matcher
 plus any CSP changes), or disable automatic proxying and use the instance's Frontend API
-host directly. With a working Frontend API CNAME, disabling is the simpler fix: set the
-SDK's documented opt-out (for example `CLERK_DISABLE_AUTO_PROXY=true`) in the affected
-target, confirm no explicit proxy variables exist, and **rebuild without the build
-cache**, because the proxy URL is baked into already generated HTML. If the project uses
-manual promotion, promote the new deployment. Verify that the HTML no longer contains
-the proxy path and that `clerk-js` loads from the Frontend API host. Check every Next.js
-project that shares the SDK behavior before opening it on a custom domain.
+host directly. Without authorization to change the affected project, report the
+diagnosis and both options to the owner instead of choosing one.
+
+When authorized, and with a working Frontend API CNAME, disabling is usually the simpler
+fix: set the SDK's documented opt-out (for example `CLERK_DISABLE_AUTO_PROXY=true`) in
+the affected target, confirm no explicit proxy variables exist, and build a new
+deployment. The proxy URL is embedded in already generated HTML, so check the fresh
+output; build without the build cache only when the installed SDK's guidance or evidence
+of stale output calls for it. Promotion is a separate release decision: a manual
+promotion workflow describes how the project releases, not permission to promote. Promote
+only with release authority; otherwise report the new deployment and the verification
+steps. Verify that the HTML no longer contains the proxy path and that `clerk-js` loads
+from the Frontend API host. Keep the investigation to the affected project and
+deployment; check other Next.js projects that share the SDK behavior only when the user
+includes them in scope.
 
 Observed in October 2026 with `@clerk/nextjs` 7.5.x and 7.9.x on Vercel; confirm the
 detection rules and the opt-out name in the installed SDK version.
@@ -89,9 +102,6 @@ detection rules and the opt-out name in the installed SDK version.
 The “Secured by Clerk” badge is controlled by Clerk's plan and dashboard setting.
 Check the current plan and official docs before promising removal; appearance CSS
 is not the source of that setting.
-
-This Skill does not grant permission to alter credentials, billing, production,
-or release state. Follow the target repository's authority and deployment rules.
 
 ## Evidence to refresh at use time
 

@@ -46,8 +46,7 @@ substitui prova de autorização/READ ONLY na base.
 
 ## Evidência
 
-As duas falhas foram identificadas num leitor de cache e reproduzidas com inputs
-sintéticos no âmbito da [ENG-172](https://linear.app/financestocks/issue/ENG-172),
-em novembro de 2026. O operador reportou depois execução read-only com zero
+As duas falhas foram identificadas num leitor de cache relatado e reproduzidas com
+inputs sintéticos (caso de origem, 2026-11). O operador reportou depois execução read-only com zero
 escritas. Isso suporta as correções da invocação/parser; não valida qualquer
 driver, URI reconstruída ou código privilegiado que se copie deste relato.

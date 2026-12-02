@@ -22,7 +22,10 @@ Um guard que compara o ambiente de um processo com **um só** ficheiro gera fals
 alarmes de drift quando a mesma chave também existe noutro `EnvironmentFile`
 carregado depois. Calcula o valor esperado de cada chave a partir da última fonte
 que a define, pela ordem real da unit, e só então compara (por hash, sem valores).
-Um ficheiro alterado depois do arranque do processo continua a ser drift real.
+Um ficheiro alterado depois do arranque do processo é razão para comparar, não
+prova de drift: uma edição de comentário ou de uma chave que outra fonte sobrepõe
+deixa o valor efetivo igual. Compara o valor declarado resolvido (pela ordem real
+das fontes) com o valor que o consumidor usa; só uma diferença aí é drift.
 
 Um wrapper, a aplicação ou um orquestrador pode transformar ou substituir
 valores depois do arranque. Trata esses mecanismos como fontes condicionais:
@@ -32,10 +35,12 @@ a configuração do host.
 
 ## O método
 
-**1. Confirma a plataforma e a autorização.** Os comandos abaixo só se aplicam
-se o serviço correr em Linux sob systemd e o operador tiver autorizado a
-inspeção. Se não for esse o caso, usa as ferramentas de diagnóstico próprias
-do runtime e documenta o que não pode ser verificado.
+**1. Confirma a plataforma e a autorização, em separado.** Os comandos abaixo
+só se aplicam se o serviço correr em Linux sob systemd. Se correr noutra
+plataforma, usa as ferramentas de diagnóstico próprias do runtime, mas só se
+essa inspeção também estiver autorizada. Sem autorização do operador para
+inspecionar, não corras nenhum diagnóstico: regista o estado como não
+verificado e o que seria preciso para o verificar.
 
 Quando for aplicável, começa pelo processo, não pelo repositório:
 
@@ -100,7 +105,9 @@ Por exemplo, usa uma consulta de deployments apenas depois de confirmar na
 versão alvo que **o endpoint e a operação têm semântica de leitura**. O método
 HTTP por si só não decide isso: Prefect documenta uma consulta por `POST`.
 Seleciona só o deployment necessário por ID/filtro confirmado no schema, com
-limite adequado; não uses uma listagem geral como diagnóstico inicial.
+limite adequado; não uses uma listagem geral como diagnóstico inicial. O exemplo
+abaixo é para um só deployment: recebe o ID esperado e exige exatamente uma linha
+com esse ID.
 
 ```bash
 # exemplo condicionado à API real; filtro contém apenas os IDs autorizados
@@ -112,40 +119,41 @@ curl --fail --silent -X POST http://127.0.0.1:PORTA/api/deployments/filter \
 import json
 import sys
 
-def names_only(rows):
-    if not isinstance(rows, list):
+def names_only(rows, expected_id):
+    if not isinstance(rows, list) or len(rows) != 1:
         raise ValueError
-    names = set()
-    for row in rows:
-        if not isinstance(row, dict):
-            raise ValueError
-        variables = row.get("job_variables")
-        if variables is None:
-            continue
-        if not isinstance(variables, dict):
-            raise ValueError
-        env = variables.get("env")
-        if env is None:
-            continue
-        if not isinstance(env, dict) or any(not isinstance(key, str) for key in env):
-            raise ValueError
-        names.update(env)
-    return sorted(names)
+    row = rows[0]
+    if not isinstance(row, dict) or row.get("id") != expected_id:
+        raise ValueError
+    variables = row.get("job_variables")
+    if variables is None:
+        return []
+    if not isinstance(variables, dict):
+        raise ValueError
+    env = variables.get("env")
+    if env is None:
+        return []
+    if not isinstance(env, dict) or any(not isinstance(key, str) for key in env):
+        raise ValueError
+    return sorted(env)
 
 try:
-    output = names_only(json.load(sys.stdin))
+    if len(sys.argv) != 2 or not sys.argv[1]:
+        raise ValueError
+    output = names_only(json.load(sys.stdin), sys.argv[1])
 except (ValueError, TypeError, RecursionError, OSError):
     print("Resposta invalida; configuracao nao verificada.", file=sys.stderr)
     raise SystemExit(1)
 print(json.dumps(output, ensure_ascii=True))
-'
+' "$DEPLOYMENT_ID"
 ```
 
-Prepara `FILTRO_APROVADO.json` com o conjunto mínimo autorizado antes da consulta;
-não é um ficheiro fornecido por esta Skill. O exemplo imprime apenas nomes de
-chaves como JSON escapado, sem nomes de deployments nem valores. Valida toda a
-resposta antes de imprimir: lista de objetos, `job_variables` e `env` como objetos
-ou null/ausentes; valores de `env` não são interpretados nem emitidos. Um tipo
+Prepara `FILTRO_APROVADO.json` com o conjunto mínimo autorizado antes da consulta
+e define `DEPLOYMENT_ID` com o ID que esse filtro seleciona; não são fornecidos por
+esta Skill. O exemplo imprime apenas nomes de chaves como JSON escapado, sem nomes
+de deployments nem valores. Valida toda a resposta antes de imprimir: exatamente
+uma linha, com o `id` esperado (resposta vazia, duplicada ou com outro ID é
+inconclusiva, nunca `[]`), `job_variables` e `env` como objetos ou null/ausentes; valores de `env` não são interpretados nem emitidos. Um tipo
 inesperado falha com mensagem fixa, sem traceback ou conteúdo recebido. A resposta pode
 conter valores em memória mesmo que a saída os omita: não a guardes nem atives
 tracing/logs do corpo. Se a API permitir projeção de campos, pede apenas os

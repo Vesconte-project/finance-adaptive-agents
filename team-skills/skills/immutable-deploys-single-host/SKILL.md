@@ -118,6 +118,21 @@ mudança**.
 - Interface pública: se existir e o operador autorizar o teste, verifica o
   resultado; não contactes destinos externos por defeito.
 
+## Sair de um checkout mutável
+
+Antes da primeira release, com leitura autorizada do checkout vivo:
+
+1. Lista alterações não commitadas, ficheiros não rastreados e ignorados e commits só
+   locais. Não assumas que o SHA de `HEAD` é o que está a correr.
+2. Encontra estado, segredos, uploads ou ficheiros gerados dentro do checkout e, com
+   autorização, move-os para caminhos de estado externos à release.
+3. Encontra todas as units, timers, scripts, entradas de cron e `EnvironmentFile` que
+   apontam para o caminho do checkout.
+4. Mostra que a primeira release é equivalente ao código em execução, ou regista as
+   diferenças, antes de mudar.
+5. Mantém o checkout antigo como fonte de recuperação até a política de retenção dizer
+   que pode sair.
+
 ## Código que não vive na release
 
 Se o sistema clona o código no momento da execução (workers de orquestração,

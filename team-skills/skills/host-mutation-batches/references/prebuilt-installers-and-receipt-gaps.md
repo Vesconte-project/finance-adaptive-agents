@@ -54,9 +54,9 @@ Numa instalação relatada em novembro de 2026, o passo final falhou porque o
 recibo atravessava uma pasta privada inacessível ao worker. Os efeitos anteriores
 já tinham acontecido e a prova detalhada não estava persistida. A recuperação
 foi delimitada ao final e a novas provas, sem repetir credenciais ou restart.
-Fonte de âmbito: [registo operacional](https://linear.app/financestocks/issue/ENG-259)
-e [correção do caminho do gate](https://github.com/Vesconte-project/finance-infra/pull/190).
-Esse PR e os testes locais não provam que o executor comum foi instalado.
+O registo operacional e a correção do caminho do gate ficaram nos sistemas privados
+da equipa de origem. Essa correção e os testes locais não provavam que o executor
+comum tinha sido instalado.
 
 Para avaliar melhoria, separa preparação/revisão de preflight, mutação,
 verificação e recuperação. Mede intervenção humana, comandos e correções

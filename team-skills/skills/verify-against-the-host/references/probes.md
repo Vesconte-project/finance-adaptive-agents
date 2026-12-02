@@ -241,34 +241,35 @@ nomes indicados. Não cobre `getpwuid`, `getgrgid`, subprocessos como `id` nem
 outros mecanismos de resolução; um teste verde não prova ausência de todas
 as dependências de contas locais.
 
-## Factos do host que partem código revisto
+## Factos do host que podem partir código revisto
 
-Casos reais (2026-10) em que código com testes verdes falhou no host. Antes de dar uma mudança
-por pronta, confirma estes factos no host alvo:
+Ideias a verificar quando afetam a mudança proposta. Corre estas sondas só com permissão, num
+host Linux/systemd confirmado, e marca como **não verificado** o que não conseguiste confirmar.
+Não são requisito para dar uma mudança por pronta; são riscos a declarar.
 
 - **Tipo de filesystem de cada caminho que entra num cálculo de capacidade.** Um `/tmp` em
-  tmpfs (RAM) nunca tem uma reserva de 20 GiB. Uma regra de capacidade aplicada a todos os
-  filesystems recusou todas as builds. Para cada caminho, obtém o `st_dev` e procura o tipo em
-  `/proc/self/mountinfo`.
+  tmpfs (RAM) pode não ter a reserva que uma regra de capacidade exige; uma regra aplicada a
+  todos os filesystems pode recusar todas as builds. Para cada caminho, obtém o `st_dev` e
+  procura o tipo em `/proc/self/mountinfo`.
 
   ```bash
   findmnt -no FSTYPE,SIZE,AVAIL --target /tmp
   ```
 
-- **`systemctl show` recusa unidades template** (`nome@.service`, sem instância). Um inventário
-  que passa a lista de `list-unit-files` diretamente ao `show` falha sempre num host com
-  templates. Os templates leem-se com `systemctl cat`; as instâncias, com
-  `list-units --all`. Unidades falhadas aparecem com `●` no início da linha.
+- **Unidades template num inventário.** Em muitas versões do systemd, `systemctl show` não
+  aceita um template sem instância (`nome@.service`). Um inventário que passa a lista de
+  `list-unit-files` diretamente ao `show` pode falhar num host com templates. Confirma o
+  comportamento da versão instalada (`systemctl --version`). Os templates leem-se com
+  `systemctl cat`; as instâncias, com `list-units --all`. A marca `●` das unidades falhadas
+  depende da versão e de flags como `--plain`; não a uses como formato estável.
 
   ```bash
   systemctl --no-pager list-unit-files --type=service,timer --no-legend --plain | awk '$1 ~ /@\./' | head
   ```
 
-- **"active" não quer dizer "a aceitar ligações".** Depois de um restart, o systemd marca o
-  serviço como ativo antes de a aplicação abrir a porta. Uma verificação de saúde feita logo a
-  seguir apanhou `URLError` e acionou um rollback desnecessário. Faz polling da saúde, com um
-  prazo (por exemplo 90 s), e trata recusa de ligação e timeout como "ainda não", não como falha.
-- **Um bind parameter escondido num literal SQL.** Num `text()` do SQLAlchemy, um regex como
-  `(?:Error` dentro do SQL é lido como o parâmetro `:Error`, e o resultado é `StatementError`. Escapa os
-  dois pontos ou passa o padrão como parâmetro, e testa a compilação do SQL (os binds
-  esperados) sem ligação à base.
+- **"active" pode não querer dizer "a aceitar ligações".** Com `Type=simple` ou `Type=exec`,
+  o systemd marca o serviço como ativo assim que o processo arranca, antes de a aplicação
+  abrir a porta. Com `Type=notify`, só depois de a aplicação sinalizar prontidão, se o fizer
+  corretamente. Confirma o `Type=` efetivo (`systemctl show -p Type <unit>`). Faz polling da
+  saúde com um prazo adequado ao serviço e trata recusa de ligação e timeout como "ainda não",
+  não como falha.

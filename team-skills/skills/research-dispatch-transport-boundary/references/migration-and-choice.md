@@ -1,8 +1,8 @@
 # Choosing and migrating a dispatch transport
 
 Applies after confirming a PostgreSQL/FastAPI lease authority as described in the entrypoint.
-The [optional Finance proposal](finance-migration-case.md) retains repository-specific
-workstreams and assumptions; it does not prescribe them for another workspace.
+The [origin case](evidence.md) shows which recovery and shared-transport consumers a
+real migration had to account for; it does not prescribe them for another workspace.
 
 ## Inventory before choosing
 

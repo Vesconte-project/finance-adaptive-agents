@@ -16,13 +16,24 @@ nunca sabe que deve abrandar.
   vão mudando, com uma parte em `429`.
 - Os IPs vistos pelo backend são os da plataforma de alojamento (saída
   serverless), não os dos visitantes. Se a prova do IP do visitante falhar,
-  todos partilham o mesmo bucket; confirma isso primeiro (ver
-  `clerk-fastapi-trust-boundaries`).
+  todos partilham o mesmo bucket. Confirma isso primeiro: a camada BFF/SSR
+  deve reencaminhar o IP do visitante num cabeçalho que o backend só aceita de
+  uma origem autenticada (por exemplo, segredo partilhado ou assinatura), e a
+  chave do bucket não deve ser o IP de saída da plataforma.
 - As páginas devolvem `200` ao cliente com secções vazias ou mensagens como
   "temporarily unavailable", porque o erro do backend foi absorvido no SSR.
 - Os logs da plataforma mostram poucos visitantes humanos e um User-Agent de
   crawler dominante. Os crawlers de IA usam frequentemente um User-Agent que
   começa como um browser normal e acrescenta o identificador do bot.
+
+## Acesso e autorização
+
+O diagnóstico começa só em leitura e depende do que consegues realmente ver:
+logs do backend, analytics da plataforma, configuração do firewall. Diz o que
+não conseguiste ler. Bloquear User-Agents no firewall, alterar `robots.txt`,
+ativar modos de desafio, mudar limites ou cache e fazer deploy de alterações
+aos códigos de estado das páginas são mudanças de produção: propõe-nas e
+aplica-as só com confirmação do operador ou do dono para essa mudança.
 
 ## Medir antes de corrigir
 
@@ -79,11 +90,10 @@ receita.
 
 ## Evidência
 
-Incidente observado a 26/10/2026, na abertura de um site Next.js com SSR no
-Vercel, com backend FastAPI atrás de Cloudflare Access: um crawler de IA
-verificado gerou ~92% do tráfego e ~26 000 chamadas por hora ao backend; o
-Attack Challenge Mode não o travou e as páginas devolviam `200` com dados em
-falta. Confirma os nomes das regras geridas e o tratamento de bots
+Caso de origem (2026-10), na abertura de um site público com SSR: um crawler
+de IA verificado gerou a maior parte do tráfego e dezenas de milhares de
+chamadas por hora ao backend; o modo de desafio da plataforma não o travou e
+as páginas devolviam `200` com dados em falta. Confirma os nomes das regras geridas e o tratamento de bots
 verificados na documentação atual da plataforma.
 
 ## Relacionadas (leitura opcional, se disponíveis)

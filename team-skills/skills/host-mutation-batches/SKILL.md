@@ -97,7 +97,7 @@ privilegiado e rollback verificado. Não agrupes tudo por repositório; uma unit
 ou um ficheiro pode ser o lote correto quando reduz o risco ou não partilha um
 rollback seguro com outras mudanças.
 
-## Template
+## Referências
 
 Quando a operação usa um pacote de instalação preparado antes da janela, ou
 falhou depois de produzir efeitos mas antes do recibo final, lê

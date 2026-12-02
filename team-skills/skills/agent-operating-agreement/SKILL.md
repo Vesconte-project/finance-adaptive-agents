@@ -5,8 +5,9 @@ description: Definir um acordo de trabalho para um agente que vai planear altera
 
 # Acordo de trabalho para um agente em produção
 
-Estas práticas só se aplicam quando o utilizador e as instruções do repositório
-adotarem este modo de trabalho, e apenas aos mecanismos existentes no ambiente.
+Podes redigir ou propor este acordo antes de ele ser adotado. Aplicar as práticas
+exige que o utilizador ou as instruções aplicáveis o tenham adotado, e só aos
+mecanismos existentes no ambiente.
 Esta Skill não concede acesso, autorização ou capacidade para alterar o host.
 
 ## Lotes
@@ -70,21 +71,22 @@ custa-lhe contexto e tempo.
 ## O que nunca fazer
 
 - Correr como root código que vive num diretório onde outro utilizador escreve.
-- Copiar credenciais para outra identidade sem confirmar o que essa credencial
-  permite.
+- Copiar credenciais para outra identidade sem autorização explícita e sem
+  confirmar o que essa credencial permite.
 - Pedir uma password de sudo, ou pedir que a proteção seja desligada
   "temporariamente".
 - Apagar dados, artefactos ou releases sem inventário e confirmação explícita.
-- Corrigir à mão no host algo que o script do lote vai verificar por hash: cria
-  drift e faz falhar o lote seguinte.
+- Quando o fluxo usa um script de lote que verifica ficheiros por hash, corrigir à
+  mão no host algo que esse script vai verificar: cria drift e faz falhar o lote
+  seguinte.
 
 ## Passar trabalho entre agentes
 
 Para handoffs entre implementação, host, revisor e operador, lê
 [references/cross-agent-handoffs-and-evidence.md](references/cross-agent-handoffs-and-evidence.md).
 A mensagem deve funcionar sem memória do chat, separar factos de hipóteses e
-identificar o resultado realmente persistido. Usa os registos existentes e o
-resultado automático de deploy quando ele já prova o critério necessário.
+identificar o resultado realmente persistido. Usa os registos existentes e, quando
+existir, o resultado automático de deploy se ele já prova o critério necessário.
 
 ## Rever trabalho de outro agente
 
