@@ -14,7 +14,8 @@ is stored.
    delete return 409, remove the rule, confirm the delete now succeeds, and confirm absence by
    listing. For age semantics, keep a probe older than the rule duration and check whether it is
    deletable under a newly created rule.
-2. **Read every rule back in the dashboard** after creating or removing it — exact prefix
+2. **Read every rule back** after creating or removing it, in the dashboard or through another
+   authorized configuration interface available in the workspace (API or CLI) — exact prefix
    (including trailing slash) and duration. In one rollout a rule reported as created did not
    exist; every test passed against no rule and produced the right answer for the wrong reason.
 3. **Inventory the target prefix completely** and confirm the listing actually succeeded.
@@ -25,8 +26,11 @@ is stored.
    schedule and add margin (example: "first Sunday of the month" gives gaps of up to 35 days —
    recompute, do not reuse). A retention equal to the gap gives zero overlap between "validated
    by a restore" and "still locked".
-5. **State the posture explicitly:** "we can always restore to something recent" (what a rolling
-   rule gives) versus "we can restore to any point in the last N months" (which it never gives).
+5. **State the posture explicitly.** A rolling rule protects the matching objects uploaded within
+   its retention window against overwrite and delete; it never protects "any point in the last N
+   months". Neither is a recovery claim: being able to restore also needs a complete backup set
+   inside the window, its dependencies (keys, indexes, manifests) and evidence from a restore
+   test.
 
 ## Validation after activation
 
@@ -44,9 +48,13 @@ Two paths with different costs:
 - **Wait for expiry** — longer retention means a longer wait.
 - **Remove the rule, delete, recreate** — only with the owner's recorded confirmation. The
   unprotected window lasts only as long as the operation, but the whole prefix is exposed during
-  it. List the prefix immediately before
-  removal and immediately after recreation, and compare: only the authorised deletions may
-  differ. Without that comparison the window is not just exposed, it is unaudited.
+  it (unless another rule still covers it). Before removal, record the exact rule (prefix,
+  duration, scope) and list the prefix. After the deletion, recreate the rule **even if the
+  deletion or the listing failed**, read the configuration back and confirm it matches the
+  record; if read-back fails, report the protection as unverified, not restored. Then list
+  again and compare: only the authorised deletions may differ. If writers are active in the
+  prefix, pause them for the operation or account for their concurrent writes in the
+  comparison. Without that comparison the window is not just exposed, it is unaudited.
 
 ## Recovery tooling
 

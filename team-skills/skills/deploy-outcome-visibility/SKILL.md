@@ -108,7 +108,9 @@ Quem recebe o alerta está fora da máquina; se a notificação só disser "falh
 tem de abrir sessão — e voltaste ao início. Manda metadados suficientes para
 decidir **se** é preciso agir:
 
-- o que falhou (componente), em que versão (SHA completo), em que estado
+- o que falhou (componente), em que versão (um identificador de release adequado
+  ao alvo e permitido no destino da notificação; por exemplo, o SHA completo do
+  commit em workflows que identificam releases assim), em que estado
   (vocabulário fechado de estados, não texto livre);
 - um código diagnóstico e campos de uma allowlist aprovada, sanitizados por um
   mecanismo testado; não encaminhes uma linha arbitrária de exceção/log apenas
@@ -132,10 +134,14 @@ Num fluxo deste tipo, se o gate adiar **A** e o shell abortar, **B e C podem
 nunca chegar a ser pedidos**. Um retry que só conhece A não cobre os pedidos
 que não foram registados.
 
-Antes de registar antecipadamente todos os pedidos, confirma que essa operação
-é segura, idempotente e não inicia deploys antes de o gate os aceitar. Se for,
-regista todos antes do gate. Caso contrário, usa uma transação ou outro
-mecanismo que garanta que nenhuma parte do release começa isoladamente.
+O que fazer depende do contrato de release. Se os componentes têm de sair
+juntos, confirma primeiro que registar antecipadamente todos os pedidos é seguro,
+idempotente e não inicia deploys antes de o gate os aceitar. Se for, regista
+todos antes do gate. Caso contrário, usa uma transação ou outro mecanismo que
+garanta que nenhuma parte do release começa isoladamente. Se os componentes são
+implantáveis de forma independente, não precisas de tudo-ou-nada: o relatório
+final tem de distinguir, por componente, adiado, não pedido, concluído e
+falhado.
 
 Se o workflow usar este padrão, considera também estas medidas:
 

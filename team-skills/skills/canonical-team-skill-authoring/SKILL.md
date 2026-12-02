@@ -13,8 +13,10 @@ decisions without accumulating a vague operational manual.
 
 Confirm the target is canonical Git-backed team skills and inspect its catalog rules,
 existing Skill descriptions, lifecycle model, and tests before editing. Preserve required
-portable structure and safety constraints. Do not add credentials, personal paths, private
-endpoints, source archives, binaries, or executable helpers to canonical packages.
+portable structure and safety constraints. Never add credentials, tokens or other secrets,
+personal paths, or private endpoints to canonical packages. Add source archives, binaries or
+executable helpers only when the target catalog's rules expressly allow that resource type;
+if the rules are silent, leave them out and say so.
 
 ## Choose the right shape
 

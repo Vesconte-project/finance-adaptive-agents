@@ -1120,10 +1120,12 @@ def test_jira_issue_skill_explicitly_excludes_server_administration():
         / "SKILL.md"
     ).read_text(encoding="utf-8")
 
-    assert "issues and workflows through an authorized API or automation" in skill
+    assert "workflow transitions on existing Jira Data Center issues" in skill
     assert "not for installing, upgrading, or administering Jira servers" in skill
+    assert "or for editing workflows, schemes, screens, custom fields, permissions, or Jira Automation rules" in skill
     assert "## Out of scope" in skill
     assert "sharing the Jira Data Center product name does not make this Skill applicable" in skill
+    assert "project or global configuration administration inside the application" in skill
 
 
 def test_interactive_bootstrap_conversation_reuses_one_repository_snapshot(

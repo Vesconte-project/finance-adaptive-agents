@@ -1,6 +1,6 @@
 ---
 name: diagnose-host-failures
-description: Catálogo de padrões de falha operacional em hosts Linux de produção, com foco em ciclo de vida de serviços, identidade, permissões e execução de workers. Usa quando um incidente concreto nesses componentes corresponde a um exemplo ou exige recolha privilegiada de metadados; não para falhas genéricas de CI, alertas, agendamentos ou scanners.
+description: Catálogo de padrões de falha operacional em hosts Linux de produção, com foco em ciclo de vida de serviços, identidade, permissões e execução de workers. Usa quando um incidente concreto nesses componentes corresponde a um exemplo, ou quando uma falha concreta do host tem uma hipótese identificada que a evidência normal não resolve e exige recolha privilegiada de metadados; não para falhas genéricas de CI, alertas, agendamentos ou scanners.
 ---
 
 # Diagnosticar falhas de host
@@ -57,7 +57,8 @@ atribui a causa só pelo sintoma.
 
 ## Leitura privilegiada de metadados
 
-Quando o diagnóstico precisa de um leitor privilegiado autorizado, lê
+Quando uma falha concreta tem uma hipótese que a evidência normal não resolve e o
+diagnóstico precisa de um leitor privilegiado autorizado, lê
 [references/sealed-read-only-readers.md](references/sealed-read-only-readers.md):
 selagem, admissão atual, identidade efetiva, transação só de leitura e saída por
 allowlist. Leitura da base não autoriza alterações nem contacto a fornecedores.
