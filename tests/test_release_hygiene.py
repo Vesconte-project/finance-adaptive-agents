@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import re
 import tomllib
 from pathlib import Path
 
@@ -145,6 +146,7 @@ def test_canonical_skill_catalog_is_safe_and_portable():
             "active",
         ),
         ("verify-against-the-host", "verify-against-the-host", "active"),
+        ("vesconte-model-selection", "vesconte-model-selection", "active"),
         ("vesconte-ui-builder", "vesconte-ui-builder", "active"),
         ("vesconte-ui-critic", "vesconte-ui-critic", "active"),
         ("vesconte-ui-orchestrator", "vesconte-ui-orchestrator", "active"),
@@ -157,6 +159,7 @@ def test_canonical_skill_catalog_is_safe_and_portable():
     )
     assert catalog.descriptor.organization_only_skill_ids == (
         "finance-production-release-channel",
+        "vesconte-model-selection",
         "vesconte-ui-builder",
         "vesconte-ui-critic",
         "vesconte-ui-orchestrator",
@@ -265,8 +268,59 @@ def test_canonical_skill_catalog_is_safe_and_portable():
     for reference in ("wave-2026-11-30.md", "learning-loop.md", "sources.md"):
         assert reference in ui_orchestrator
         assert (ui_skill_dir / "vesconte-ui-orchestrator/references" / reference).is_file()
+    assert "`vesconte-model-selection`" in ui_orchestrator
+    model_selection_text = skills["vesconte-model-selection"].skill_text
+    model_selection = flat(model_selection_text)
+    model_selection_dir = ui_skill_dir / "vesconte-model-selection/references"
+    assert "## 2. Layer 1: task → capability requirements" in model_selection
+    assert "## 3. Capacity self-check, then the selection rule" in model_selection
+    assert "## 4. Effort: default, escalate, step down" in model_selection
+    assert "## 6. Procedures" in model_selection
+    assert "## 7. Our measurements" in model_selection
+    assert "**Never switch a tier silently:**" in model_selection
+    assert "**Always pass the model, account and effort explicitly**" in model_selection
+    assert "Monthly refresh: not scheduled yet (founder, 2026-12-02)." in model_selection
+    assert "**company-os should adopt the same five names**" in model_selection
+    for term in (
+        "`frontier-reasoning`",
+        "`strong-reasoning`",
+        "`standard-reasoning`",
+        "`cheap-reading`",
+        "`vision-judgement`",
+        "`long-horizon`",
+    ):
+        assert term in model_selection
+    # Layer 1 and the rules are provider-neutral: no model, vendor or account names.
+    vendor_names = re.compile(
+        r"\b(Claude|Anthropic|OpenAI|Codex|GPT|Grok|xAI|Gemini|Fable|Opus|Sonnet|Haiku|"
+        r"Astra|Sol|Terra|Luna)\b"
+    )
+    assert vendor_names.search(model_selection_text) is None
+    table_rows = [
+        line
+        for line in model_selection_text.splitlines()
+        if line.startswith("| ") and line.split("|")[1].strip().isdigit()
+    ]
+    assert 1 <= len(table_rows) <= 15
+    for reference in (
+        "placement.md",
+        "roster.md",
+        "evidence.md",
+        "sources.md",
+        "measurements.md",
+        "update-procedure.md",
+    ):
+        assert reference in model_selection
+        assert (model_selection_dir / reference).is_file()
+    placement = flat((model_selection_dir / "placement.md").read_text(encoding="utf-8"))
+    assert "Valid until 2027-01-02 or until a new model appears, whichever is first." in placement
+    roster = flat((model_selection_dir / "roster.md").read_text(encoding="utf-8"))
+    assert "capacity self-check" in roster
+    measurements = (model_selection_dir / "measurements.md").read_text(encoding="utf-8")
+    assert "| M1 |" in measurements and "**running**" in measurements
     assert catalog.by_id()["vesconte-ui-orchestrator"].organization_scope == "Vesconte-project"
     for ui_skill_id in (
+        "vesconte-model-selection",
         "vesconte-ui-builder",
         "vesconte-ui-critic",
         "vesconte-ui-orchestrator",

@@ -97,7 +97,9 @@ produced PRs #154–#160 at 5–30M each. Rules:
    at `medium`, on Sonnet 5.5 where possible. `xhigh` only occasionally, when the task truly
    needs maximum intelligence, with the reason written in the brief. `max` only if the founder
    asks. Opus 5.5 for the orchestrator, design builders and critics; Sonnet 5.5 at `medium` for
-   mechanical work and multi-source reading.
+   mechanical work and multi-source reading. The per-task table (provider, model and effort with
+   the public benchmark evidence, the `xhigh` rule, our measurements and how to place a new model)
+   is the Skill `vesconte-model-selection`; where it differs from this rule, it wins.
 2. **One agent per page or unit.** No lead agent that runs several builders inside its own
    process; the orchestrator launches each unit directly.
 3. **No polling.** No Monitor loops, heartbeats or "wait until test N/51" watchers: every
