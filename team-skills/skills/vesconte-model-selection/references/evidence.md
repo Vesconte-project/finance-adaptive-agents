@@ -130,6 +130,24 @@ and 38%. Time is the lever: Gemini 4 Neon goes from 25% to 83% with two hours in
 problems, 2 trials) Sol 6.2 gets 49/35/46/50% at low/medium/high/xhigh, Opus 5.5 28/23/29/27%,
 Sonnet 5.5 12/12/20/24%. Small N, one lab; direction is clear, magnitudes are not.
 
+## 2.6 Fable 5.2: `high` against `xhigh` (fetched 2026-12-02)
+
+| Measure | `high` | `xhigh` | Source |
+| --- | --- | --- | --- |
+| AA Intelligence Index v5.0.2 | 62 | 62 | [I] artificialanalysis.ai/models (section 2.1) |
+| AA Coding Agent Index v2.1 | 58.2 | 58.5 | [I] artificialanalysis.ai/agents/coding |
+| FrontierCode 2.0 | 45.3% | 49.1% | [V] vendor chart via a secondary summary |
+| Coding Agent Index cost, time, tokens per task | $7.51, 31 min, 5.1M | $15.47, 53 min, 9.8M | [I] |
+
+Anthropic's effort page: `xhigh` "raised scores slightly on internal coding evaluations and used
+many more tokens"; above `high`, "gains are uneven and task-dependent". "Bench the Weights" found
+effort had no consistent effect on ML debugging (section 2.5; Fable not tested). Station data
+[S]: on 2026-11-30/12-01, 12 Opus `xhigh` sessions used about 99M context tokens each against about
+16M for 45 `high` sessions, without clearly better critic verdicts (not controlled; not Fable).
+Conclusion: about 0–1 index points for 1.6–2.1× cost and 1.5–1.7× time. A proposed experiment, if
+the founder wants one: rerun five past units where `high` fell short at `xhigh`, same brief and
+critic (about 5 × 15M tokens).
+
 ## 3. Where benchmarks do not match our tasks
 
 | Task | Why the public numbers mislead | What was used instead |

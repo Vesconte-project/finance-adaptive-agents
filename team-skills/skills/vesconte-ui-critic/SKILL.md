@@ -74,8 +74,9 @@ which proves the check can fail. Real data present → severity 4, blocks.
 Your own captures of every changed screen at 320×568, 360×640, 375×667, 390×844 and
 1440×900, light and dark, each forced state (loading, error, empty, content) and each
 audience (signed out, free, Pro) where the page differs, over real content pages. The before
-set is main **and every earlier round the founder saw** of the same page. A state you could
-not force is "Not verified", never "fine".
+set is main **and every earlier round the founder saw** of the same page. For pass H, also
+capture the path in order: the account menu opened, the section home, the object and its child,
+with the parent chrome above the unit. A state you could not force is "Not verified", never "fine".
 
 ## 3. Passes
 
@@ -134,6 +135,32 @@ PromptPanel `error` colour is part of the component contract; do not flag it.
 questions: will users try the right thing, notice the action, connect it to the result, see
 progress? Any "no" fails the step. A signed-out action that leads back to the same lock or to
 an unpublished page fails.
+
+**H · Information architecture** (every unit, not only new flows). A unit can win A against its
+before and still break the site: the before can share the same flaw.
+
+1. **Count the navigation rows** between the site header and the first content on each capture:
+   tabs, link bars, segmented switches that change the page. Two rows of the same control style,
+   or three rows of any style → 3. Name the object each row belongs to from the capture alone; if
+   you cannot, that is a finding too.
+2. **Sweep every label site-wide.** List each nav label, tab, page title and status word on the
+   changed screens. Search the site's navigation sources (the header menus, every nav component,
+   every tab item list, page titles, the footer) for the word and its stem. One word names one
+   object and leads to one route; the same label pointing at two places or two kinds of content
+   → 3. Put the table in the report.
+3. **One object, one home.** For each object on screen (an alert, a run, a check), list every
+   place that lists or configures it. A second list is a finding unless it is a filtered link
+   into the first.
+4. **Walk the path, not the screen.** Read the captures in order from the opened account menu
+   to the section home, the object and its child. A unit handed over without its parent chrome
+   and the open menu is "Not verified" for IA, never "fine".
+5. **One thing, one name, one mark.** Along that path, flag any object with two names and any
+   mark with two meanings (a dashed ring meaning "Partly" on one tab and "Cancelled" on the
+   next) → 2, or 3 when it sits in navigation.
+
+Why (2026-12-02): critics passed a thesis page with two stacked tab rows and an "Alerts" tab that
+collided with the site's Alerts, because each judged one unit against its before and both
+versions had the flaw. See the calibration set.
 
 ## 4. Findings
 

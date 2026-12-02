@@ -189,9 +189,10 @@ available, run every visible string through it.
 
 Finance data:
 
-- **Every change shows its base and its period**: "58, was 64 on 1 Oct", "+12% · 1Y".
+- **Every change shows its base and its period**: "58, was 64 on Oct 1", "+12% · 1Y".
 - **Every score shows its scale, its date and a peer reference**: "Quality 58/100 on
-  1 Dec · 41st of 120 peers". The method sits behind one link, not in a paragraph.
+  Dec 1 · 41st of 120 peers". The method sits behind one link, not in a paragraph. These
+  dates come from `lib/format-date.ts`, like every other date.
 - **Red only for losses and negative changes, always with a sign** (U+2212 or an arrow).
   The Financials/Fundamentals terracotta and the PromptPanel `error` colour are contract
   exceptions in `design-system.md`; do not extend them. Nothing flashes.

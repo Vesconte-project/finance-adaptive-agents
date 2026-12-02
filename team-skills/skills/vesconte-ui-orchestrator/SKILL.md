@@ -49,7 +49,9 @@ ownership**; Skills to load and the known conflicts of generic design skills; pr
 constraints and "never invent endpoints"; the capture matrix (phones 320/360/375/390,
 1440, both themes, states, audiences, every earlier round as before); deliverables (branch,
 SHA, captures, question → encoding table, state × audience list, reuse ladder, contract
-sources, word counts); "no push or PR before the founder's visual review"; "commit often".
+sources, word counts); a **site map delta** (the labels and routes this unit adds, renames or
+removes, checked against the site-wide list, for the critic's pass H); "no push or PR before
+the founder's visual review"; "commit often".
 
 ## 3. Split units, one owner per shared thing
 
@@ -122,7 +124,10 @@ produced PRs #154–#160 at 5–30M each. Rules:
 - At most **two fix rounds** per unit, the same limit the station applies to CI fixes. If a
   third is needed, either escalate to the founder with the open findings, or decide one
   bounded extra round yourself and tell him how to undo it (2026-12-01: "decidi fazê-la por
-  ti; se preferires a direção B, a ronda fica sem efeito"); never loop silently.
+  ti; se preferires a direção B, a ronda fica sem efeito"); never loop silently. An extra round
+  still gets a fresh critic on its SHA, like every round (§4). The only exception is a
+  copy-only or single-value change that applies a critic's own measured fix, and then you must
+  tell the founder that he is its only reviewer.
 - Escalate to the founder: a new design-system pattern or scoped exception (blur, gradient,
   translucency); a product or IA change users will notice (hiding a tab, removing a header
   entry); anything with money, data or security consequences (account deletion that leaves a

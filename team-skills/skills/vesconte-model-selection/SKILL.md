@@ -1,6 +1,6 @@
 ---
 name: vesconte-model-selection
-description: Use when choosing or changing the model, provider account and effort for a Vesconte agent or delegate, when a subscription or provider is added or dropped, when a usage limit is hit, or when a new model ships. Three layers. Layer 1 is a stable, provider-neutral table from task type (orchestration, hard calls, frontend build, visual critic, backend/data/SQL/finance, code and security review, mechanical CI and PR work, long-horizon autonomous work, research, UX copy, quant/ML, cheap reads) to a capability tier, traits, relative effort, escalation and step-down rules, and whether a reviewer from another model family is required. Layer 2 is a dated placement of today's models into those tiers, with benchmark evidence. Layer 3 is the roster of paid accounts, with quota limits, preference order and parallel caps. Also gives the selection rule and the procedures for provider changes, new models and the monthly refresh. Not for prompt wording. Grants no spending, account or merge authority.
+description: Use when choosing or changing the model, provider account and effort for a Vesconte coding, review or research agent or delegate, when a subscription or provider is added or dropped, when a usage limit is hit, or when a new model ships. Three layers - a provider-neutral task-to-capability table (tier, traits, effort, escalation, second-family review), a dated placement of today's models with benchmark evidence, and the roster of accounts, preference order and parallel caps - plus the selection rule and the procedures for provider changes and new models. Not for prompt wording, and not for choosing which model a Vesconte product feature calls at runtime. Grants no spending, account or merge authority.
 ---
 
 # Choose the model, provider and effort
@@ -121,10 +121,13 @@ available option meets a requirement, or when the run would exceed every account
    - has quota left now, according to the self-check;
    - offers a model that Layer 2 places at or above the tier, with every required trait.
 
-   On that account, choose the qualifying model with the lowest cost per completed task. If two tie,
-   take the one with the higher-confidence placement.
+   On that account, choose the qualifying model with the lowest cost per completed task at the
+   effort you would run. If a model has no measured row at that effort, the comparison is
+   unresolved: the `roster.md` section 3 pick stands, with its stated reason, until a measurement
+   settles it. Never extrapolate from a `ceiling` row. If two tie, take the higher confidence.
 3. If the row requires a second family, repeat step 2 using only accounts whose models are from
-   another family than the builder or author.
+   another family than the builder or author. If none is usable now (limit, login or the founder's
+   preference order), use section 6 "Losing a provider family" for that unit and say so.
 4. Map the relative effort to the provider's name using Layer 2. **Always pass the model, account
    and effort explicitly**, both in the brief and in `delegate_task`. Never rely on a surface's
    default: defaults differ per account and per model.
@@ -157,10 +160,9 @@ Today's resolved picks, from Layer 1 × Layer 2 × Layer 3, are in
     tokens without a clearly better verdict.
 
   Brief line: `effort: extended (<provider's name for it>) because <reason>; budget <N>M tokens; stop if <condition>`.
-- **Use `ceiling`, and every fan-out or speed mode, only when the founder asks.** Today these are
-  max, ultra, ultracode, ultrathink and fast mode. At this snapshot the ceiling level scored below
-  `deep` on the agentic coding index, at about 6× the cost. Fan-out modes spawn subagents, and speed
-  modes double the price.
+- **Use `ceiling`, and every fan-out or speed mode, only when the founder asks.** Layer 2 section 4
+  names today's modes and any per-model effort pin; a pin there overrides this section. Fan-out
+  modes spawn subagents, and speed modes double the price.
 - **Raise the effort or raise the tier?** If the agent skipped a file, a test or half a refactor,
   raise the effort. If it had all the context, tried, and was still wrong, raise the tier. Lower
   effort is not always cheaper per task.
@@ -214,8 +216,8 @@ sessions at `deep` used 0.72B, about 16M each. One lead made 1,495 calls at abou
 lose their independent reviewer. These are rows 2 (irreversible calls), 3 and 4 (the critic), 5
 (money and schema), 6, 7, 9 (the final diff) and 12. Replace that reviewer, in this order:
 
-1. a different model line of the remaining vendor, at the same tier or higher, with a fresh context
-   and only the spec and the diff;
+1. a different model line of the remaining vendor (another model name, not a version or size of the
+   author's model), at the same tier or higher, with a fresh context and only the spec and the diff;
 2. stronger deterministic checks: tests, property tests and the critic calibration set;
 3. founder review of every money, schema or security diff.
 
@@ -242,7 +244,7 @@ flags the stale placement. When the refresh runs, one agent does the work:
 Public benchmarks set the starting placement. Real units then test it.
 
 - The comparisons are M1–M10 in [references/measurements.md](references/measurements.md).
-- M1 is **running**: a frontend fix unit at `standard-reasoning` against `strong-reasoning`.
+- M1 has one observation, not a fair comparison: a fix unit at `standard-reasoning`.
 - A result changes Layer 2, or a row's step-down, only through section 6, with the founder seeing the
   change. One run is an observation. Two agreeing runs on different units justify a change.
 

@@ -219,8 +219,12 @@ sections 2 and 4, writer section 1, critic sections 1 and 3).
 | 2026-12-01 | round-2 watchlist beats every old screen | rejected, "boring" | cleanliness and budgets are not quality; inventory every round |
 | 2026-12-01 | round-2 locked Picks on a plain card pass | rejected | a plain card where a PromptPanel variant belonged is H4, 3 |
 | 2026-12-01 | round-3 blocks (A1–A3, F1, ≤375 px, dark dim, tone colours, thresholds, plan table) | accepted the fixed wave as a whole, none ruled on individually | consistent with measured blocks being worth the rounds |
+| 2026-12-02 | Model Lab thesis page passes (two stacked tab rows; an "Alerts" panel tab holding settings, colliding with the site's Alerts) | rejected the IA: two tab rows, Alerts in five places, checks that "make no sense" | a pairwise pass cannot see a flaw both versions share; pass H counts nav rows, sweeps labels site-wide and walks the path from the account menu |
 
 ## Gaps
+
+The 2026-12-02 Model Lab IA verdict is recorded from the coordinator's design note, not the
+founder's verbatim words; add them, and its FV number, when `founder-verdicts.md` records it.
 
 The founder's nitpicks on the accepted wave are still to come; record each with his words and
 the verdict `founder-verdicts.md` gives it. No verdict yet on a page designed from scratch

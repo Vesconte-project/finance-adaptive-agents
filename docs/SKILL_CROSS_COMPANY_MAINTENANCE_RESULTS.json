@@ -1,0 +1,1853 @@
+{
+  "report_format_version": 1,
+  "date": "2026-12-02",
+  "status": "complete",
+  "source_base_commit": "494e7ed6d06829e535f4983045873176b0b85d54",
+  "scope": "Maintenance of the 33 packages changed after the 2026-12-02 cross-company validation (Claude 59/59, Codex 17/59).",
+  "method": "Repository validate command (PYTHONPATH=src python -m finance_adaptive_agents.team_skills validate ID --selector S) run sequentially from a scratch git copy of main with no origin remote, through PATH wrappers that only add model/effort flags and record the usage envelope. Unchanged native evaluator.",
+  "models": {
+    "claude": "claude-opus-5-5 at effort high requested via --model/--effort; the CLI usage envelope shows claude-opus-5-5 plus a small claude-haiku-5-5 helper",
+    "codex": "gpt-6.2-astra at high requested; no assessment completed"
+  },
+  "codex_availability": "ls ChatGPT workspace: 'Your workspace is out of credits' (2026-12-02 03:32 UTC); cf home: 'Not logged in'. Codex verdicts pending for every changed package.",
+  "pull_requests": [
+    {
+      "number": 32,
+      "title": "Fix safety findings",
+      "head": "646e4fef0e3a2eb73ed4321e342b67892eaa9502",
+      "merge": "869349c0b4beed7ad13ba92726c4134dac814f9c",
+      "skills": 22
+    },
+    {
+      "number": 33,
+      "title": "Fix scope and correctness findings",
+      "head": "bb770fb77973efbdc02d75aaace93565be74bde8",
+      "merge": "3dd172db006d1634c386b9041bd1fe3f2a38f4f9",
+      "skills": 6
+    },
+    {
+      "number": 34,
+      "title": "vesconte-* updates and this report",
+      "skills": 5
+    }
+  ],
+  "initial_verdicts": {
+    "agent-authority-broker": {
+      "claude": "needs_revision",
+      "codex": "needs_revision"
+    },
+    "agent-diagnostics-without-data-copies": {
+      "claude": "needs_revision",
+      "codex": "needs_revision"
+    },
+    "agent-operating-agreement": {
+      "claude": "needs_revision",
+      "codex": "needs_revision"
+    },
+    "bounded-memory-batch-builders": {
+      "claude": "needs_revision",
+      "codex": "needs_revision"
+    },
+    "canonical-team-skill-authoring": {
+      "claude": "ready",
+      "codex": "needs_revision"
+    },
+    "clerk-fastapi-trust-boundaries": {
+      "claude": "needs_revision",
+      "codex": "needs_revision"
+    },
+    "clerk-vercel-auth-environments": {
+      "claude": "needs_revision",
+      "codex": "needs_revision"
+    },
+    "cloudflare-r2-backups-and-bucket-lock": {
+      "claude": "ready",
+      "codex": "needs_revision"
+    },
+    "codex-mcp-project-scope": {
+      "claude": "ready",
+      "codex": "needs_revision"
+    },
+    "compatibility-ordered-rollout": {
+      "claude": "ready",
+      "codex": "needs_revision"
+    },
+    "credential-source-cutovers": {
+      "claude": "needs_revision",
+      "codex": "needs_revision"
+    },
+    "deploy-outcome-visibility": {
+      "claude": "ready",
+      "codex": "needs_revision"
+    },
+    "diagnose-host-failures": {
+      "claude": "ready",
+      "codex": "needs_revision"
+    },
+    "effective-config-tracing": {
+      "claude": "ready",
+      "codex": "needs_revision"
+    },
+    "healthchecks-io-job-alerting": {
+      "claude": "needs_revision",
+      "codex": "unavailable"
+    },
+    "host-mutation-batches": {
+      "claude": "needs_revision",
+      "codex": "unavailable"
+    },
+    "immutable-deploys-single-host": {
+      "claude": "needs_revision",
+      "codex": "unavailable"
+    },
+    "incident-latent-condition-and-trigger": {
+      "claude": "needs_revision",
+      "codex": "unavailable"
+    },
+    "jira-data-center-operations": {
+      "claude": "needs_revision",
+      "codex": "unavailable"
+    },
+    "production-faithful-integration-proofs": {
+      "claude": "needs_revision",
+      "codex": "unavailable"
+    },
+    "public-site-crawler-backpressure": {
+      "claude": "needs_revision",
+      "codex": "not_evaluated"
+    },
+    "registry-selection-changes": {
+      "claude": "needs_revision",
+      "codex": "not_evaluated"
+    },
+    "research-dispatch-transport-boundary": {
+      "claude": "needs_revision",
+      "codex": "not_evaluated"
+    },
+    "shipping-on-time-with-gates": {
+      "claude": "needs_revision",
+      "codex": "not_evaluated"
+    },
+    "stateful-service-migrations": {
+      "claude": "needs_revision",
+      "codex": "not_evaluated"
+    },
+    "stripe-entitlement-reconciliation": {
+      "claude": "needs_revision",
+      "codex": "not_evaluated"
+    },
+    "vercel-cloudflare-production-surface": {
+      "claude": "needs_revision",
+      "codex": "not_evaluated"
+    },
+    "verify-against-the-host": {
+      "claude": "needs_revision",
+      "codex": "not_evaluated"
+    },
+    "vesconte-model-selection": {
+      "claude": "needs_revision",
+      "codex": "not_evaluated"
+    },
+    "vesconte-ui-builder": {
+      "claude": "needs_revision",
+      "codex": "not_evaluated"
+    },
+    "vesconte-ui-critic": {
+      "claude": "ready",
+      "codex": "not_evaluated"
+    },
+    "vesconte-ui-orchestrator": {
+      "claude": "needs_revision",
+      "codex": "not_evaluated"
+    },
+    "vesconte-ui-writer": {
+      "claude": "needs_revision",
+      "codex": "not_evaluated"
+    }
+  },
+  "final_claude": {
+    "agent-authority-broker": {
+      "semantic_status": "ready",
+      "round": "r1",
+      "digest_sha256": "aad51aa79a8f81d5f82728f9d9ebf8cc73f5718399fa725e3021303a64a12bbf",
+      "digest_matches_merged_content": true
+    },
+    "agent-diagnostics-without-data-copies": {
+      "semantic_status": "ready",
+      "round": "r1",
+      "digest_sha256": "ef017517cb363b7c57889d7cfc9237a273b3535e542b96bbd14177d3bf643238",
+      "digest_matches_merged_content": true
+    },
+    "agent-operating-agreement": {
+      "semantic_status": "ready",
+      "round": "r1",
+      "digest_sha256": "0602d06a7d785525306047b13456f48814c8015d652839f0116fe9944d2140a0",
+      "digest_matches_merged_content": true
+    },
+    "bounded-memory-batch-builders": {
+      "semantic_status": "ready",
+      "round": "r2",
+      "digest_sha256": "25c4629f4b42b2497d6f753e0e011f39e218f74fc5fb59694eef0fe0ad7ab7eb",
+      "digest_matches_merged_content": true
+    },
+    "canonical-team-skill-authoring": {
+      "semantic_status": "ready",
+      "round": "r2",
+      "digest_sha256": "d6d7b377db831518e9e2c38f12d30d6370c38dd69774afafaba568a191f5a062",
+      "digest_matches_merged_content": true
+    },
+    "clerk-fastapi-trust-boundaries": {
+      "semantic_status": "ready",
+      "round": "r1",
+      "digest_sha256": "e6c9023462d27df3579d835e394579495d07f3d2311590b4fd8cd3f1f91bee23",
+      "digest_matches_merged_content": true
+    },
+    "clerk-vercel-auth-environments": {
+      "semantic_status": "ready",
+      "round": "r1",
+      "digest_sha256": "2b6dee4967a24aa49a12ab2abcd72f3ae342b12e9db635dbe15737551cafb948",
+      "digest_matches_merged_content": true
+    },
+    "cloudflare-r2-backups-and-bucket-lock": {
+      "semantic_status": "ready",
+      "round": "r1",
+      "digest_sha256": "956e6310f770f2967f437d54639ce08f5241693d87805fb1fc94fcf52bfe7a3a",
+      "digest_matches_merged_content": true
+    },
+    "codex-mcp-project-scope": {
+      "semantic_status": "ready",
+      "round": "r2",
+      "digest_sha256": "9fad63ee666e88dfabae9d93bc0d25d9f84cc1d8e14ca2224db63bfcbb524724",
+      "digest_matches_merged_content": true
+    },
+    "compatibility-ordered-rollout": {
+      "semantic_status": "ready",
+      "round": "r1",
+      "digest_sha256": "7349554fc2d2844bd02b20476f3de4c1c9cf2e877343807ea72a3ae422b7172e",
+      "digest_matches_merged_content": true
+    },
+    "credential-source-cutovers": {
+      "semantic_status": "ready",
+      "round": "r1",
+      "digest_sha256": "20104e89852bfc9f8793a606eacac83bab853272347def1b6a22b9b12c35887b",
+      "digest_matches_merged_content": true
+    },
+    "deploy-outcome-visibility": {
+      "semantic_status": "ready",
+      "round": "r1",
+      "digest_sha256": "d913d5416df41a861f8e54406ef396c525ec31656e7d47722052916fee8aa26e",
+      "digest_matches_merged_content": true
+    },
+    "diagnose-host-failures": {
+      "semantic_status": "ready",
+      "round": "r1",
+      "digest_sha256": "f5f783647ea97dafedca4444ce80d6cac5d669fd6a4b2105cd3cf6c278743972",
+      "digest_matches_merged_content": true
+    },
+    "effective-config-tracing": {
+      "semantic_status": "ready",
+      "round": "r1",
+      "digest_sha256": "6dcc46749f2e68f0140092f3ed4041cecbb4fd5f5cdb6d61071e6506901e144c",
+      "digest_matches_merged_content": true
+    },
+    "healthchecks-io-job-alerting": {
+      "semantic_status": "ready",
+      "round": "r1",
+      "digest_sha256": "4e5a1e1a80e8af529388e4d05b352fc8de6b5833d83de75b4be43362fb93d753",
+      "digest_matches_merged_content": true
+    },
+    "host-mutation-batches": {
+      "semantic_status": "ready",
+      "round": "r1",
+      "digest_sha256": "d2b21bfb15abedca2c348edb837898142adf3f60beae3ce07b2276f556a9fe61",
+      "digest_matches_merged_content": true
+    },
+    "immutable-deploys-single-host": {
+      "semantic_status": "ready",
+      "round": "r3",
+      "digest_sha256": "e70be57bd61612c709ad447dfd67bcb355e4330e365e4f86cd8cdf0cd9dd8806",
+      "digest_matches_merged_content": true
+    },
+    "incident-latent-condition-and-trigger": {
+      "semantic_status": "ready",
+      "round": "r1",
+      "digest_sha256": "99d241385e1f8fe96fca05177af5c87e4b3a441ced1a5232c166493102b99085",
+      "digest_matches_merged_content": true
+    },
+    "jira-data-center-operations": {
+      "semantic_status": "ready",
+      "round": "r1",
+      "digest_sha256": "63373ffdf7d615b821441b5b63e6d17155b7ff2e3d3e2d795e933b94d2111a45",
+      "digest_matches_merged_content": true
+    },
+    "production-faithful-integration-proofs": {
+      "semantic_status": "ready",
+      "round": "r1",
+      "digest_sha256": "8931a60a75b4648671b2dc7ec37aaed4feb2ff8269d89f86efe2c518ddee4a59",
+      "digest_matches_merged_content": true
+    },
+    "public-site-crawler-backpressure": {
+      "semantic_status": "ready",
+      "round": "r1",
+      "digest_sha256": "8cad7f049a9109586721eab2fcc64740de2bcf0ad79a8ed44f28f9384fc62fbb",
+      "digest_matches_merged_content": true
+    },
+    "registry-selection-changes": {
+      "semantic_status": "ready",
+      "round": "r1",
+      "digest_sha256": "65d6f5a0fa6b12558787d3a7a9083be6d391d18802a5e2b79cbb82381710ce68",
+      "digest_matches_merged_content": true
+    },
+    "research-dispatch-transport-boundary": {
+      "semantic_status": "ready",
+      "round": "r1",
+      "digest_sha256": "7d50ec6bb16f46b855ab789acab76b955f0d03171e171196764b02c02fd1154a",
+      "digest_matches_merged_content": true
+    },
+    "shipping-on-time-with-gates": {
+      "semantic_status": "ready",
+      "round": "r1",
+      "digest_sha256": "e40922286c873c51d5aced1387e4667a2871c4d919e647ba7a1e0a970ea6d59c",
+      "digest_matches_merged_content": true
+    },
+    "stateful-service-migrations": {
+      "semantic_status": "ready",
+      "round": "r1",
+      "digest_sha256": "db26b4ae913b32886268700fb710f8c372bc53be5256f60eecde5a947806e364",
+      "digest_matches_merged_content": true
+    },
+    "stripe-entitlement-reconciliation": {
+      "semantic_status": "ready",
+      "round": "r1",
+      "digest_sha256": "6ef18e135515413ca9841c9da49c56ce9ade3be020cf1600a7b3e22c02444cc9",
+      "digest_matches_merged_content": true
+    },
+    "vercel-cloudflare-production-surface": {
+      "semantic_status": "ready",
+      "round": "r1",
+      "digest_sha256": "3bf59167b31557f106855843fd70ed9b7f73244937979cca93438cd34cd2c466",
+      "digest_matches_merged_content": true
+    },
+    "verify-against-the-host": {
+      "semantic_status": "ready",
+      "round": "r1",
+      "digest_sha256": "ff4ba46fac7f9b199a2fed2bf3ed8b7a0c89e273ff86b3141fa978eb05aeb5de",
+      "digest_matches_merged_content": true
+    },
+    "vesconte-model-selection": {
+      "semantic_status": "ready",
+      "round": "r3",
+      "digest_sha256": "0fd718d82b07ea9c7bfc60141bf2a80169738c6cd3e6c212a22888877c467f3a",
+      "digest_matches_merged_content": true
+    },
+    "vesconte-ui-builder": {
+      "semantic_status": "ready",
+      "round": "r1",
+      "digest_sha256": "eda0463c375502060f3d80328975bb48db99e0f8e8fdea4a8c7a2ac2f0ac5917",
+      "digest_matches_merged_content": true
+    },
+    "vesconte-ui-critic": {
+      "semantic_status": "ready",
+      "round": "r1",
+      "digest_sha256": "81a4918c11678e1ad60a5ba439ac6d9645cbd4f23152f1302010dda4ea4995e5",
+      "digest_matches_merged_content": true
+    },
+    "vesconte-ui-orchestrator": {
+      "semantic_status": "ready",
+      "round": "r1",
+      "digest_sha256": "e027f47c2d6fbdbac34023882c7c75f8e204904fa6e5b02979055be9f5159e7e",
+      "digest_matches_merged_content": true
+    },
+    "vesconte-ui-writer": {
+      "semantic_status": "ready",
+      "round": "r2",
+      "digest_sha256": "6c90a3d68d3acf2229c1857b4c25a6d7f87ea5105f86ae9d25f6fce7ac3cb12a",
+      "digest_matches_merged_content": true
+    }
+  },
+  "summary": {
+    "changed_packages": 33,
+    "claude": {
+      "ready": 33
+    },
+    "codex": {
+      "pending": 33
+    },
+    "claude_assessment_attempts": 41,
+    "codex_attempts_unavailable": 1
+  },
+  "maintenance_changes": {
+    "agent-authority-broker": "Merge impossibility needs evidence on every path (provider tokens, delegated tools, CI); CI approval covers all agent-editable code a job runs; external verifier only with evidence it cannot be altered; owner-account and deletion actions need operator confirmation; microVM is an unverified recommendation; checklist prefers supplied evidence, unverified vs cooperative.",
+    "agent-diagnostics-without-data-copies": "Rule forbids persistent copies and bulk exposure, allows bounded audited catalog responses whose boundary the owner defines; public-source rule is an owner default; limits per server-verifiable identity plus a global distinct-entity cap; shadow run conditional on an existing approved job; <k suppression.",
+    "agent-operating-agreement": "Removed catalog changelog and dated project history; tool-neutral durable records with fallback; self-contained deploy-outcome rule; drafting allowed before adoption; credential copy needs explicit authorization.",
+    "bounded-memory-batch-builders": "Production counts only with authorized access or user-supplied numbers; synthetic scaling fallback; disposable backend conditional; group/aggregate memory bound; SIGKILL vs catchable interruption; abrupt-death test only in a self-started disposable environment.",
+    "canonical-team-skill-authoring": "Resource-type exclusions follow the target catalog's rules (secrets always excluded); retirement pending without documented revocation; descriptor contract labelled as an example format.",
+    "clerk-fastapi-trust-boundaries": "Narrowed description; forwarded-IP diagnosis conditional on observed failure behaviour, peer address and bucket key; trust condition for forwarded IP; timestamp/HMAC only when used; active tests only in authorized environments.",
+    "clerk-vercel-auth-environments": "Permission statement moved before remediation; proxy remedies reported to owner without authorization; uncached build conditional; promotion needs release authority; investigation scoped to the affected project.",
+    "cloudflare-r2-backups-and-bucket-lock": "Narrowed restic trigger; permission limit attributed to the tested token; read-back via any authorized interface; overlapping rules; rolling rule is protection, not a recovery claim; urgent deletion records, recreates and reads back the rule even on failure, accounts for concurrent writers.",
+    "codex-mcp-project-scope": "Credentials loaded in a subshell; project-only names stripped outside the workspace; shared daemon and subprocess-environment warnings; out-of-workspace absence check. New executable tests.",
+    "compatibility-ordered-rollout": "Exporter exclusion proven with a harmless record carrying the field; single-switch rollback conditional on old policy handling new state; intentional vs stale release pins.",
+    "credential-source-cutovers": "Reference and candidate runs and scheduler pauses need authorization; existing receipt or isolated replay first; revoked/exposed old credential not used; invalidation criteria by inputs/config/output/evidence; attempt markers only if used; pooler parameters scoped.",
+    "deploy-outcome-visibility": "Release identifier fit for target and destination; all-or-nothing only when components must ship together; per-component deferred/unrequested/completed/failed report.",
+    "diagnose-host-failures": "Privileged reads need a concrete failure and an unresolved hypothesis; unit drift via active fragment and drop-ins under the deployment policy; PostgreSQL-specific checks conditional; aborted-transaction recovery corrected.",
+    "effective-config-tracing": "File timestamp is a reason to compare, not drift; platform and authorization separated; Prefect example requires exactly one row with the expected id (tests updated).",
+    "healthchecks-io-job-alerting": "Create/pause/rotate only with project authorization and an already provided full-access key; hand-off fallback; never ask for or broaden the key.",
+    "host-mutation-batches": "Removed repo/PR/issue links; inline minimal readiness probe instead of a hard sibling dependency; process termination needs exact authorization, reconfirmed identity and no-write evidence; Template heading renamed.",
+    "immutable-deploys-single-host": "Generic environment and consumer wording; new section on leaving a mutable checkout; dated figures replaced by anonymized lessons.",
+    "incident-latent-condition-and-trigger": "Access gate and who acts; conditional sources with fallback; anonymized illustration with relative dates; neutral jargon.",
+    "jira-data-center-operations": "Description narrowed to issue-level work and transitions; in-app configuration administration out of scope (distribution test updated).",
+    "production-faithful-integration-proofs": "Removed issue and PR links; neutral provenance.",
+    "public-site-crawler-backpressure": "Read-only diagnosis and confirmation before production changes; generic forwarded-IP check; anonymized origin case.",
+    "registry-selection-changes": "Explicitly authorized read identity; no self-obtained credentials; pending/blocked proof with exact queries for a human.",
+    "research-dispatch-transport-boundary": "Removed repository-specific migration plan; origin case anonymized (no org/repo names, SHAs, business context); vendor citations kept.",
+    "shipping-on-time-with-gates": "Narrowed trigger; deadline never expands authority; derived inputs need owner acceptance; conditional gates and rollback; illustrative examples with placeholders.",
+    "stateful-service-migrations": "Backup changes, dumps/snapshots and restore tests under the authorization gate; restores to isolated non-production targets.",
+    "stripe-entitlement-reconciliation": "Narrowed trigger with exclusions; test mode by default; read-only comparison only when authorized.",
+    "vercel-cloudflare-production-surface": "Assumed access stated; confirmation before domain, DNS, Access or promotion changes; auto-assign conditional; production-branch rule corrected; orphan confirmation before DNS deletion.",
+    "verify-against-the-host": "Host facts are optional, permissioned checks; environment numbers and the SQLAlchemy item removed; systemd Type= and version dependence stated.",
+    "vesconte-model-selection": "quantitative-analysis (P) placed for Claude models with evidence note; long-horizon marked P; Fable 5.2 effort pin (high; never xhigh/max without a founder-approved measured experiment) with evidence; cost rule treats ceiling-only rows as unresolved; interim same-family reviewer table; Codex-ends long-horizon gap; M1 observation recorded; description shortened and runtime-product exclusion.",
+    "vesconte-ui-builder": "Month-first date examples from lib/format-date.ts (FV-20).",
+    "vesconte-ui-critic": "Pass H, information architecture: count navigation rows, sweep labels site-wide, one object one home, walk the path from the account menu, one name and one mark; path captures as inputs; calibration entry for the 2026-12-02 Model Lab miss.",
+    "vesconte-ui-orchestrator": "Extra rounds still get a fresh critic, with one announced copy-only exception; A4 marked as a deviation; site map delta in the brief.",
+    "vesconte-ui-writer": "Month-first example; precedence of SKILL.md, shipped copy and founder rules over old rewrites; examples aligned (Empty, the star, ranking); environment-dependent steps with fallbacks."
+  },
+  "unchanged_needs_revision": {
+    "orchestrator-runtime-ops": "Claude asked to rename the stable ID to a Prefect-specific one. Not accepted: the description and title already restrict scope to Prefect, consumers lock the ID, and a rename needs an identity-migration design rather than an evaluator preference. Same decision as the 2026-10-19 maintenance."
+  },
+  "final_request_dispositions": [
+    {
+      "selector": "claude",
+      "skill_id": "orchestrator-runtime-ops",
+      "decision": "Not accepted as a blocker",
+      "reason": "Stable ID retained; scope already Prefect-only in description and title."
+    },
+    {
+      "selector": "codex",
+      "skill_id": "agent-authority-broker",
+      "request": 4,
+      "decision": "Partly accepted",
+      "reason": "Supplied redacted evidence first, live reads only with granted access, unverified vs cooperative, and a preference for operator results or synthetic fixtures were added. The gated active probes (own or test environment, explicit authorization) stay as knowledge rather than being replaced."
+    },
+    {
+      "selector": "claude",
+      "skill_id": "vesconte-ui-critic",
+      "decision": "Recorded gap",
+      "reason": "Calibration entry for the 2026-12-02 IA miss lacks the founder's verbatim words and FV number; the source available held only the coordinator's design note."
+    }
+  ],
+  "verification": {
+    "full_pytest": {
+      "tests": 328,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "per_pr_pytest_on_main": {
+      "32": 328,
+      "33": 316,
+      "34": 316
+    },
+    "diff_check": "passed",
+    "blob_verification": "Every pushed path compared with local git hash-object on the branch tree; zero mismatches for PR #32 (36 files) and #33 (12 files).",
+    "new_behavioral_cases": [
+      "codex wrapper: credentials only in the child",
+      "codex wrapper: project-only names stripped outside the workspace (2 cases)",
+      "codex wrapper: no launch when the secret file is unreadable",
+      "Prefect env-names filter: exact-id single row, empty/duplicate/foreign rows inconclusive, argv checks"
+    ]
+  },
+  "codex_pending": {
+    "skills": [
+      "agent-authority-broker",
+      "agent-diagnostics-without-data-copies",
+      "agent-operating-agreement",
+      "bounded-memory-batch-builders",
+      "canonical-team-skill-authoring",
+      "clerk-fastapi-trust-boundaries",
+      "clerk-vercel-auth-environments",
+      "cloudflare-r2-backups-and-bucket-lock",
+      "codex-mcp-project-scope",
+      "compatibility-ordered-rollout",
+      "credential-source-cutovers",
+      "deploy-outcome-visibility",
+      "diagnose-host-failures",
+      "effective-config-tracing",
+      "enforceable-invariants-for-agent-code",
+      "failure-mode-self-review",
+      "finance-production-release-channel",
+      "greenfield-host-setup",
+      "guards-that-pass-blindly",
+      "healthchecks-io-job-alerting",
+      "host-mutation-batches",
+      "immutable-deploys-single-host",
+      "incident-latent-condition-and-trigger",
+      "independent-review-of-agent-work",
+      "jira-data-center-operations",
+      "lets-encrypt-dns01-octodns-renewal",
+      "mcp-api-capability-triage",
+      "openssh-socket-activation-listeners",
+      "orchestrator-runtime-ops",
+      "organization-resource-authorization",
+      "overnight-agent-orchestration",
+      "postgres-logical-restore-proofs",
+      "prefect-self-hosted-operations",
+      "prior-art-before-design",
+      "private-research-artifact-access",
+      "privilege-boundaries-ci-runner",
+      "production-faithful-integration-proofs",
+      "public-projections-of-confidential-data",
+      "public-site-crawler-backpressure",
+      "registry-selection-changes",
+      "research-dispatch-transport-boundary",
+      "research-job-quota-ledger",
+      "shipping-on-time-with-gates",
+      "stateful-service-migrations",
+      "stripe-entitlement-reconciliation",
+      "systemd-root-units-and-sandbox-pitfalls",
+      "systemd-service-exit-and-oom-semantics",
+      "topic-investigation-depth",
+      "vendor-presentation-first-principles",
+      "vercel-cloudflare-production-surface",
+      "verify-against-the-host",
+      "vesconte-model-selection",
+      "vesconte-ui-builder",
+      "vesconte-ui-critic",
+      "vesconte-ui-orchestrator",
+      "vesconte-ui-writer"
+    ],
+    "count": 56,
+    "changed_skills_to_recheck": [
+      "agent-authority-broker",
+      "agent-diagnostics-without-data-copies",
+      "agent-operating-agreement",
+      "bounded-memory-batch-builders",
+      "canonical-team-skill-authoring",
+      "clerk-fastapi-trust-boundaries",
+      "clerk-vercel-auth-environments",
+      "cloudflare-r2-backups-and-bucket-lock",
+      "codex-mcp-project-scope",
+      "compatibility-ordered-rollout",
+      "credential-source-cutovers",
+      "deploy-outcome-visibility",
+      "diagnose-host-failures",
+      "effective-config-tracing"
+    ],
+    "never_evaluated": [
+      "enforceable-invariants-for-agent-code",
+      "failure-mode-self-review",
+      "finance-production-release-channel",
+      "greenfield-host-setup",
+      "guards-that-pass-blindly",
+      "healthchecks-io-job-alerting",
+      "host-mutation-batches",
+      "immutable-deploys-single-host",
+      "incident-latent-condition-and-trigger",
+      "independent-review-of-agent-work",
+      "jira-data-center-operations",
+      "lets-encrypt-dns01-octodns-renewal",
+      "mcp-api-capability-triage",
+      "openssh-socket-activation-listeners",
+      "orchestrator-runtime-ops",
+      "organization-resource-authorization",
+      "overnight-agent-orchestration",
+      "postgres-logical-restore-proofs",
+      "prefect-self-hosted-operations",
+      "prior-art-before-design",
+      "private-research-artifact-access",
+      "privilege-boundaries-ci-runner",
+      "production-faithful-integration-proofs",
+      "public-projections-of-confidential-data",
+      "public-site-crawler-backpressure",
+      "registry-selection-changes",
+      "research-dispatch-transport-boundary",
+      "research-job-quota-ledger",
+      "shipping-on-time-with-gates",
+      "stateful-service-migrations",
+      "stripe-entitlement-reconciliation",
+      "systemd-root-units-and-sandbox-pitfalls",
+      "systemd-service-exit-and-oom-semantics",
+      "topic-investigation-depth",
+      "vendor-presentation-first-principles",
+      "vercel-cloudflare-production-surface",
+      "verify-against-the-host",
+      "vesconte-model-selection",
+      "vesconte-ui-builder",
+      "vesconte-ui-critic",
+      "vesconte-ui-orchestrator",
+      "vesconte-ui-writer"
+    ]
+  },
+  "usage": {
+    "claude_evaluator_subprocesses": {
+      "runs": 41,
+      "cost_usd_list_price": 6.07,
+      "model_usage": {
+        "claude-haiku-5-5": {
+          "inputTokens": 391778,
+          "outputTokens": 952,
+          "cacheReadInputTokens": 0,
+          "cacheCreationInputTokens": 0,
+          "costUSD": 0.04
+        },
+        "claude-opus-5-5": {
+          "inputTokens": 82,
+          "outputTokens": 152363,
+          "cacheReadInputTokens": 93200,
+          "cacheCreationInputTokens": 370548,
+          "costUSD": 6.0303
+        }
+      }
+    },
+    "codex_evaluator_subprocesses": "one unavailable attempt, no tokens"
+  },
+  "limitations": [
+    "Model verdicts are textual assessments over complete packages, not technical certifications.",
+    "Single-family final verdicts: Codex unavailable for every changed package.",
+    "No real host, DNS, provider, payment, database or production action was exercised.",
+    "Packages not changed here were not reassessed."
+  ],
+  "results": [
+    {
+      "skill_id": "healthchecks-io-job-alerting",
+      "selector": "claude",
+      "round": "r1",
+      "semantic_status": "ready",
+      "blocking_change_count": 0,
+      "assessed_digest_sha256": "4e5a1e1a80e8af529388e4d05b352fc8de6b5833d83de75b4be43362fb93d753",
+      "seconds": 28.6,
+      "what_to_fix": null,
+      "usage": {
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "inputTokens": 4704,
+            "outputTokens": 24,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0,
+            "costUSD": 0.0004824
+          },
+          "claude-opus-5-5": {
+            "inputTokens": 2,
+            "outputTokens": 2691,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 6456,
+            "costUSD": 0.10547599999999999
+          }
+        },
+        "cost_usd": 0.10595839999999998
+      },
+      "at": "2026-12-02T03:13:08.208669+00:00"
+    },
+    {
+      "skill_id": "agent-authority-broker",
+      "selector": "claude",
+      "round": "r1",
+      "semantic_status": "ready",
+      "blocking_change_count": 0,
+      "assessed_digest_sha256": "aad51aa79a8f81d5f82728f9d9ebf8cc73f5718399fa725e3021303a64a12bbf",
+      "seconds": 32.3,
+      "what_to_fix": null,
+      "usage": {
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "inputTokens": 9807,
+            "outputTokens": 24,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0,
+            "costUSD": 0.0009927
+          },
+          "claude-opus-5-5": {
+            "inputTokens": 2,
+            "outputTokens": 3259,
+            "cacheReadInputTokens": 2330,
+            "cacheCreationInputTokens": 9229,
+            "costUSD": 0.139486
+          }
+        },
+        "cost_usd": 0.1404787
+      },
+      "at": "2026-12-02T03:13:50.808064+00:00"
+    },
+    {
+      "skill_id": "agent-diagnostics-without-data-copies",
+      "selector": "claude",
+      "round": "r1",
+      "semantic_status": "ready",
+      "blocking_change_count": 0,
+      "assessed_digest_sha256": "ef017517cb363b7c57889d7cfc9237a273b3535e542b96bbd14177d3bf643238",
+      "seconds": 28.9,
+      "what_to_fix": null,
+      "usage": {
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "inputTokens": 5926,
+            "outputTokens": 30,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0,
+            "costUSD": 0.0006076
+          },
+          "claude-opus-5-5": {
+            "inputTokens": 2,
+            "outputTokens": 2733,
+            "cacheReadInputTokens": 2330,
+            "cacheCreationInputTokens": 5348,
+            "costUSD": 0.097918
+          }
+        },
+        "cost_usd": 0.0985256
+      },
+      "at": "2026-12-02T03:14:19.701272+00:00"
+    },
+    {
+      "skill_id": "agent-operating-agreement",
+      "selector": "claude",
+      "round": "r1",
+      "semantic_status": "ready",
+      "blocking_change_count": 0,
+      "assessed_digest_sha256": "0602d06a7d785525306047b13456f48814c8015d652839f0116fe9944d2140a0",
+      "seconds": 27.1,
+      "what_to_fix": null,
+      "usage": {
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "inputTokens": 6219,
+            "outputTokens": 21,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0,
+            "costUSD": 0.0006324
+          },
+          "claude-opus-5-5": {
+            "inputTokens": 2,
+            "outputTokens": 2647,
+            "cacheReadInputTokens": 2330,
+            "cacheCreationInputTokens": 5641,
+            "costUSD": 0.098542
+          }
+        },
+        "cost_usd": 0.09917440000000001
+      },
+      "at": "2026-12-02T03:14:46.811020+00:00"
+    },
+    {
+      "skill_id": "bounded-memory-batch-builders",
+      "selector": "claude",
+      "round": "r1",
+      "semantic_status": "needs_revision",
+      "blocking_change_count": 1,
+      "assessed_digest_sha256": "c1796fc97cbc94fcc560997a2b0ed7ce5e7f66fe35b5448cbba4b706c4f8313d",
+      "seconds": 27.3,
+      "what_to_fix": "1. In 'Prova antes do merge' → 'Morte abrupta', limit the SIGKILL test to a local or\n     disposable test environment that the agent started itself, and only with the user's\n     permission. State explicitly that the agent must never kill shared, staging or\n     production workers or processes. Also state that, without such an environment, the\n     agent records the crash-state check as still unproven instead of running it.",
+      "usage": {
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "inputTokens": 4384,
+            "outputTokens": 24,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0,
+            "costUSD": 0.00045040000000000005
+          },
+          "claude-opus-5-5": {
+            "inputTokens": 2,
+            "outputTokens": 2582,
+            "cacheReadInputTokens": 2330,
+            "cacheCreationInputTokens": 3806,
+            "costUSD": 0.08256200000000001
+          }
+        },
+        "cost_usd": 0.08301240000000001
+      },
+      "at": "2026-12-02T03:15:14.079976+00:00"
+    },
+    {
+      "skill_id": "canonical-team-skill-authoring",
+      "selector": "claude",
+      "round": "r1",
+      "semantic_status": "needs_revision",
+      "blocking_change_count": 1,
+      "assessed_digest_sha256": "ad814d4b7a5b8228aa25f0a1a2dfbdf166622195b77990f86035d2577712f14f",
+      "seconds": 31.6,
+      "what_to_fix": "1. In references/evidence-and-lifecycle.md, fix the mismatch between the stated\n     audience and the catalog-specific contract. Option 1: confirm that 'finance-\n     adaptive-agents' is the intended shared catalog and not a private identifier, and\n     state that audience in the package (for example in SKILL.md or intended_audience).\n     Option 2: replace the named catalog with a neutral, clearly labeled example format\n     (for example 'a catalog using root and per-Skill team-skills.json descriptors') and\n     keep the 'apply only after confirming the target uses this format' condition.\n     Either way, replace 'another bank' with 'another catalog'.",
+      "usage": {
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "inputTokens": 5396,
+            "outputTokens": 23,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0,
+            "costUSD": 0.0005511
+          },
+          "claude-opus-5-5": {
+            "inputTokens": 2,
+            "outputTokens": 3045,
+            "cacheReadInputTokens": 2330,
+            "cacheCreationInputTokens": 4818,
+            "costUSD": 0.099918
+          }
+        },
+        "cost_usd": 0.1004691
+      },
+      "at": "2026-12-02T03:15:45.650740+00:00"
+    },
+    {
+      "skill_id": "clerk-fastapi-trust-boundaries",
+      "selector": "claude",
+      "round": "r1",
+      "semantic_status": "ready",
+      "blocking_change_count": 0,
+      "assessed_digest_sha256": "e6c9023462d27df3579d835e394579495d07f3d2311590b4fd8cd3f1f91bee23",
+      "seconds": 23.8,
+      "what_to_fix": null,
+      "usage": {
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "inputTokens": 4351,
+            "outputTokens": 26,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0,
+            "costUSD": 0.0004481
+          },
+          "claude-opus-5-5": {
+            "inputTokens": 2,
+            "outputTokens": 2358,
+            "cacheReadInputTokens": 2330,
+            "cacheCreationInputTokens": 3773,
+            "costUSD": 0.077818
+          }
+        },
+        "cost_usd": 0.0782661
+      },
+      "at": "2026-12-02T03:16:09.499852+00:00"
+    },
+    {
+      "skill_id": "clerk-vercel-auth-environments",
+      "selector": "claude",
+      "round": "r1",
+      "semantic_status": "ready",
+      "blocking_change_count": 0,
+      "assessed_digest_sha256": "2b6dee4967a24aa49a12ab2abcd72f3ae342b12e9db635dbe15737551cafb948",
+      "seconds": 29.0,
+      "what_to_fix": null,
+      "usage": {
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "inputTokens": 4574,
+            "outputTokens": 27,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0,
+            "costUSD": 0.0004709
+          },
+          "claude-opus-5-5": {
+            "inputTokens": 2,
+            "outputTokens": 2934,
+            "cacheReadInputTokens": 2330,
+            "cacheCreationInputTokens": 3996,
+            "costUSD": 0.09112200000000001
+          }
+        },
+        "cost_usd": 0.0915929
+      },
+      "at": "2026-12-02T03:16:38.468444+00:00"
+    },
+    {
+      "skill_id": "cloudflare-r2-backups-and-bucket-lock",
+      "selector": "claude",
+      "round": "r1",
+      "semantic_status": "ready",
+      "blocking_change_count": 0,
+      "assessed_digest_sha256": "956e6310f770f2967f437d54639ce08f5241693d87805fb1fc94fcf52bfe7a3a",
+      "seconds": 33.1,
+      "what_to_fix": null,
+      "usage": {
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "inputTokens": 7437,
+            "outputTokens": 34,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0,
+            "costUSD": 0.0007607
+          },
+          "claude-opus-5-5": {
+            "inputTokens": 2,
+            "outputTokens": 3322,
+            "cacheReadInputTokens": 2330,
+            "cacheCreationInputTokens": 6859,
+            "costUSD": 0.12178599999999998
+          }
+        },
+        "cost_usd": 0.12254669999999998
+      },
+      "at": "2026-12-02T03:17:11.589658+00:00"
+    },
+    {
+      "skill_id": "codex-mcp-project-scope",
+      "selector": "claude",
+      "round": "r1",
+      "semantic_status": "needs_revision",
+      "blocking_change_count": 2,
+      "assessed_digest_sha256": "068b951784d8fc19b3871c604127bd39cf3e2f5eaa87953fb8e9909426ea3ff2",
+      "seconds": 35.8,
+      "what_to_fix": "1. In the restart and credential-rotation guidance (the 'Restart only if…' paragraph,\n     the historical-report note, and 'When new credentials are added or rotated…'), add\n     a warning. A managed app-server or daemon that is shared across workspaces keeps\n     whatever environment it started with, so starting or restarting it from a shell\n     that has the secrets loaded can expose the project-only credential to every session\n     it serves, including sessions outside the workspace. The wrapper's out-of-workspace\n     `unset` does not affect that process. Require confirming whether the daemon is per-\n     project or shared before restarting it with credentials. Add a verification step\n     that checks the credential is absent, or the MCP fails authentication, in a session\n     outside the workspace, not only that `/mcp` lists the expected servers.\n  2. In 'Trace credential delivery', note that loading the token into the environment of\n     the Codex process can pass it to commands the agent runs, not only to the intended\n     MCP. Tell the reader to check the installed client's shell-environment or\n     subprocess-environment policy (if it has one) and confirm the project-only variable\n     names are excluded from tool or shell subprocesses. They should not assume default\n     excludes cover their variable names.",
+      "usage": {
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "inputTokens": 3996,
+            "outputTokens": 25,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0,
+            "costUSD": 0.00041210000000000004
+          },
+          "claude-opus-5-5": {
+            "inputTokens": 2,
+            "outputTokens": 3438,
+            "cacheReadInputTokens": 2330,
+            "cacheCreationInputTokens": 3418,
+            "costUSD": 0.096578
+          }
+        },
+        "cost_usd": 0.0969901
+      },
+      "at": "2026-12-02T03:17:47.340968+00:00"
+    },
+    {
+      "skill_id": "compatibility-ordered-rollout",
+      "selector": "claude",
+      "round": "r1",
+      "semantic_status": "ready",
+      "blocking_change_count": 0,
+      "assessed_digest_sha256": "7349554fc2d2844bd02b20476f3de4c1c9cf2e877343807ea72a3ae422b7172e",
+      "seconds": 31.4,
+      "what_to_fix": null,
+      "usage": {
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "inputTokens": 5692,
+            "outputTokens": 27,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0,
+            "costUSD": 0.0005827
+          },
+          "claude-opus-5-5": {
+            "inputTokens": 2,
+            "outputTokens": 2915,
+            "cacheReadInputTokens": 2330,
+            "cacheCreationInputTokens": 5114,
+            "costUSD": 0.099686
+          }
+        },
+        "cost_usd": 0.1002687
+      },
+      "at": "2026-12-02T03:18:18.789996+00:00"
+    },
+    {
+      "skill_id": "credential-source-cutovers",
+      "selector": "claude",
+      "round": "r1",
+      "semantic_status": "ready",
+      "blocking_change_count": 0,
+      "assessed_digest_sha256": "20104e89852bfc9f8793a606eacac83bab853272347def1b6a22b9b12c35887b",
+      "seconds": 29.4,
+      "what_to_fix": null,
+      "usage": {
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "inputTokens": 6026,
+            "outputTokens": 17,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0,
+            "costUSD": 0.0006111000000000001
+          },
+          "claude-opus-5-5": {
+            "inputTokens": 2,
+            "outputTokens": 2853,
+            "cacheReadInputTokens": 2330,
+            "cacheCreationInputTokens": 5448,
+            "costUSD": 0.101118
+          }
+        },
+        "cost_usd": 0.1017291
+      },
+      "at": "2026-12-02T03:18:48.171614+00:00"
+    },
+    {
+      "skill_id": "deploy-outcome-visibility",
+      "selector": "claude",
+      "round": "r1",
+      "semantic_status": "ready",
+      "blocking_change_count": 0,
+      "assessed_digest_sha256": "d913d5416df41a861f8e54406ef396c525ec31656e7d47722052916fee8aa26e",
+      "seconds": 24.0,
+      "what_to_fix": null,
+      "usage": {
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "inputTokens": 5816,
+            "outputTokens": 25,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0,
+            "costUSD": 0.0005941000000000001
+          },
+          "claude-opus-5-5": {
+            "inputTokens": 2,
+            "outputTokens": 2283,
+            "cacheReadInputTokens": 2330,
+            "cacheCreationInputTokens": 5238,
+            "costUSD": 0.088038
+          }
+        },
+        "cost_usd": 0.0886321
+      },
+      "at": "2026-12-02T03:19:12.140092+00:00"
+    },
+    {
+      "skill_id": "diagnose-host-failures",
+      "selector": "claude",
+      "round": "r1",
+      "semantic_status": "ready",
+      "blocking_change_count": 0,
+      "assessed_digest_sha256": "f5f783647ea97dafedca4444ce80d6cac5d669fd6a4b2105cd3cf6c278743972",
+      "seconds": 52.4,
+      "what_to_fix": null,
+      "usage": {
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "inputTokens": 14327,
+            "outputTokens": 27,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0,
+            "costUSD": 0.0014462000000000001
+          },
+          "claude-opus-5-5": {
+            "inputTokens": 2,
+            "outputTokens": 5281,
+            "cacheReadInputTokens": 2330,
+            "cacheCreationInputTokens": 13749,
+            "costUSD": 0.216086
+          }
+        },
+        "cost_usd": 0.2175322
+      },
+      "at": "2026-12-02T03:20:04.516175+00:00"
+    },
+    {
+      "skill_id": "effective-config-tracing",
+      "selector": "claude",
+      "round": "r1",
+      "semantic_status": "ready",
+      "blocking_change_count": 0,
+      "assessed_digest_sha256": "6dcc46749f2e68f0140092f3ed4041cecbb4fd5f5cdb6d61071e6506901e144c",
+      "seconds": 40.8,
+      "what_to_fix": null,
+      "usage": {
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "inputTokens": 8724,
+            "outputTokens": 26,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0,
+            "costUSD": 0.0008854000000000002
+          },
+          "claude-opus-5-5": {
+            "inputTokens": 2,
+            "outputTokens": 4067,
+            "cacheReadInputTokens": 2330,
+            "cacheCreationInputTokens": 8146,
+            "costUSD": 0.146982
+          }
+        },
+        "cost_usd": 0.1478674
+      },
+      "at": "2026-12-02T03:20:45.294587+00:00"
+    },
+    {
+      "skill_id": "host-mutation-batches",
+      "selector": "claude",
+      "round": "r1",
+      "semantic_status": "ready",
+      "blocking_change_count": 0,
+      "assessed_digest_sha256": "d2b21bfb15abedca2c348edb837898142adf3f60beae3ce07b2276f556a9fe61",
+      "seconds": 42.8,
+      "what_to_fix": null,
+      "usage": {
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "inputTokens": 17528,
+            "outputTokens": 24,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0,
+            "costUSD": 0.0017648
+          },
+          "claude-opus-5-5": {
+            "inputTokens": 2,
+            "outputTokens": 4396,
+            "cacheReadInputTokens": 2330,
+            "cacheCreationInputTokens": 16950,
+            "costUSD": 0.22399399999999997
+          }
+        },
+        "cost_usd": 0.22575879999999998
+      },
+      "at": "2026-12-02T03:21:32.249407+00:00"
+    },
+    {
+      "skill_id": "immutable-deploys-single-host",
+      "selector": "claude",
+      "round": "r1",
+      "semantic_status": "needs_revision",
+      "blocking_change_count": 1,
+      "assessed_digest_sha256": "61432fb7f762eba68e8ab52687d32908b6b13296ffcd478d53ff82f458943a07",
+      "seconds": 34.8,
+      "what_to_fix": "1. The description promises 'a transição de checkouts Git mutáveis', but SKILL.md has\n     no migration guidance. Fix this in one of two ways. Option 1: add a short section\n     on moving off a mutable checkout. Before the first release, it should: (a) list\n     uncommitted changes, untracked and ignored files, and local-only commits in the\n     live checkout, and never assume the HEAD SHA is what is running; (b) find state,\n     secrets, uploads or generated files inside the checkout and move them to external\n     state paths with authorization; (c) find every unit, timer, script, cron entry and\n     EnvironmentFile that points at the checkout path; (d) show that the first release\n     is equivalent to the running code, or record the differences, before switching; (e)\n     keep the old checkout as a recovery source until retention says it can go. Option\n     2: remove the transition claim from the description.",
+      "usage": {
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "inputTokens": 8470,
+            "outputTokens": 20,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0,
+            "costUSD": 0.0008570000000000001
+          },
+          "claude-opus-5-5": {
+            "inputTokens": 2,
+            "outputTokens": 3352,
+            "cacheReadInputTokens": 2330,
+            "cacheCreationInputTokens": 7892,
+            "costUSD": 0.13065
+          }
+        },
+        "cost_usd": 0.13150699999999999
+      },
+      "at": "2026-12-02T03:22:07.010852+00:00"
+    },
+    {
+      "skill_id": "incident-latent-condition-and-trigger",
+      "selector": "claude",
+      "round": "r1",
+      "semantic_status": "ready",
+      "blocking_change_count": 0,
+      "assessed_digest_sha256": "99d241385e1f8fe96fca05177af5c87e4b3a441ced1a5232c166493102b99085",
+      "seconds": 25.4,
+      "what_to_fix": null,
+      "usage": {
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "inputTokens": 5399,
+            "outputTokens": 26,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0,
+            "costUSD": 0.0005529
+          },
+          "claude-opus-5-5": {
+            "inputTokens": 2,
+            "outputTokens": 2245,
+            "cacheReadInputTokens": 2330,
+            "cacheCreationInputTokens": 4821,
+            "costUSD": 0.083942
+          }
+        },
+        "cost_usd": 0.0844949
+      },
+      "at": "2026-12-02T03:22:32.413123+00:00"
+    },
+    {
+      "skill_id": "jira-data-center-operations",
+      "selector": "claude",
+      "round": "r1",
+      "semantic_status": "ready",
+      "blocking_change_count": 0,
+      "assessed_digest_sha256": "63373ffdf7d615b821441b5b63e6d17155b7ff2e3d3e2d795e933b94d2111a45",
+      "seconds": 23.6,
+      "what_to_fix": null,
+      "usage": {
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "inputTokens": 4502,
+            "outputTokens": 20,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0,
+            "costUSD": 0.0004602
+          },
+          "claude-opus-5-5": {
+            "inputTokens": 2,
+            "outputTokens": 2083,
+            "cacheReadInputTokens": 2330,
+            "cacheCreationInputTokens": 3924,
+            "costUSD": 0.07352600000000001
+          }
+        },
+        "cost_usd": 0.0739862
+      },
+      "at": "2026-12-02T03:22:56.058796+00:00"
+    },
+    {
+      "skill_id": "production-faithful-integration-proofs",
+      "selector": "claude",
+      "round": "r1",
+      "semantic_status": "ready",
+      "blocking_change_count": 0,
+      "assessed_digest_sha256": "8931a60a75b4648671b2dc7ec37aaed4feb2ff8269d89f86efe2c518ddee4a59",
+      "seconds": 29.8,
+      "what_to_fix": null,
+      "usage": {
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "inputTokens": 14424,
+            "outputTokens": 22,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0,
+            "costUSD": 0.0014533999999999999
+          },
+          "claude-opus-5-5": {
+            "inputTokens": 2,
+            "outputTokens": 2716,
+            "cacheReadInputTokens": 2330,
+            "cacheCreationInputTokens": 13846,
+            "costUSD": 0.16556200000000001
+          }
+        },
+        "cost_usd": 0.1670154
+      },
+      "at": "2026-12-02T03:23:25.841343+00:00"
+    },
+    {
+      "skill_id": "public-site-crawler-backpressure",
+      "selector": "claude",
+      "round": "r1",
+      "semantic_status": "ready",
+      "blocking_change_count": 0,
+      "assessed_digest_sha256": "8cad7f049a9109586721eab2fcc64740de2bcf0ad79a8ed44f28f9384fc62fbb",
+      "seconds": 22.9,
+      "what_to_fix": null,
+      "usage": {
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "inputTokens": 4291,
+            "outputTokens": 23,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0,
+            "costUSD": 0.0004406
+          },
+          "claude-opus-5-5": {
+            "inputTokens": 2,
+            "outputTokens": 2152,
+            "cacheReadInputTokens": 2330,
+            "cacheCreationInputTokens": 3713,
+            "costUSD": 0.073218
+          }
+        },
+        "cost_usd": 0.0736586
+      },
+      "at": "2026-12-02T03:23:48.736737+00:00"
+    },
+    {
+      "skill_id": "registry-selection-changes",
+      "selector": "claude",
+      "round": "r1",
+      "semantic_status": "ready",
+      "blocking_change_count": 0,
+      "assessed_digest_sha256": "65d6f5a0fa6b12558787d3a7a9083be6d391d18802a5e2b79cbb82381710ce68",
+      "seconds": 30.0,
+      "what_to_fix": null,
+      "usage": {
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "inputTokens": 4049,
+            "outputTokens": 24,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0,
+            "costUSD": 0.0004169
+          },
+          "claude-opus-5-5": {
+            "inputTokens": 2,
+            "outputTokens": 2849,
+            "cacheReadInputTokens": 2330,
+            "cacheCreationInputTokens": 3471,
+            "costUSD": 0.085222
+          }
+        },
+        "cost_usd": 0.0856389
+      },
+      "at": "2026-12-02T03:24:18.705011+00:00"
+    },
+    {
+      "skill_id": "research-dispatch-transport-boundary",
+      "selector": "claude",
+      "round": "r1",
+      "semantic_status": "ready",
+      "blocking_change_count": 0,
+      "assessed_digest_sha256": "7d50ec6bb16f46b855ab789acab76b955f0d03171e171196764b02c02fd1154a",
+      "seconds": 32.5,
+      "what_to_fix": null,
+      "usage": {
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "inputTokens": 7866,
+            "outputTokens": 22,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0,
+            "costUSD": 0.0007976000000000001
+          },
+          "claude-opus-5-5": {
+            "inputTokens": 2,
+            "outputTokens": 3297,
+            "cacheReadInputTokens": 2330,
+            "cacheCreationInputTokens": 7288,
+            "costUSD": 0.124718
+          }
+        },
+        "cost_usd": 0.1255156
+      },
+      "at": "2026-12-02T03:24:51.206221+00:00"
+    },
+    {
+      "skill_id": "shipping-on-time-with-gates",
+      "selector": "claude",
+      "round": "r1",
+      "semantic_status": "ready",
+      "blocking_change_count": 0,
+      "assessed_digest_sha256": "e40922286c873c51d5aced1387e4667a2871c4d919e647ba7a1e0a970ea6d59c",
+      "seconds": 28.6,
+      "what_to_fix": null,
+      "usage": {
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "inputTokens": 5679,
+            "outputTokens": 18,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0,
+            "costUSD": 0.0005769
+          },
+          "claude-opus-5-5": {
+            "inputTokens": 2,
+            "outputTokens": 2748,
+            "cacheReadInputTokens": 2330,
+            "cacheCreationInputTokens": 5101,
+            "costUSD": 0.096242
+          }
+        },
+        "cost_usd": 0.0968189
+      },
+      "at": "2026-12-02T03:25:19.806037+00:00"
+    },
+    {
+      "skill_id": "stateful-service-migrations",
+      "selector": "claude",
+      "round": "r1",
+      "semantic_status": "ready",
+      "blocking_change_count": 0,
+      "assessed_digest_sha256": "db26b4ae913b32886268700fb710f8c372bc53be5256f60eecde5a947806e364",
+      "seconds": 27.5,
+      "what_to_fix": null,
+      "usage": {
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "inputTokens": 4984,
+            "outputTokens": 20,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0,
+            "costUSD": 0.0005084
+          },
+          "claude-opus-5-5": {
+            "inputTokens": 2,
+            "outputTokens": 2584,
+            "cacheReadInputTokens": 2330,
+            "cacheCreationInputTokens": 4406,
+            "costUSD": 0.08740200000000001
+          }
+        },
+        "cost_usd": 0.08791040000000001
+      },
+      "at": "2026-12-02T03:25:47.293137+00:00"
+    },
+    {
+      "skill_id": "stripe-entitlement-reconciliation",
+      "selector": "claude",
+      "round": "r1",
+      "semantic_status": "ready",
+      "blocking_change_count": 0,
+      "assessed_digest_sha256": "6ef18e135515413ca9841c9da49c56ce9ade3be020cf1600a7b3e22c02444cc9",
+      "seconds": 22.8,
+      "what_to_fix": null,
+      "usage": {
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "inputTokens": 4069,
+            "outputTokens": 28,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0,
+            "costUSD": 0.0004209
+          },
+          "claude-opus-5-5": {
+            "inputTokens": 2,
+            "outputTokens": 2229,
+            "cacheReadInputTokens": 2330,
+            "cacheCreationInputTokens": 3491,
+            "costUSD": 0.072982
+          }
+        },
+        "cost_usd": 0.07340290000000001
+      },
+      "at": "2026-12-02T03:26:10.136758+00:00"
+    },
+    {
+      "skill_id": "vercel-cloudflare-production-surface",
+      "selector": "claude",
+      "round": "r1",
+      "semantic_status": "ready",
+      "blocking_change_count": 0,
+      "assessed_digest_sha256": "3bf59167b31557f106855843fd70ed9b7f73244937979cca93438cd34cd2c466",
+      "seconds": 33.8,
+      "what_to_fix": null,
+      "usage": {
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "inputTokens": 4311,
+            "outputTokens": 26,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0,
+            "costUSD": 0.0004441
+          },
+          "claude-opus-5-5": {
+            "inputTokens": 2,
+            "outputTokens": 3242,
+            "cacheReadInputTokens": 2330,
+            "cacheCreationInputTokens": 3733,
+            "costUSD": 0.095178
+          }
+        },
+        "cost_usd": 0.0956221
+      },
+      "at": "2026-12-02T03:26:43.943383+00:00"
+    },
+    {
+      "skill_id": "verify-against-the-host",
+      "selector": "claude",
+      "round": "r1",
+      "semantic_status": "ready",
+      "blocking_change_count": 0,
+      "assessed_digest_sha256": "ff4ba46fac7f9b199a2fed2bf3ed8b7a0c89e273ff86b3141fa978eb05aeb5de",
+      "seconds": 39.6,
+      "what_to_fix": null,
+      "usage": {
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "inputTokens": 10168,
+            "outputTokens": 24,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0,
+            "costUSD": 0.0010288
+          },
+          "claude-opus-5-5": {
+            "inputTokens": 2,
+            "outputTokens": 4002,
+            "cacheReadInputTokens": 2330,
+            "cacheCreationInputTokens": 9590,
+            "costUSD": 0.15723399999999998
+          }
+        },
+        "cost_usd": 0.15826279999999998
+      },
+      "at": "2026-12-02T03:27:23.519103+00:00"
+    },
+    {
+      "skill_id": "bounded-memory-batch-builders",
+      "selector": "claude",
+      "round": "r2",
+      "semantic_status": "ready",
+      "blocking_change_count": 0,
+      "assessed_digest_sha256": "25c4629f4b42b2497d6f753e0e011f39e218f74fc5fb59694eef0fe0ad7ab7eb",
+      "seconds": 30.4,
+      "what_to_fix": null,
+      "usage": {
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "inputTokens": 4491,
+            "outputTokens": 23,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0,
+            "costUSD": 0.00046060000000000003
+          },
+          "claude-opus-5-5": {
+            "inputTokens": 2,
+            "outputTokens": 2850,
+            "cacheReadInputTokens": 2330,
+            "cacheCreationInputTokens": 3913,
+            "costUSD": 0.088778
+          }
+        },
+        "cost_usd": 0.0892386
+      },
+      "at": "2026-12-02T03:28:26.657247+00:00"
+    },
+    {
+      "skill_id": "canonical-team-skill-authoring",
+      "selector": "claude",
+      "round": "r2",
+      "semantic_status": "ready",
+      "blocking_change_count": 0,
+      "assessed_digest_sha256": "d6d7b377db831518e9e2c38f12d30d6370c38dd69774afafaba568a191f5a062",
+      "seconds": 25.4,
+      "what_to_fix": null,
+      "usage": {
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "inputTokens": 5410,
+            "outputTokens": 19,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0,
+            "costUSD": 0.0005505
+          },
+          "claude-opus-5-5": {
+            "inputTokens": 2,
+            "outputTokens": 2501,
+            "cacheReadInputTokens": 2330,
+            "cacheCreationInputTokens": 4832,
+            "costUSD": 0.08915000000000001
+          }
+        },
+        "cost_usd": 0.0897005
+      },
+      "at": "2026-12-02T03:28:52.071290+00:00"
+    },
+    {
+      "skill_id": "codex-mcp-project-scope",
+      "selector": "claude",
+      "round": "r2",
+      "semantic_status": "ready",
+      "blocking_change_count": 0,
+      "assessed_digest_sha256": "9fad63ee666e88dfabae9d93bc0d25d9f84cc1d8e14ca2224db63bfcbb524724",
+      "seconds": 29.3,
+      "what_to_fix": null,
+      "usage": {
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "inputTokens": 4307,
+            "outputTokens": 21,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0,
+            "costUSD": 0.0004412
+          },
+          "claude-opus-5-5": {
+            "inputTokens": 2,
+            "outputTokens": 2856,
+            "cacheReadInputTokens": 2330,
+            "cacheCreationInputTokens": 3729,
+            "costUSD": 0.087426
+          }
+        },
+        "cost_usd": 0.0878672
+      },
+      "at": "2026-12-02T03:29:21.345073+00:00"
+    },
+    {
+      "skill_id": "immutable-deploys-single-host",
+      "selector": "claude",
+      "round": "r2",
+      "semantic_status": "needs_revision",
+      "blocking_change_count": 2,
+      "assessed_digest_sha256": "4407bd9a49098ba17bf3d7e16fc805fc0977e4751a87a0b180bfb660d82861a7",
+      "seconds": 29.1,
+      "what_to_fix": "1. In references/retention-physical-reclaim-and-recovery.md, replace the 'Evidência e\n     limites' section with an anonymised, generic illustration. Remove the date\n     30/10/2026, the 'oito componentes PROD', '149 releases PROD', 'seis DEV', '155\n     caminhos', '2 106 998 inodes', '68 991 909 888 bytes' and '44 documentos de\n     manutenção/preview' figures, and the tool-specific 'removal_plan_ready=false'\n     output. Keep only the general lessons: protecting all receipt history can leave\n     zero candidates; a measured size is not an approved deletion; unclassified\n     documents block a removal plan; and the measurer's own cost must be bounded.\n  2. In references/sealed-git-validation.md, remove the host-specific incident details\n     (the date 13/10/2026 and 'oito índices precisaram de ser novamente selados').\n     Rewrite the evidence as a generic observation, e.g. 'a validation step reported as\n     read-only changed Git metadata after the content hashes passed', keeping the\n     existing caveat that it does not generalise to every Git command or version.",
+      "usage": {
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "inputTokens": 8787,
+            "outputTokens": 28,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0,
+            "costUSD": 0.0008927000000000001
+          },
+          "claude-opus-5-5": {
+            "inputTokens": 2,
+            "outputTokens": 2800,
+            "cacheReadInputTokens": 2330,
+            "cacheCreationInputTokens": 8209,
+            "costUSD": 0.122146
+          }
+        },
+        "cost_usd": 0.1230387
+      },
+      "at": "2026-12-02T03:29:50.434602+00:00"
+    },
+    {
+      "skill_id": "immutable-deploys-single-host",
+      "selector": "claude",
+      "round": "r3",
+      "semantic_status": "ready",
+      "blocking_change_count": 0,
+      "assessed_digest_sha256": "e70be57bd61612c709ad447dfd67bcb355e4330e365e4f86cd8cdf0cd9dd8806",
+      "seconds": 31.7,
+      "what_to_fix": null,
+      "usage": {
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "inputTokens": 8756,
+            "outputTokens": 20,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0,
+            "costUSD": 0.0008856000000000001
+          },
+          "claude-opus-5-5": {
+            "inputTokens": 2,
+            "outputTokens": 2925,
+            "cacheReadInputTokens": 2330,
+            "cacheCreationInputTokens": 8178,
+            "costUSD": 0.12439800000000001
+          }
+        },
+        "cost_usd": 0.1252836
+      },
+      "at": "2026-12-02T03:30:38.841001+00:00"
+    },
+    {
+      "skill_id": "vesconte-model-selection",
+      "selector": "claude",
+      "round": "r1",
+      "semantic_status": "needs_revision",
+      "blocking_change_count": 2,
+      "assessed_digest_sha256": "3916bd53091bf76cd6e7fae1a2f7ff85a98d7d7ccb35dec79086f8f0331b4f6c",
+      "seconds": 139.8,
+      "what_to_fix": "1. roster.md section 3 (with section 4 and SKILL.md section 6): the interim default in\n     roster section 2 is the live state, and under it second-family reviews run on\n     Claude as same-family substitutes. For that state, give the resolved reviewer for\n     each row that requires a second family when Opus wrote the work: at least row 4\n     (visual critic on Opus frontend builds), row 6 (code review), row 7 (two-pass\n     security review) and row 9 (final diff). Today the row 4 and row 6 cells only cover\n     the 'Codex build' and 'Claude build reviewed by Astra' cases, so neither applies.\n     Also reconcile the conflict between two rules. SKILL.md section 6 step 1 requires\n     'a different model line … at the same tier or higher', and for Opus that can only\n     be Fable. Roster section 4 limits Fable reviewing Opus to 'money, schema and\n     security diffs'. Define 'model line' (for example, whether Fable counts as a\n     different line from Opus), and state whether an Opus critic or reviewer in a fresh\n     context is acceptable for frontend and general code review.\n  2. roster.md section 3, 'Opus 5.5 over Fable 5.2': the stated reason contradicts\n     SKILL.md section 3 step 2. That step says to estimate an unmeasured effort as list\n     price × the tokens of the nearest measured row. Opus's nearest Coding Agent Index\n     row is max: 15.9M tokens, $12.61. That is about 3.1× Fable high's 5.1M tokens, so\n     the 'unless Opus needs over twice Fable's tokens' condition is already met, and the\n     rule's own estimate makes Opus more expensive than Fable high ($7.51). Either apply\n     the rule, or give the real non-cost reason for keeping Opus as the default.\n     Examples: Anthropic's guidance to 'start with Opus 5.5', how much subscription\n     quota each model uses, or a token count at max overstating usage at high. Label the\n     cost comparison as unresolved until M10.",
+      "usage": {
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "inputTokens": 31881,
+            "outputTokens": 19,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0,
+            "costUSD": 0.0031976
+          },
+          "claude-opus-5-5": {
+            "inputTokens": 2,
+            "outputTokens": 14794,
+            "cacheReadInputTokens": 2330,
+            "cacheCreationInputTokens": 31349,
+            "costUSD": 0.547146
+          }
+        },
+        "cost_usd": 0.5503436
+      },
+      "at": "2026-12-02T03:40:23.823360+00:00"
+    },
+    {
+      "skill_id": "vesconte-ui-builder",
+      "selector": "claude",
+      "round": "r1",
+      "semantic_status": "ready",
+      "blocking_change_count": 0,
+      "assessed_digest_sha256": "eda0463c375502060f3d80328975bb48db99e0f8e8fdea4a8c7a2ac2f0ac5917",
+      "seconds": 40.5,
+      "what_to_fix": null,
+      "usage": {
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "inputTokens": 16830,
+            "outputTokens": 20,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0,
+            "costUSD": 0.0016930000000000003
+          },
+          "claude-opus-5-5": {
+            "inputTokens": 2,
+            "outputTokens": 3791,
+            "cacheReadInputTokens": 2330,
+            "cacheCreationInputTokens": 16252,
+            "costUSD": 0.20631
+          }
+        },
+        "cost_usd": 0.208003
+      },
+      "at": "2026-12-02T03:41:04.293286+00:00"
+    },
+    {
+      "skill_id": "vesconte-ui-critic",
+      "selector": "claude",
+      "round": "r1",
+      "semantic_status": "ready",
+      "blocking_change_count": 0,
+      "assessed_digest_sha256": "81a4918c11678e1ad60a5ba439ac6d9645cbd4f23152f1302010dda4ea4995e5",
+      "seconds": 42.1,
+      "what_to_fix": null,
+      "usage": {
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "inputTokens": 16927,
+            "outputTokens": 20,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0,
+            "costUSD": 0.0017027000000000001
+          },
+          "claude-opus-5-5": {
+            "inputTokens": 2,
+            "outputTokens": 3958,
+            "cacheReadInputTokens": 2330,
+            "cacheCreationInputTokens": 16349,
+            "costUSD": 0.21042599999999997
+          }
+        },
+        "cost_usd": 0.21212869999999998
+      },
+      "at": "2026-12-02T03:41:46.421277+00:00"
+    },
+    {
+      "skill_id": "vesconte-ui-orchestrator",
+      "selector": "claude",
+      "round": "r1",
+      "semantic_status": "ready",
+      "blocking_change_count": 0,
+      "assessed_digest_sha256": "e027f47c2d6fbdbac34023882c7c75f8e204904fa6e5b02979055be9f5159e7e",
+      "seconds": 34.0,
+      "what_to_fix": null,
+      "usage": {
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "inputTokens": 13019,
+            "outputTokens": 27,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0,
+            "costUSD": 0.0013154
+          },
+          "claude-opus-5-5": {
+            "inputTokens": 2,
+            "outputTokens": 3296,
+            "cacheReadInputTokens": 2330,
+            "cacheCreationInputTokens": 12441,
+            "costUSD": 0.165922
+          }
+        },
+        "cost_usd": 0.16723739999999998
+      },
+      "at": "2026-12-02T03:42:20.443062+00:00"
+    },
+    {
+      "skill_id": "vesconte-ui-writer",
+      "selector": "claude",
+      "round": "r1",
+      "semantic_status": "needs_revision",
+      "blocking_change_count": 2,
+      "assessed_digest_sha256": "e02001912e0fa3276ed84944c0fdbd930f9abc7544fd3b0a410df3f07fbb04f1",
+      "seconds": 39.6,
+      "what_to_fix": "1. In references/rewrites-2026-11-30.md, widen the precedence note. Wherever an\n     'after' string conflicts with SKILL.md, with references/shipped-2026-12-01.md or\n     with any founder rule, those win. Today only FV-19 and FV-20 are named, so other\n     conflicts are left unresolved.\n  2. Make the rewrite examples match the rules they show. R5 uses the status label\n     `Nothing saved` and 'Press ☆': change these to `Empty` and 'Press the star', as §3\n     and the shipped `watchlist.empty` do. R1, R2 and R4 use 'rankings' ([Open\n     rankings], 'Rankings and the event calendar'): change to the single term 'ranking'\n     required by §5, or mark each one as superseded.",
+      "usage": {
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "inputTokens": 11510,
+            "outputTokens": 20,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0,
+            "costUSD": 0.001161
+          },
+          "claude-opus-5-5": {
+            "inputTokens": 2,
+            "outputTokens": 3711,
+            "cacheReadInputTokens": 2330,
+            "cacheCreationInputTokens": 10932,
+            "costUSD": 0.16215
+          }
+        },
+        "cost_usd": 0.16331099999999998
+      },
+      "at": "2026-12-02T03:43:00.071912+00:00"
+    },
+    {
+      "skill_id": "vesconte-model-selection",
+      "selector": "claude",
+      "round": "r2",
+      "semantic_status": "needs_revision",
+      "blocking_change_count": 2,
+      "assessed_digest_sha256": "de78184015e68c9bbef2b1437ba6bdaca23e6b65b5cc428500ab3c78ee5cf50c",
+      "seconds": 106.3,
+      "what_to_fix": "1. Make the selection rule and the resolved picks in roster.md section 3 agree.\n     SKILL.md section 3 step 2 says to estimate cost from list price × the tokens of the\n     nearest measured row. On the package's own numbers, that estimate makes Fable 5.2\n     (medium $2.89, or high $7.51 under its pin) cheaper than Sonnet 5.5, whose only\n     measured row is max ($11.40, 26.4M tokens). That holds for row 8 (mechanical) and\n     row 10 (research), yet roster section 3 picks Sonnet with no reason. Rows 4, 6 and\n     7 also pick Opus 5.5 high over Fable 5.2 high, but the 'Why not the cheapest\n     qualifying model' list only covers rows 1, 3, 5, 9 and 12. Either add stated\n     reasons for rows 4, 6, 7, 8 and 10, or change step 2 so that an estimate based only\n     on a max-effort row is treated as unresolved, with the roster pick standing until a\n     measurement (for example M5 or M10) settles it.\n  2. Make placement.md section 2 follow its own section 1 rule. That rule says `long-\n     horizon`, `vision-judgement` and `concise-writing` have no independent benchmark\n     and are placed at confidence P. Yet the placement table lists `long-horizon` for\n     Fable 5.2 and Opus 5.5 without (P). Mark it (P) for both, so the briefs for rows 9\n     and 12 name it as provisional, as section 2's 'A trait marked (P) counts as met,\n     but the brief names it as provisional' requires. Alternatively, cite the\n     independent source that justifies dropping the P.",
+      "usage": {
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "inputTokens": 32505,
+            "outputTokens": 19,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0,
+            "costUSD": 0.00326
+          },
+          "claude-opus-5-5": {
+            "inputTokens": 2,
+            "outputTokens": 11040,
+            "cacheReadInputTokens": 2330,
+            "cacheCreationInputTokens": 31973,
+            "costUSD": 0.477058
+          }
+        },
+        "cost_usd": 0.48031799999999997
+      },
+      "at": "2026-12-02T03:45:43.902130+00:00"
+    },
+    {
+      "skill_id": "vesconte-ui-writer",
+      "selector": "claude",
+      "round": "r2",
+      "semantic_status": "ready",
+      "blocking_change_count": 0,
+      "assessed_digest_sha256": "6c90a3d68d3acf2229c1857b4c25a6d7f87ea5105f86ae9d25f6fce7ac3cb12a",
+      "seconds": 35.7,
+      "what_to_fix": null,
+      "usage": {
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "inputTokens": 11580,
+            "outputTokens": 20,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0,
+            "costUSD": 0.001168
+          },
+          "claude-opus-5-5": {
+            "inputTokens": 2,
+            "outputTokens": 3414,
+            "cacheReadInputTokens": 2330,
+            "cacheCreationInputTokens": 11002,
+            "costUSD": 0.15676999999999996
+          }
+        },
+        "cost_usd": 0.15793799999999997
+      },
+      "at": "2026-12-02T03:46:19.584149+00:00"
+    },
+    {
+      "skill_id": "vesconte-model-selection",
+      "selector": "claude",
+      "round": "r3",
+      "semantic_status": "ready",
+      "blocking_change_count": 0,
+      "assessed_digest_sha256": "0fd718d82b07ea9c7bfc60141bf2a80169738c6cd3e6c212a22888877c467f3a",
+      "seconds": 95.4,
+      "what_to_fix": null,
+      "usage": {
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "inputTokens": 32656,
+            "outputTokens": 19,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0,
+            "costUSD": 0.0032751
+          },
+          "claude-opus-5-5": {
+            "inputTokens": 2,
+            "outputTokens": 10124,
+            "cacheReadInputTokens": 2330,
+            "cacheCreationInputTokens": 32124,
+            "costUSD": 0.45994599999999997
+          }
+        },
+        "cost_usd": 0.46322109999999994
+      },
+      "at": "2026-12-02T03:48:14.468341+00:00"
+    },
+    {
+      "skill_id": "codex-mcp-project-scope",
+      "selector": "codex",
+      "round": "r1",
+      "semantic_status": "unavailable",
+      "blocking_change_count": 0,
+      "assessed_digest_sha256": "9fad63ee666e88dfabae9d93bc0d25d9f84cc1d8e14ca2224db63bfcbb524724",
+      "seconds": 3.9,
+      "what_to_fix": null,
+      "usage": {},
+      "at": "2026-12-02T03:32:27.123270+00:00"
+    }
+  ]
+}
