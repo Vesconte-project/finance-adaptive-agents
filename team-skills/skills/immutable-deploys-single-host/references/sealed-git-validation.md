@@ -4,9 +4,10 @@
 antes dela. Uma operação Git apresentada como leitura pode atualizar metadados,
 como o índice. Conteúdo correto não prova que a árvore continua só de leitura.
 
-**Evidência:** caso único num host Linux, 13/10/2026. A release passou a
-validação de commits e conteúdo, mas a prova final dos metadados recusou;
-oito índices precisaram de ser novamente selados. Versão Git não registada.
+**Caso de origem:** num host Linux, um passo de validação apresentado como só
+de leitura alterou metadados Git depois de os hashes de conteúdo passarem; a
+prova final dos metadados recusou e os índices tiveram de ser novamente selados.
+Versão Git não registada.
 Não se conclui que todo comando Git escreva, nem que qualquer versão o faça
 nas mesmas condições.
 

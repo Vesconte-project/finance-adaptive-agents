@@ -1,6 +1,6 @@
 ---
 name: clerk-fastapi-trust-boundaries
-description: Use when designing or reviewing user authentication across Clerk, Next.js BFF, FastAPI, Cloudflare, and Vercel previews; distinguish user identity, service identity, resource authorization, and origin protection.
+description: Use when designing or reviewing the trust boundary between a browser or Next.js BFF and a FastAPI backend (Clerk tokens, service identity, resource authorization, Cloudflare Access/Tunnel origin protection, Vercel Preview/Production separation, BFF-forwarded visitor IP). Not for installing keys or for diagnosing or repairing sign-in on a single deployment.
 ---
 
 # Identity at the API trust boundary
@@ -23,28 +23,41 @@ Do not use Access human login as a drop-in replacement for Clerk on browser-faci
 ## BFF-asserted visitor IP behind Cloudflare Access
 
 When a BFF forwards the end visitor's IP (for rate limiting or abuse controls) and the
-backend accepts it only together with a valid Cloudflare Access JWT, the acceptance path
-usually **falls back silently** to the connection address on any failure. Behind a
-serverless BFF that address is the platform's egress IP, so every anonymous visitor
-shares one bucket and the public site degrades into `429` responses without any
-authentication error being logged.
+backend accepts it only together with a valid Cloudflare Access JWT, first establish three
+facts from code, configuration or authorized logs: what the backend does when
+verification fails, which peer address it observes, and what key the rate-limit bucket
+uses. **If** it falls back silently to the connection address, then behind a serverless
+BFF that address is the platform's egress IP: every anonymous visitor shares one bucket
+and the public site degrades into `429` responses without any authentication error being
+logged. Do not attribute `429` responses to shared egress before confirming those facts.
+
+Trust condition for accepting a forwarded IP: the Access policy and the validated
+identity must restrict the assertion to the intended BFF, and the BFF must overwrite any
+client-supplied IP header or claim with the address from its own trusted ingress data.
+An application audience check alone does not establish who supplied the IP.
 
 - Compare the Access JWT `iss` exactly with the configured issuer. A trailing slash
   (`https://<team>.cloudflareaccess.com/` versus `https://<team>.cloudflareaccess.com`)
-  is enough to reject every assertion. Normalize or validate the configured value at
-  the point where configuration is rendered, not only in the verifier.
+  is enough to reject every assertion. Normalize or validate the value where the issuer
+  is configured or loaded, not only in the verifier.
 - Provision the Access signing keys from the team's fixed certificate endpoint and
   refresh them outside the request path. Cloudflare rotates them periodically with an
   overlap window; a static JWKS eventually rejects every assertion.
 - Check the audience against the specific Access application's AUD tag.
-- Count rejection reasons in aggregate (missing headers, format, timestamp, HMAC, JWT
-  issuer/audience/kid), without values, so the failing stage is visible.
+- Count rejection reasons in aggregate, without values, so the failing stage is visible:
+  missing headers, format, JWT issuer/audience/kid and, if the design also signs the IP
+  assertion with a timestamp and HMAC, those stages too.
 - In functional proofs, use the IP family the browser actually uses. If the public site
   has only an A record, a visitor's IPv6 address from a "what is my IP" page will never
   match the proof the BFF sends. Mobile carrier-grade NAT may also present a different
   public IPv4 per connection; prefer a second fixed network for two-visitor proofs.
 
 ## Verification and stop conditions
+
+Request tracing and every active test below (forged or wrong tokens, bypass attempts,
+two-visitor network proofs) run only against environments the user owns or is explicitly
+authorized to test, preferably non-production. With only design artifacts available,
+review those and list the remaining verification steps instead.
 
 1. Trace one request end-to-end, collecting sanitized routing, token type, instance ID, service identity, and final authorization decision; never record bearer tokens.
 2. Test wrong issuer, wrong Preview/Production environment, expired token, forged `user_id`, wrong account, wrong `azp`, stale membership, and direct origin/hostname bypass.

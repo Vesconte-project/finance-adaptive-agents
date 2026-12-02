@@ -1,6 +1,6 @@
 ---
 name: incident-latent-condition-and-trigger
-description: Diagnosticar um incidente ou uma regressão de dados em que algo deixou de funcionar numa data concreta sem erro óbvio, como entidades a desaparecer, contagens que caem, retenções em massa, falhas noturnas ou OOM. Usa para datar o início, cruzá-lo com as mudanças, separar a condição latente do gatilho e corrigir a causa em vez do sintoma.
+description: Diagnosticar um incidente ou uma regressão de dados em que algo deixou de funcionar numa data concreta sem erro óbvio, como entidades a desaparecer, contagens que caem, registos bloqueados ou rejeitados em massa, falhas noturnas ou OOM. Usa para datar o início, cruzá-lo com as mudanças, separar a condição latente do gatilho e corrigir a causa em vez do sintoma.
 ---
 
 # Condição latente e gatilho
@@ -11,26 +11,36 @@ uma suposição sobre o ambiente) e um **gatilho** recente que a ativa (um merge
 o crescimento dos dados, outra hora de execução). Corrigir só o gatilho deixa a condição pronta
 para o próximo; corrigir só o sintoma esconde as duas.
 
-**Evidência.** Incidentes numa plataforma de dados de mercado, 2026-10:
-- 58 entidades sem dados desde uma data concreta. A condição latente eram linhas de registo de
-  julho que ganhavam por microssegundos; o gatilho foi um merge que passou a excluir linhas
-  rejeitadas. A pergunta "o que entrou nessa data?" encontrou o merge no histórico do Git.
+**Padrões de origem (ilustração anonimizada).** Três incidentes de um pipeline de dados:
+- Dezenas de entidades sem dados desde uma data concreta. A condição latente eram linhas de
+  registo antigas que ganhavam por microssegundos; o gatilho foi um merge que passou a excluir
+  linhas rejeitadas. A pergunta "o que entrou nessa data?" encontrou o merge no histórico.
 - Um builder noturno começou a ser morto por OOM. A condição latente era carregar tabelas
-  inteiras; o gatilho foi o histórico crescer até ao limite do cgroup, sem nenhuma alteração de
-  código.
-- Centenas de retenções numa run à meia-noite. A condição latente era confiar numa re-obtenção
-  do fornecedor; o gatilho era a hora da run, em que o fornecedor ainda não devolve o dia.
+  inteiras; o gatilho foi o histórico crescer até ao limite de memória, sem nenhuma alteração
+  de código.
+- Centenas de registos bloqueados numa run noturna. A condição latente era confiar numa
+  re-obtenção do fornecedor; o gatilho era a hora da run, em que o fornecedor ainda não
+  devolvia o dia.
+
+## Acesso e quem age
+
+Antes de consultar dados de produção, ler logs ou registos, ou correr um dryrun contra dados
+reais, confirma com o utilizador que esse acesso está autorizado e que ambiente está no âmbito.
+O agente investiga e propõe; não apaga linhas, não reverte merges, não faz deploy nem inicia
+recuperações. Essas ações vão para revisão humana separada, com quem as executa identificado.
 
 ## Método
 
 1. **Data o início com precisão.** Encontra o último momento bom e o primeiro mau (a última data
    com dados, o primeiro run falhado, o dia em que a contagem caiu). Sem uma data, não há
    cruzamento possível.
-2. **Lista o que mudou nessa janela.** Merges e deploys (histórico do Git e recibos de release),
-   mudanças de configuração, dados novos ou migrados, volume, versões de dependências e horários.
+2. **Lista o que mudou nessa janela.** Merges e deploys (histórico do Git e recibos de release,
+   quando existirem), mudanças de configuração, dados novos ou migrados, volume, versões de
+   dependências e horários. Se essas fontes não existirem ou não forem acessíveis, pede ao
+   utilizador o registo de mudanças, a cronologia de deploys ou o histórico de configuração.
    Pergunta explicitamente: "o que entrou entre o último dia bom e o primeiro mau?"
 3. **Mede o alcance.** Quantas entidades, regiões e runs. Quem está afetado e quem não está? O
-   conjunto afetado tem uma característica comum (linhas duplicadas, uma bolsa, um tamanho, uma
+   conjunto afetado tem uma característica comum (linhas duplicadas, uma origem, um tamanho, uma
    hora)? Uma coincidência exata entre dois conjuntos ("as 52 sem evento são exatamente as 52
    com linhas duplicadas") é forte evidência.
 4. **Sobe uma escada de evidência só de leitura.** Primeiro as contagens, depois 2–3 amostras e
@@ -42,8 +52,10 @@ para o próximo; corrigir só o sintoma esconde as duas.
    inofensiva (resolução correta, streaming, confiar no dado validado). O gatilho pode continuar.
    A limpeza de dados e as recuperações são operações à parte e revistas. Acrescenta
    visibilidade, para que a próxima ocorrência não seja silenciosa.
-7. **Prova com o caso real.** A correção deve demonstrar, contra os dados ou o cenário real (em
-   leitura ou em dryrun), que os afetados recuperam e que nenhum outro é afetado.
+7. **Prova com o caso real.** Com acesso autorizado, a correção deve demonstrar, contra os dados
+   ou o cenário real (em leitura, ou em dryrun se o sistema tiver esse modo), que os afetados
+   recuperam e que nenhum outro é afetado. Sem esse acesso, entrega a prova preparada para quem
+   a pode correr e marca-a como pendente.
 
 Para um exemplo completo passo a passo, um modelo de nota de investigação e as perguntas que
 desbloqueiam uma investigação parada, lê

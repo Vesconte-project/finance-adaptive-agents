@@ -44,9 +44,8 @@ semantics and are not universal plug-compatible adapters.
 
 ## How to apply
 
-Read [references/postgres-https-pull.md](references/postgres-https-pull.md) before implementing claim, long-poll or recovery. Read [references/migration-and-choice.md](references/migration-and-choice.md) when removing RabbitMQ/Celery or considering Prefect, Hatchet, SQS or Cloudflare Queues. The optional [historical Finance evidence](references/evidence.md) records the source
-decision and its limits; read it only for that context. Repository names, host estimates,
-commercial tasks and two-model execution there are not generic requirements.
+Read [references/postgres-https-pull.md](references/postgres-https-pull.md) before implementing claim, long-poll or recovery. Read [references/migration-and-choice.md](references/migration-and-choice.md) when removing RabbitMQ/Celery or considering Prefect, Hatchet, SQS or Cloudflare Queues. The optional [origin case](references/evidence.md) records the anonymized source
+decision, primary documentation and limits; its constraints are not generic requirements.
 
 **Stop** before modifying queues, services, database schema, credentials, production dispatch or live jobs without the relevant environment owner's authorization and any repository governance admission. A clean Git diff or synthetic fixture is not end-to-end validation. Verify the actual executor stages and failure recovery before claiming operation; paid
 model calls or production tests require their own authorization.

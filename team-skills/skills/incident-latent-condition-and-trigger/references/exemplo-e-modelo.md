@@ -2,15 +2,18 @@
 
 ## Exemplo: 58 entidades sem dados desde uma data
 
+Ilustração anonimizada de um caso de origem. Datas relativas ao dia D em que os dados pararam;
+as contagens mostram o tipo de coincidência que interessa, não um valor a esperar.
+
 | Passo | O que se fez | Resultado |
 |---|---|---|
-| 1. Datar | Último preço canónico por entidade afetada | 49 entidades paradas a 23/10 (sexta) e 3 de outra bolsa também a 23/10 |
-| 2. O que mudou | `git log --first-parent` do repositório de ingestão e recibos de deploy entre 23/10 e 26/10 | Um merge a 24/10 às 15:45 UTC passou a excluir entidades com o estado `rejected` |
+| 1. Datar | Último valor canónico por entidade afetada | 52 entidades paradas no dia D, em duas origens diferentes |
+| 2. O que mudou | Histórico de merges (por exemplo `git log --first-parent`) do repositório de ingestão e recibos de deploy, se existirem, entre D e D+3 | Um merge em D+1 passou a excluir entidades com o estado `rejected` |
 | 3. Alcance | Entidades afetadas vs não afetadas; o que têm em comum | As 52 afetadas sem evento de retenção eram **exatamente** as 52 com linhas duplicadas no registo (ativa + rejeitada) |
-| 4. Escada de evidência | Contagens, depois a origem das linhas rejeitadas (só códigos estruturados), depois o `updated_at` relativo | As rejeitadas eram supersessions de julho, gravadas 8–32 µs depois da ativa; o loader escolhe a mais recente |
-| 5. Porquê agora | Antes do merge, `rejected` não excluía; depois, a linha errada passou a excluir | Condição latente (julho) + gatilho (merge de 24/10) |
+| 4. Escada de evidência | Contagens, depois a origem das linhas rejeitadas (só códigos estruturados), depois o `updated_at` relativo | As rejeitadas eram supersessions antigas, gravadas microssegundos depois da ativa; o loader escolhe a mais recente |
+| 5. Porquê agora | Antes do merge, `rejected` não excluía; depois, a linha errada passou a excluir | Condição latente (meses antes) + gatilho (merge em D+1) |
 | 6. Corrigir a causa | Resolução por proveniência e identidade, sem precedência por tempo; exclusões contadas e alertadas | Dryrun com o registo real: 58 entram (6 a mais do que as conhecidas), 0 saem |
-| 7. Provar com o real | Depois do deploy, datas canónicas das afetadas | 26–30/10 preenchidos sozinhos pela recuperação automática |
+| 7. Provar com o real | Depois do deploy, datas canónicas das afetadas | Dias em falta preenchidos pela recuperação automática que esse sistema tinha |
 
 O que **não** se fez: apagar as linhas antigas (o padrão volta e podem ser histórico), voltar
 atrás no merge (a exclusão de rejeitadas era correta para remoções reais) ou recuperar os dados
@@ -24,7 +27,7 @@ atrás no merge (a exclusão de rejeitadas era correta para remoções reais) ou
 **Mudanças na janela:** <merges, deploys, config, dados, volume, horário> — fonte de cada uma
 **Afetados vs não afetados:** <contagens; característica comum; coincidências exatas>
 **Evidência (por degrau):**
-1. Contagens: … (leitor `<hash>`)
+1. Contagens: … (consulta ou script usado, com versão ou hash se aplicável)
 2. Amostras: … (2–3 casos, só datas e códigos)
 3. Origem: … (quem escreveu, quando, com que código)
 **Condição latente:** …

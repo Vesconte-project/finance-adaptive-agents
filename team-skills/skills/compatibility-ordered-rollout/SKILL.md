@@ -41,12 +41,20 @@ noturnas. São os que falham dias depois.
 1. **Leitor primeiro.** Instala a versão que entende o formato novo e continua a aceitar o
    antigo. Uma chave declarada no leitor mas ainda ausente nos dados deve ser aceite; testa isso.
 2. **Exclusão antes do escritor.** Se o campo novo não deve sair por um exportador existente,
-   faz a exclusão, instala-a e **prova-a** (o campo não aparece na saída real) antes de o
-   escritor começar a produzi-lo.
+   faz a exclusão, instala-a e **prova-a** antes de o escritor começar a produzi-lo. Enquanto o
+   escritor não emite o campo, a ausência dele na saída normal não prova nada sobre a
+   exclusão. A prova é um teste autorizado que passa pelo exportador instalado um registo
+   inócuo com o campo e confirma que o registo chega à saída sem o campo (por exemplo, num
+   destino de teste ou num modo de dryrun do exportador). Sem essa evidência ou equivalente,
+   o escritor fica pendente.
 3. **Escritor depois.** Só quando os passos anteriores estão instalados e verificados.
 4. **Interruptor único.** Se a mudança ativa um comportamento (política v2 → v3), faz com que o
    interruptor seja só um ficheiro ou valor, e que os binários novos aceitem as duas versões.
-   O rollback passa a ser repor o ficheiro anterior, sem reinstalar binários nem refazer passos.
+   O rollback pode então ser repor o ficheiro anterior, sem reinstalar binários nem refazer
+   passos, mas só depois de verificares que a política anterior lida com segurança com o
+   estado já escrito e os efeitos já disparados sob a nova. Quando repor um valor não chega
+   (dados no formato novo, mensagens enviadas, migrações aplicadas), documenta os passos de
+   recuperação antes da ativação.
 5. **Retirar o antigo** só quando nenhum produtor nem dado retido usa o formato anterior,
    incluindo cópias de segurança que um restauro ainda vai ler.
 
@@ -70,9 +78,12 @@ infraestrutura. Escreve a dependência no PR, para quem fizer merge.
 
 Um consumidor que aponta para um diretório de release explícito (em vez do ponteiro
 `current`) não acompanha o deploy automático do produtor: continua no código antigo sem erro.
-Inventaria esses consumidores, re-aponta-os explicitamente no mesmo plano e verifica o alvo
-efetivo. A correção duradoura é retirar a fixação (seguir o ponteiro ou receber a release por
-configuração revista), para que o próximo deploy não dependa de alguém se lembrar.
+Inventaria esses consumidores e identifica a política de fixação do projeto: uma fixação pode
+ser intencional (reprodução exata, aprovação por release) ou só antiga. Quando a
+compatibilidade o exige, atualiza a fixação no mesmo plano, pelo caminho que a política
+prevê, e verifica o alvo efetivo. Seguir um ponteiro móvel (ou receber a release por
+configuração revista) é uma opção só onde a política o permite; aí evita que o próximo deploy
+dependa de alguém se lembrar.
 
 ## Sinais de que a ordem falhou
 

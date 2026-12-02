@@ -336,20 +336,19 @@ def env_names_program() -> str:
     return match.group(1)
 
 
-def run_env_names(raw: str):
+def run_env_names(raw: str, *args: str):
+    argv = args if args else ("dep-1",)
     return subprocess.run(
-        [sys.executable, "-c", env_names_program()], input=raw,
+        [sys.executable, "-c", env_names_program(), *argv], input=raw,
         capture_output=True, text=True, timeout=10,
     )
 
 
-def test_env_names_filter_emits_only_escaped_names_and_accepts_absent_sources():
+def test_env_names_filter_emits_only_escaped_names_for_the_requested_deployment():
     marker = "SYNTHETIC_PRIVATE_VALUE"
     result = run_env_names(json.dumps([
-        {}, {"job_variables": None}, {"job_variables": {}},
-        {"job_variables": {"env": None}},
-        {"name": marker, "job_variables": {"env": {"line\nbreak": marker, "B": {"secret": marker}}}},
-        {"job_variables": {"env": {"B": marker}}},
+        {"id": "dep-1", "name": marker,
+         "job_variables": {"env": {"line\nbreak": marker, "B": {"secret": marker}}}},
     ]))
     assert result.returncode == 0, result.stderr
     assert json.loads(result.stdout) == ["B", "line\nbreak"]
@@ -357,19 +356,44 @@ def test_env_names_filter_emits_only_escaped_names_and_accepts_absent_sources():
     assert marker not in result.stdout + result.stderr
 
 
-@pytest.mark.parametrize("invalid", [
-    None, {}, "SYNTHETIC_PRIVATE_VALUE", [None], ["SYNTHETIC_PRIVATE_VALUE"],
-    [{"job_variables": "SYNTHETIC_PRIVATE_VALUE"}],
-    [{"job_variables": []}],
-    [{"job_variables": {"env": "SYNTHETIC_PRIVATE_VALUE"}}],
-    [{"job_variables": {"env": []}}],
-    [{"job_variables": {"env": {"OK": "SYNTHETIC_PRIVATE_VALUE"}}}, {"job_variables": 42}],
+@pytest.mark.parametrize("row", [
+    {"id": "dep-1"}, {"id": "dep-1", "job_variables": None}, {"id": "dep-1", "job_variables": {}},
+    {"id": "dep-1", "job_variables": {"env": None}},
 ])
-def test_env_names_filter_rejects_invalid_schema_without_partial_output(invalid):
+def test_env_names_filter_accepts_a_matched_deployment_without_env(row):
+    result = run_env_names(json.dumps([row]))
+    assert result.returncode == 0, result.stderr
+    assert json.loads(result.stdout) == []
+
+
+@pytest.mark.parametrize("invalid", [
+    [],
+    [{"id": "dep-2", "job_variables": {"env": {"OK": "SYNTHETIC_PRIVATE_VALUE"}}}],
+    [{"job_variables": {"env": {"OK": "SYNTHETIC_PRIVATE_VALUE"}}}],
+    [{"id": "dep-1"}, {"id": "dep-1"}],
+    [{"id": "dep-1", "job_variables": {"env": {"OK": "SYNTHETIC_PRIVATE_VALUE"}}}, {"id": "dep-3"}],
+    {"id": "dep-1"},
+    [{"id": "dep-1", "job_variables": "SYNTHETIC_PRIVATE_VALUE"}],
+    [{"id": "dep-1", "job_variables": []}],
+    [{"id": "dep-1", "job_variables": {"env": "SYNTHETIC_PRIVATE_VALUE"}}],
+    [{"id": "dep-1", "job_variables": {"env": []}}],
+    ["SYNTHETIC_PRIVATE_VALUE"],
+])
+def test_env_names_filter_rejects_missing_unexpected_duplicate_or_invalid_rows(invalid):
     result = run_env_names(json.dumps(invalid))
     assert result.returncode != 0
     assert result.stdout == ""
     assert result.stderr == "Resposta invalida; configuracao nao verificada.\n"
+
+
+@pytest.mark.parametrize("argv", [(), ("",), ("dep-1", "dep-2")])
+def test_env_names_filter_requires_exactly_one_expected_id(argv):
+    result = subprocess.run(
+        [sys.executable, "-c", env_names_program(), *argv], input=json.dumps([{"id": "dep-1"}]),
+        capture_output=True, text=True, timeout=10,
+    )
+    assert result.returncode != 0
+    assert result.stdout == ""
 
 
 def test_env_names_filter_rejects_malformed_json_without_echoing_input():
@@ -432,3 +456,67 @@ else printf '%s\\n' 'FragmentPath=/approved/unit.service'; fi;
     assert result.returncode == 0
     assert "FragmentPath=/approved/unit.service" in result.stdout
     assert "SYNTHETIC_PRIVATE_VALUE" not in result.stdout + result.stderr
+
+
+def codex_wrapper_program() -> str:
+    path = SKILLS / "codex-mcp-project-scope/SKILL.md"
+    blocks = re.findall(r"```bash\n(.*?)\n```", path.read_text(encoding="utf-8"), re.DOTALL)
+    return next(block for block in blocks if block.lstrip().startswith("# Bash/zsh") and "codex() {" in block)
+
+
+@pytest.fixture
+def codex_wrapper_home(tmp_path: Path):
+    home = tmp_path / "home"
+    (home / "work/project/sub").mkdir(parents=True)
+    (home / "work/project-sibling").mkdir(parents=True)
+    (home / ".config/project").mkdir(parents=True)
+    secrets = home / ".config/project/mcp.env"
+    secrets.write_text("PROJECT_MCP_TOKEN=FAKE_PROJECT_VALUE\n", encoding="utf-8")
+    secrets.chmod(0o600)
+    bindir = tmp_path / "bin"
+    bindir.mkdir()
+    fake = bindir / "codex"
+    fake.write_text(
+        '#!/bin/sh\nprintf "child:%s:%s\\n" "${PROJECT_MCP_TOKEN-unset}" "${UNRELATED_TOKEN-unset}"\n',
+        encoding="utf-8",
+    )
+    fake.chmod(0o755)
+    return home, bindir
+
+
+def run_codex_wrapper(home: Path, bindir: Path, cwd: Path, preexport: bool) -> list[str]:
+    script = codex_wrapper_program() + "\n" + "\n".join(
+        [
+            "export UNRELATED_TOKEN=FAKE_UNRELATED_VALUE",
+            "export PROJECT_MCP_TOKEN=FAKE_STALE_VALUE" if preexport else "unset PROJECT_MCP_TOKEN",
+            f"cd {str(cwd)!r}",
+            "codex --version",
+            'printf "parent:%s\\n" "${PROJECT_MCP_TOKEN-unset}"',
+        ]
+    )
+    env = {"HOME": str(home), "PATH": f"{bindir}:/usr/bin:/bin"}
+    result = subprocess.run(["bash", "-c", script], capture_output=True, text=True, env=env, check=True)
+    return result.stdout.splitlines()
+
+
+def test_codex_wrapper_loads_project_credentials_only_in_a_child(codex_wrapper_home):
+    home, bindir = codex_wrapper_home
+    lines = run_codex_wrapper(home, bindir, home / "work/project/sub", preexport=False)
+    assert lines == ["child:FAKE_PROJECT_VALUE:FAKE_UNRELATED_VALUE", "parent:unset"]
+
+
+@pytest.mark.parametrize("outside", ["work/project-sibling", "work"])
+def test_codex_wrapper_strips_project_only_names_outside_the_workspace(codex_wrapper_home, outside):
+    home, bindir = codex_wrapper_home
+    lines = run_codex_wrapper(home, bindir, home / outside, preexport=True)
+    assert lines == ["child:unset:FAKE_UNRELATED_VALUE", "parent:FAKE_STALE_VALUE"]
+
+
+def test_codex_wrapper_does_not_launch_when_secret_file_is_unreadable(codex_wrapper_home):
+    home, bindir = codex_wrapper_home
+    (home / ".config/project/mcp.env").unlink()
+    script = codex_wrapper_program() + f"\ncd {str(home / 'work/project')!r}\ncodex\necho rc=$?"
+    env = {"HOME": str(home), "PATH": f"{bindir}:/usr/bin:/bin"}
+    result = subprocess.run(["bash", "-c", script], capture_output=True, text=True, env=env)
+    assert "child:" not in result.stdout
+    assert "rc=1" in result.stdout

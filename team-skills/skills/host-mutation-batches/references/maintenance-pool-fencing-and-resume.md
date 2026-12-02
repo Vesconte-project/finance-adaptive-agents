@@ -27,8 +27,12 @@ Quando for necessário desligar flags, verifica a configuração efetivamente
 consumida pela nova instância, sem valores secretos. Ficheiro escrito não prova
 que o processo deixou de usar o estado anterior. Readiness após restart tem uma
 espera limitada, incluída no orçamento da janela; não retomes produtores antes
-da prova. O detalhe de sondas e estados do serviço pertence à skill
-`verify-against-the-host`.
+da prova. Uma sonda de prontidão mínima: confirma que o processo ativo é a nova
+instância (PID ou hora de início posterior ao restart), que o estado do gestor de
+serviços é ativo e não em reinício, e que um pedido de saúde ou leitura autorizada
+responde dentro de um prazo limitado com repetições espaçadas. Se o catálogo tiver
+uma skill de verificação no host, podes usá-la para o detalhe; esta regra mínima
+basta sem ela.
 
 ## Reverso explícito de privilégios
 
@@ -57,8 +61,8 @@ schema voltou atrás, nem que repor o ficheiro central desfaz SQL já aplicado.
 
 ## Evidência e limites
 
-Na manutenção de 30/10/2026 de `finance-infra` #166, a V8 retirava SELECT legado
-herdado por um consumidor. A prova sintética em PostgreSQL 16.13 verificou grantor,
+Numa manutenção de origem (2026-10), uma migração retirava SELECT legado herdado
+por um consumidor. A prova sintética em PostgreSQL 16.13 verificou grantor,
 ACL, memberships, delta efetivo, grant option e atomicidade do reverso. Os testes
 incluíram pausa só de pools, recusa de run ativa, drift de schedules antes da
 retoma e impossibilidade de criar runs pela API do lote.
@@ -67,4 +71,5 @@ As revisões da janela expuseram uma run iminente e uma sonda HTTP anterior à
 prontidão após restart. A revisão final acrescentou polling limitado e o operador
 reportou PASS às 12:37 UTC. Isso suporta reservar tempo para prontidão e retoma;
 não prova uma duração universal nem autoriza reutilizar aquele snapshot noutra
-migração. Fonte pública de âmbito: [finance-infra #166](https://github.com/Vesconte-project/finance-infra/pull/166).
+migração.
+O registo de origem é privado à equipa que o produziu e não faz parte deste pacote.

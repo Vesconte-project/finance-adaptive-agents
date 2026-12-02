@@ -1,10 +1,14 @@
 # Checklist antes de chamar "imposto"
 
-Responde a cada ponto com evidência do ambiente real. Sem evidência, a garantia é cooperativa.
+Responde a cada ponto com evidência do ambiente real. Usa primeiro a evidência redigida que o
+operador forneceu; faz leituras ao vivo só com acesso concedido aos recursos nomeados. O que
+não tem evidência fica **não verificado**; reserva "cooperativo" para um controlo que se
+mostrou depender da colaboração do agente.
 
 **Autorização.** Os pontos 1–3 e 5–7 são leituras. Os pontos 4 e 8 são sondas ativas: só os
 executes com autorização explícita do operador e num ambiente próprio ou de teste, nunca em
-produção. Sem essa autorização, descreve a sonda e pede-a. Desfazer depois não substitui a
+produção. Prefere rever resultados de testes fornecidos pelo operador ou asserções contra
+fixtures sintéticos. Sem essa autorização, descreve a sonda e pede-a. Desfazer depois não substitui a
 autorização: notificações ou uma aprovação resolvida não se desfazem. Se uma sonda tiver
 sucesso inesperado, não leias nem imprimas o conteúdo; regista só que o acesso foi possível.
 

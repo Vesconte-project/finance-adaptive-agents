@@ -51,9 +51,8 @@ a lógica ou o texto da unit, não a aplicação das propriedades por PID1.
 
 ## Proveniência e limite
 
-Arquivo Git, arranque da scratch e travessia do recibo ocorreram na instalação
-[ENG-259](https://linear.app/financestocks/issue/ENG-259), em novembro de 2026.
-A [correção do gate](https://github.com/Vesconte-project/finance-infra/pull/190)
+Arquivo Git, arranque da scratch e travessia do recibo ocorreram num caso de
+instalação relatado e sanitizado (2026-11). A correção do gate dessa origem
 preserva os guards e muda o caminho; por si só não demonstra acesso na identidade
 real nem a instalação concluída. São casos que motivam estas provas, não uma
 suite executável incluída nesta Skill nem requisitos universais de layout.

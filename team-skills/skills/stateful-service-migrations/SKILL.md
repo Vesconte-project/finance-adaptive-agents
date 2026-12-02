@@ -34,7 +34,8 @@ runtime.
 2. Planeia dados transacionais e bases embebidas segundo as garantias do
   formato e da aplicação.
 3. Trata a base de dados principal com o mecanismo de backup/migração suportado
-  pela aplicação e valida um restore conforme a política local.
+  pela aplicação. Com autorização, valida um restore conforme a política local,
+  num alvo isolado e não produtivo (ver "Depois de mover").
 
 Cada família só é um ponto de paragem se o sistema continuar consistente nesse
 estado intermédio. Documenta dependências, escritas pendentes e condições para
@@ -44,7 +45,8 @@ retomar antes de dividir a operação.
 
 Aplica os passos seguintes às famílias classificadas acima. Um pedido apenas de
 plano produz decisões, comandos propostos e condições de recuperação; não
-executa cópia, paragem de escritores ou cutover sem a respetiva autorização.
+executa cópia, paragem de escritores, cutover, dump ou snapshot novo, alteração
+de configuração de backup nem teste de restauro sem a respetiva autorização.
 A autorização existente mantém-se válida dentro do âmbito que cobre.
 
 1. Inventaria caminhos relativos, contagens, bytes, checksums e metadados
@@ -97,7 +99,9 @@ movimento.
 
 Se o serviço usar um motor de contentores, confirma o engine, versão, driver e
 semântica de volume antes de escolher o método; não generalizes comportamento de
-um engine para outro. Trata uma mudança de volume como uma migração separada:
+um engine para outro. Trata uma mudança de volume como uma migração separada. Tirar um dump ou snapshot
+novo e validar um restore exigem a mesma autorização da migração; o restore vai
+para um alvo isolado:
 
 - usa um dump lógico fresco, copiado para fora e **relido**, apenas quando o
   engine e a aplicação o suportarem para este
@@ -113,8 +117,11 @@ um engine para outro. Trata uma mudança de volume como uma migração separada:
 
 ## Depois de mover
 
-- Os backups têm de incluir os caminhos novos, e o teste de restauro tem de
-  correr **depois** da migração; o anterior continua a ser evidência histórica,
+- Verifica se os backups cobrem os caminhos novos e propõe a alteração se não
+  cobrirem; altera a configuração de backup só com autorização explícita. Um
+  teste de restauro válido corre **depois** da migração, também só com
+  autorização, num alvo isolado e não produtivo que não sobrescreve o estado vivo
+  nem o original preservado. O teste anterior continua a ser evidência histórica,
   mas não valida os caminhos e a configuração migrados.
 - Confirma que programas de backup e recuperação executam código revisto a
   partir de uma localização controlada; root-owned é uma opção conforme a

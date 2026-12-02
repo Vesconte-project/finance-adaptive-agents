@@ -58,11 +58,13 @@ account.
   whether an unavailable observation is an immediate failure or only counts when repeated, and
   test that behaviour.
 - **Orphaned checks.** When a monitor or job is retired, pause its check in the same piece of
-  work and record why; a red check with no sender trains people to ignore alerts. Also confirm
+  work if you are authorised to change the Healthchecks project; otherwise propose the pause to
+  whoever is. Record why; a red check with no sender trains people to ignore alerts. Also confirm
   whether what it covered is now left without any check.
 - **Ping URLs pasted into a chat or ticket are exposed.** Anyone holding one can send false
   success or failure. A check's UUID cannot be changed: rotation means a new check and an
-  updated sender. Plan the rotation and do not copy the URL anywhere else.
+  updated sender. Plan the rotation, carry it out only with authorisation to change the project
+  and the sender, and do not copy the URL anywhere else.
 - Signal completion as well as failure. A channel that only reports failures leaves the operator
   unable to tell "done" from "silently stuck".
 
@@ -96,9 +98,16 @@ success.
 
 ## Creating checks
 
-Create checks through the Management API with the full-access key, writing the returned ping
-URL straight into the sender's protected configuration without printing it. Do not create a
-check in the dashboard and paste its URL into a chat or ticket to hand it over.
+Create, pause or rotate checks only when you have explicit authorisation to change the
+Healthchecks project and a full-access key has already been provided for that work. Then use the
+Management API, writing the returned ping URL straight into the sender's protected configuration
+without printing it.
+
+Without that authorisation or key, do not ask for the full-access key or broaden your own access
+just to create a check. Hand the authorised person the check specification (name, schedule,
+grace, channels) and ask them to create it through the API or dashboard and write the ping URL
+directly into the sender's protected store. Do not create a check in the dashboard and paste its
+URL into a chat or ticket to hand it over.
 
 ## Failure bodies
 

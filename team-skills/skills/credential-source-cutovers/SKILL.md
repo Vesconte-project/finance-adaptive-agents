@@ -54,9 +54,12 @@ alargues permissões nem uses acesso ao motor de contentores como atalho.
    observado, PgBouncer só ignorava `extra_float_digits` e recusou
    `options=-c default_transaction_read_only=on` com "unsupported startup
    parameter", enquanto a ligação direta passava. A falha era da sonda, não da
-   credencial. Usa um arranque sem parâmetros extra e só uma leitura inócua
-   (por exemplo `current_user` e `session_user`); se precisares de impor
-   leitura no pool, confirma primeiro a configuração efetiva do pooler. Quando
+   credencial. Nesse tipo de pool, usa um arranque sem os parâmetros que ele
+   recusa e só uma leitura inócua (por exemplo `current_user` e
+   `session_user`); se precisares de impor leitura no pool, confirma primeiro a
+   configuração efetiva do pooler. Noutros percursos, mantém os parâmetros de
+   ligação que a configuração exige (TLS, base, utilizador) e usa uma sonda
+   autorizada compatível com cada salto configurado. Quando
    uma sonda falha num só salto, separa as variantes por porta e parâmetro antes
    de concluir que a credencial está errada.
 4. **Revogação:** depois da rotação autorizada, a credencial nova funciona e a
@@ -95,22 +98,37 @@ credencial. Uma revogação externa não se desfaz restaurando um ficheiro antig
 Quando o consumidor gera saídas (um build, um job de agregação), uma execução
 bem-sucedida com o login novo não prova que nada se perdeu: permissões em falta
 podem produzir menos resultados sem erro. Prova a equivalência com uma
-**referência**:
+**referência**. Cada execução real (referência ou candidata) e cada pausa do
+agendador é uma mudança operacional: só com autorização explícita do operador
+ou do processo que governa o serviço.
 
-- Corre primeiro uma execução real com o login antigo e o mesmo código, receita,
-  configuração e corte de inputs, e regista o recibo dela. Não reconstruas a
-  referência a partir de totais antigos.
-- Corre a execução candidata com o login novo e compara por unidade de saída,
+- Usa, por ordem de preferência: um recibo existente comparável (mesmo código,
+  receita, configuração e corte de inputs); uma repetição isolada que não
+  publica, sobrescreve nem envia saídas; ou, com autorização, uma execução real
+  com o login antigo, registando o recibo dela. Se a execução publicaria ou
+  sobrescreveria saídas e não houver alvo isolado, deixa a prova de
+  equivalência pendente. Não reconstruas a referência a partir de totais
+  antigos.
+- Só corres com o login antigo se essa credencial ainda estiver autorizada para
+  uso. Se está a ser rodada por exposição e foi revogada ou não deve voltar a
+  ser usada, não corras com ela: regista que a equivalência não pode ser
+  provada por referência, ou usa outra baseline aprovada.
+- Com autorização, corre a execução candidata com o login novo e compara por unidade de saída,
   incluindo as vazias e o motivo de estarem vazias. "7 de 8 publicadas" só é
   aceitável se a referência tiver exatamente o mesmo conjunto de vazias pelo
   mesmo motivo. No caso observado, uma combinação vazia por falta de dados de
   origem parecia uma falha de permissões até a referência mostrar o mesmo.
 - Se a troca falhar antes de a candidata produzir saídas, a referência continua
-  válida enquanto for a última execução. Retoma a partir dela em vez de a repetir:
-  revalida que não houve execução posterior, arquiva o marcador da tentativa
-  falhada sem o apagar e regista a reentrada. Qualquer execução nova, mesmo
-  falhada, invalida a referência. Se um agendador puder correr entretanto,
-  mantém-no parado de propósito e com prazo, ou aceita repetir a referência.
+  válida enquanto nada que ela mede tiver mudado. Retoma a partir dela em vez de
+  a repetir: revalida que nenhuma execução posterior mudou inputs, configuração,
+  estado de saída ou a evidência usada na comparação; se o sistema usa
+  marcadores de tentativa, arquiva o da tentativa falhada sem o apagar; e
+  regista a reentrada. Uma execução posterior invalida a referência quando pode
+  ter mudado alguma dessas coisas (por exemplo, publicou saídas ou consumiu um
+  novo corte de inputs); uma tentativa que falhou antes de ler ou escrever
+  qualquer estado não a invalida. Se um agendador puder correr entretanto,
+  mantém-no parado só se essa pausa fizer parte da mudança aprovada, com prazo;
+  caso contrário, aceita repetir a referência.
 
 ## Sinais de falha e conclusão
 

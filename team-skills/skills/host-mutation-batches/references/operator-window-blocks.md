@@ -125,9 +125,12 @@ CI só prova o estado final, a conclusão dela não cobre operações intermédi
   sem responder a `Ctrl+C`, porque deixa de ser o grupo em primeiro plano do
   terminal que o `sudo` criou. Verifica hashes num bloco e corre o passo
   interativo diretamente (`sudo /usr/bin/python3 -I -B <helper> <ação>`), ou lê os
-  valores de um ficheiro protegido preparado pelo operador. Um processo parado
-  antes de qualquer escrita termina-se com `kill -KILL` pelo PID; confirma no
-  código que os valores eram todos pedidos antes de escrever.
+  valores de um ficheiro protegido preparado pelo operador. Para terminar um
+  processo parado, pede ao operador autorização para esse processo exato. Antes,
+  reconfirma a identidade do processo (PID, comando e hora de início atuais, não um
+  PID antigo) e confirma pelo recibo ou pelo estado da operação, além do código,
+  que nenhuma escrita aconteceu. Só então o operador termina esse PID, nunca o
+  grupo inteiro.
 - **Linhas coladas num terminal em modo canónico** são cortadas por volta dos
   4096 bytes. Um JSON grande (por exemplo um JWKS com certificados) chega
   truncado e falha a validação. Reduz ao necessário (só as chaves públicas),

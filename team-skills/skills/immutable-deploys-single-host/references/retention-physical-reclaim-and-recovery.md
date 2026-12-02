@@ -7,9 +7,11 @@ não define uma quantidade universal e não substitui backups.
 ## Distinguir auditoria de recuperação
 
 Protege a atual, os predecessores verificados exigidos pela política e qualquer
-release ainda necessária a processos, units, timers, pedidos pendentes, pull
-steps do orquestrador, observadores e recuperação executável. Inclui DEV: uma
-plataforma ainda não migrada pode ter registos e layout anteriores ao engine.
+release ainda necessária a processos, units, timers, pedidos pendentes, passos de
+um orquestrador que faça pull de código a partir da release, observadores e
+recuperação executável. Inclui todos os ambientes do host (por exemplo,
+não-produção): um ambiente ainda não migrado pode ter registos e layout anteriores
+ao mecanismo de deploy atual.
 Configuração nova ausente não demonstra que a instalação antiga não existe.
 
 Uma referência histórica a um SHA não obriga por si só a conservar os binários.
@@ -24,7 +26,9 @@ Classifica cada documento pela semântica e pelos consumidores do seu formato:
 - **Desconhecido:** falta provar qual dos casos se aplica. Protege provisoriamente
   o âmbito que pode depender dele e pede classificação, sem chamar-lhe auditoria.
 
-Verifica código e configuração de rollback, recovery, forecast e verificadores.
+Verifica código e configuração dos mecanismos de rollback e recuperação, das
+ferramentas de previsão de capacidade ou de espaço (se existirem) e dos
+verificadores que leem o histórico de releases.
 Um histórico que é percorrido para selecionar recuperação tem efeito operacional;
 um histórico apenas apresentado num relatório não tem o mesmo efeito. Não
 altera nem apaga recibos para conseguir candidatos.
@@ -57,18 +61,20 @@ Reflinks, compressão, snapshots e contabilidade do filesystem podem alterar o
 reclaim real. Chama ao resultado uma estimativa e mede espaço disponível antes e
 depois da operação autorizada. Um plano com caminhos e bytes não é autorização.
 
-## Evidência e limites
+## Origem e limites
 
-Em 30/10/2026, num host Linux com releases locais, proteger todo o histórico de
-recibos deixava zero candidatos em oito componentes PROD. A classificação inicial
-identificou 149 releases PROD protegidas apenas por histórico e seis DEV ainda
-sem identidade resolvida. A medição de 155 caminhos contou 2 106 998 inodes e
-68 991 909 888 bytes alocados, sem links externos ou retenções por processos
-identificados nessa leitura. Os 44 documentos de manutenção/preview continuavam
-por classificar: o resultado explicitava `removal_plan_ready=false` e zero
-remoções. Logo, espaço medido não era espaço aprovado para apagar.
+Ilustração anonimizada de um caso de origem num host Linux com releases locais:
 
-A primeira versão do medidor excedeu o orçamento da sua base auxiliar; a seguinte
-limitou o índice aos inodes partilhados. Este caso justifica medir o custo do
-inventário, não assumir que todo medidor precise dessa implementação. Os números
-são a amostra de 30/10, não uma política nem uma previsão para outro host.
+- proteger todo o histórico de recibos deixou zero candidatos à remoção em todos os
+  componentes de produção;
+- releases protegidas só por histórico e releases de outro ambiente ainda sem
+  identidade resolvida tiveram de ser classificadas antes de qualquer plano;
+- a medição de espaço e inodes não encontrou links externos nem retenções por
+  processos, mas espaço medido não era espaço aprovado para apagar;
+- documentos de manutenção ainda por classificar bloquearam o plano de remoção,
+  que reportou explicitamente zero remoções;
+- a primeira versão do medidor excedeu o orçamento da sua base auxiliar; a
+  seguinte limitou o índice aos inodes partilhados. Mede o custo do próprio
+  inventário.
+
+É uma amostra de um host, não uma política nem uma previsão para outro.
