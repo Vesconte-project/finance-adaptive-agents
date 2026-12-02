@@ -1,24 +1,16 @@
 # Evidence (2026-12-01)
 
-Compact tables behind the decision table; vendor statements that route are in section 4.
+Compact tables behind the Layer 2 placement ([placement.md](placement.md)); vendor statements that
+route are in section 4.
 Tags: **[V]** vendor-reported, **[I]** independent,
 **[L]** public leaderboard, submitter not verified, **[S]** station data. Every number is as fetched
 on 2026-12-01; re-fetch before reuse (see [update-procedure.md](update-procedure.md)).
 
-## 1. What is available to the station
+## 1. Availability and prices
 
-From `orchestrator_capabilities` (2026-12-01):
-
-| Provider instance | Models | Notes |
-| --- | --- | --- |
-| `claudeAgent` (Claude) | Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5 (+10 omitted) | effort low/medium/high/xhigh/max/ultrathink; extra options `ultracode`, `fastMode` (Opus, Fable) |
-| `codex_3912f50c…` ("ChatGPT - Francisco", "cf") | GPT-6.2 Sol / Astra, GPT-6.1 Terra / Sol, GPT-6 Astra / Sol / Luna, GPT-5.6 Sol / Terra / Luna | reasoningEffort low…ultra; Luna has no `ultra` |
-| `codex` ("luis sub", "ls") | same family | |
-| `codex_sbx` ("Codex (sbx)") | same family, isolated implementer | opt-in mode |
-| Cursor, Grok, OpenCode, Antigravity, fx, Kiro, Muse, Pi | disabled | Gemini 4, Muse and Kimi appear below only as reference points |
-
-Station routing rule (founder 28–30/11, memory): Codex cf, then ls, while they have tokens; Claude
-is the last-resort budget and is used when both Codex accounts report out of credits.
+Which accounts and models the station has, and the preference order, are in
+[roster.md](roster.md); placement into tiers is in [placement.md](placement.md). This file keeps the
+numbers behind them.
 
 Prices per million tokens (input / output; cache read):
 
@@ -199,3 +191,4 @@ Sonnet 5.5 12/12/20/24%. Small N, one lab; direction is clear, magnitudes are no
 | Date | Change | Evidence | Founder saw it |
 | --- | --- | --- | --- |
 | 2026-12-01 | First version of the table | this file | on the PR that adds the Skill |
+| 2026-12-02 | Restructured into three layers: provider-neutral capability table (SKILL.md), dated model placement (placement.md), provider roster and capacity self-check (roster.md); Claude first while it has quota; Astra placed `strong-reasoning`, not frontier; monthly refresh recorded, not scheduled | founder feedback 2026-12-01/02; sections 2.1–2.5 | on PR #31 |
