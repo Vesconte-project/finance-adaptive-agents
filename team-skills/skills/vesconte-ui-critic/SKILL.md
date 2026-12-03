@@ -157,6 +157,11 @@ before and still break the site: the before can share the same flaw.
 5. **One thing, one name, one mark.** Along that path, flag any object with two names and any
    mark with two meanings (a dashed ring meaning "Partly" on one tab and "Cancelled" on the
    next) → 2, or 3 when it sits in navigation.
+6. **A control with one option does not render** (FV-29). A tab row, segmented control, select
+   or switcher with fewer than two options on screen → 3: with one option the page title says
+   where the reader is. A control that changes some content (a detail level, a "New …" action)
+   placed in a section's navigation instead of next to the content it changes → 3. Check every
+   audience: a row with two tabs for admins can have one for everyone else.
 
 Why (2026-12-02): critics passed a thesis page with two stacked tab rows and an "Alerts" tab that
 collided with the site's Alerts, because each judged one unit against its before and both

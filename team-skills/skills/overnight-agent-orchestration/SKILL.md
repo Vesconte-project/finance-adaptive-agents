@@ -1,6 +1,6 @@
 ---
 name: overnight-agent-orchestration
-description: Coordenar vários agentes de implementação sem o dono presente (por exemplo durante a noite), quando o coordenador delega unidades de trabalho, revê e faz merge dentro de uma autorização explícita, gere contas de modelo que esgotam e deixa um relatório para a manhã. Não para uma tarefa única feita pelo próprio agente nem para decidir autorizações que o dono não deu.
+description: Coordenar vários agentes de implementação sem o dono presente (por exemplo durante a noite), quando o coordenador delega unidades de trabalho, revê e faz merge dentro de uma autorização explícita, gere contas de modelo que esgotam, a carga da máquina, agentes que parecem parados e recursos órfãos, e deixa um relatório para a manhã. As regras de carga, triagem e órfãos valem também com o dono presente. Não para uma tarefa única feita pelo próprio agente nem para decidir autorizações que o dono não deu.
 ---
 
 # Orquestrar agentes de implementação na ausência do dono
@@ -12,7 +12,9 @@ integrado, decisões registadas e uma lista curta do que só ele pode fazer.
 
 **Evidência.** Uma noite de coordenação (2026-11) com agentes Codex e Claude delegados por um
 orquestrador local: 13 PRs integrados num repositório de governança e 11 em repositórios de
-produto, duas contas esgotadas e vários agentes mortos a meio. Ver
+produto, duas contas esgotadas e vários agentes mortos a meio. Um dia de vários agentes com o
+dono presente (2026-12) deu as regras de carga da máquina, triagem e órfãos, que valem também
+com o dono presente. Ver
 [references/casos-2026-11.md](references/casos-2026-11.md).
 
 ## 1. Fixa a autorização antes de começar
@@ -26,6 +28,13 @@ Autorização dada numa frase solta perde-se na compactação do contexto; escri
 Quando o dono diz "decide tu" para um âmbito, decide e regista a razão. Quando os critérios que
 ele fixou não são todos cumpridos, não decides: preparas opções com recomendação e passas a
 outro trabalho. **Nunca pares todo o trabalho por um único bloqueio.**
+
+Um "decide tu" geral cobre as decisões de produto e de gosto que estavam em aberto quando o
+dono o disse. Não cobre gastos (compras, licenças, planos pagos), questões jurídicas
+(aconselhamento, exibição pública de dados licenciados), instalações em produção, segurança,
+credenciais, dados irreversíveis nem o que o dono disse que quer ver: essas continuam com o dono
+ou com quem opera o ambiente. Prepara-as com recomendação, regista que esperam por ele e
+avança no resto.
 
 **Condições de paragem.**
 
@@ -45,6 +54,23 @@ outro trabalho. **Nunca pares todo o trabalho por um único bloqueio.**
   liga e desliga). Os outros não lhe tocam.
 - Verificações sem código (hipóteses de segurança, leitura de configuração) correm em paralelo
   com a implementação e alimentam os pedidos seguintes.
+
+**Orçamento da máquina.** Numa máquina de desenvolvimento partilhada (um portátil), o limite é
+a máquina, não o número de unidades prontas. Fixa o orçamento a partir da memória da máquina e
+do limite de tempo que o ambiente impõe a trabalho em segundo plano, e escreve-o nos pedidos:
+
+- por unidade, no máximo um servidor de aplicação e uma execução de testes de browser de cada
+  vez, em portas livres;
+- provas pesadas (ensaios completos de esquema, bases de dados grandes) que não cabem no
+  orçamento vão para a CI ou para quem opera o ambiente que elas provam;
+- cada trabalho em segundo plano fica bem abaixo do limite de tempo do ambiente; se não cabe, o
+  agente para e reporta. Um ensaio cortado a meio desperdiça a execução inteira (um corte aos
+  30 minutos chegou depois de a migração estar aplicada e antes de o resultado ficar escrito);
+- poucos agentes em simultâneo. Exemplo de um portátil de 15 GB com corte aos 30 minutos:
+  cerca de três agentes, no máximo dois com interface pesada, nenhuma base de dados em
+  contentor nem ensaio completo de esquema, nada em segundo plano acima de cerca de 20 minutos;
+- antes de qualquer passo que deva demorar mais de cerca de 15 minutos, o agente diz numa
+  mensagem visível o que vai correr e quanto tempo espera, para que ninguém o tome por parado.
 
 ## 3. Escreve pedidos autossuficientes
 
@@ -147,7 +173,28 @@ Contas usadas pela infraestrutura de agentes são contas próprias (de pipeline)
 contas pessoais do dono nem entradas por «Sign in with GitHub» pessoal: enquanto os agentes
 partilham o utilizador do host, leem os tokens de sessão guardados em disco.
 
-## 6. Agentes mortos e reservas presas
+## 6. Agentes parados, mortos e recursos órfãos
+
+**Antes de cancelar um agente que "parece parado", faz a triagem.** Lê as últimas atividades
+do agente e a árvore de processos (`ps`): uma espera bloqueante pela CI, testes de browser
+contra um build de produção ou um ensaio longo de base de dados parecem inatividade e não o
+são. Só então decide. O dono tomou duas vezes por parado um agente que estava a trabalhar; um
+deles foi parado a meio de um ensaio de esquema relançado depois de um corte aos 30 minutos,
+porque não havia forma de ver o que fazia (por isso o aviso de passos longos na secção 2).
+
+**Varredura de órfãos no fim de cada unidade.** Agentes que terminam ou são parados deixam
+contentores e processos a correr (um contentor de testes de browser ficou 29 horas ligado; uma
+base de dados de prova sobreviveu ao agente parado). Quando uma unidade acaba, lista os
+contentores (`docker ps`) e os processos de agentes, inspeciona cada um e remove só o que
+consegues atribuir, pela etiqueta ou pela sessão registada, a uma unidade terminada. Terminada
+quer dizer registada como terminada pelo ambiente (handoff ou resultado) ou parada por ti, nunca
+inferida por inatividade ou por um PID ausente. O que não consegues atribuir (sem etiqueta, do
+operador, de outro projeto) fica intacto e vai para o relatório. Checkouts, reservas e
+concessões (leases) ficam fora da varredura e seguem a recuperação do ambiente. Pede aos agentes
+que etiquetem os contentores com a sua sessão ou unidade. A correção estrutural (limpeza feita
+pelo próprio ambiente ao fechar a sessão) é trabalho de plataforma; regista-a como tal.
+
+### Agentes mortos e reservas presas
 
 Se o ambiente regista reservas ou checkouts por agente, uma reserva cuja sessão morreu continua
 reservada. Não a adoptes nem apagues o checkout sem o procedimento de recuperação do ambiente.
@@ -181,4 +228,5 @@ outros contornos verificados.
 ## Quando não aplicar
 
 Uma tarefa que o próprio agente faz de uma vez; trabalho em que o dono está presente para cada
-decisão; qualquer passo de produção, credenciais ou dinheiro, que esta Skill não autoriza.
+decisão (as secções 2, sobre a carga da máquina, e 6 continuam a aplicar-se); qualquer passo
+de produção, credenciais ou dinheiro, que esta Skill não autoriza.
