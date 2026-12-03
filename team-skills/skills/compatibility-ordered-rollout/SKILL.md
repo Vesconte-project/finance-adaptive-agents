@@ -46,7 +46,7 @@ e autorização para correr os seus testes (num ambiente de teste, nunca em prod
 os testes de contrato ou de política contra a mudança (a versão candidata do produtor, ou o
 payload que ela gera) e junta o resultado ao PR. Um consumidor que reconstrói o pedido a
 partir de um modelo fixado e recusa qualquer diferença falha em todos os pedidos novos, não só
-nos raros. Nomeia o consumidor e o comando no PR, se puderes editá-lo; senão, põe-nos no
+nos raros. Nomeia o consumidor e o comando no PR, se estiveres autorizado a editá-lo; senão, põe-nos no
 relatório para um humano acrescentar. Se não puderes correr os testes, não assumas
 resultado: regista "consumidor não testado" como pré-condição em aberto, com o consumidor e
 o comando que um responsável deve correr, e recomenda que o merge espere por esse resultado.
@@ -84,13 +84,14 @@ estado instalado, o passo seguinte espera, e o relatório diz que a pré-condiç
 confirmar.
 
 Quando a leitura do estado de deploy não está disponível e o manifesto de release do repositório
-de infraestrutura é o único caminho de instalação (nada se aplica fora dele), esse repositório
-pode ainda provar uma **ausência**: se nem o manifesto no `main` nem o histórico desse ficheiro
-registam a versão N (de esquema, de componente) e o seu gate, N não está instalada, e tudo o que
-depende dela espera. Isto prova "não instalado", nunca "instalado": a presença no manifesto só
-diz que a instalação é possível. Regista a conclusão num sítio durável (comentário no issue,
-resultado registado da unidade) com o commit do manifesto que leste, em vez de a deixar na
-conversa.
+de infraestrutura é o único caminho de instalação (nada se aplica fora dele, segundo a
+documentação do projeto ou um responsável), esse repositório pode ainda provar uma
+**ausência**: se nem o manifesto no `main` nem o histórico desse ficheiro registam a versão N
+(de esquema, de componente), N não está instalada, e tudo o que depende dela espera. Isto prova
+"não instalado", nunca "instalado": a presença no manifesto só diz que a instalação é possível.
+Indica o commit do manifesto que leste. Se estiveres autorizado a escrever no issue ou no
+registo do projeto, regista lá a conclusão em vez de a deixar na conversa; senão, põe-na no
+relatório com o sítio onde deve ficar registada.
 
 ## 4. Quando o merge instala e a infraestrutura não
 
@@ -98,7 +99,8 @@ Repositórios com deploy automático no merge e infraestrutura instalada à mão
 caminho selado com janela) avançam a ritmos diferentes. Um PR de aplicação que depende de
 código de infraestrutura ainda não instalado **fica por integrar**, mesmo com CI verde: o
 merge seria a instalação. Fica elegível para merge logo depois de confirmada a
-instalação da infraestrutura; quem tem autoridade pelas regras do projeto faz o merge. Escreve a dependência no PR, se o puderes editar (senão, no relatório), para quem fizer merge.
+instalação da infraestrutura; quem tem autoridade pelas regras do projeto faz o merge. Escreve a dependência no PR, se estiveres autorizado a editá-lo (senão, no relatório), para
+quem fizer merge.
 
 ## 5. Consumidores fixados a uma release
 
@@ -106,7 +108,7 @@ Um consumidor que aponta para um diretório de release explícito (em vez do pon
 `current`) não acompanha o deploy automático do produtor: continua no código antigo sem erro.
 Inventaria esses consumidores e identifica a política de fixação do projeto: uma fixação pode
 ser intencional (reprodução exata, aprovação por release) ou só antiga. Quando a
-compatibilidade o exige, atualiza a fixação no mesmo plano, pelo caminho que a política
+compatibilidade o exige, atualiza a fixação no mesmo plano, com autorização e pelo caminho que a política
 prevê, e verifica o alvo efetivo. Seguir um ponteiro móvel (ou receber a release por
 configuração revista) é uma opção só onde a política o permite; aí evita que o próximo deploy
 dependa de alguém se lembrar.
