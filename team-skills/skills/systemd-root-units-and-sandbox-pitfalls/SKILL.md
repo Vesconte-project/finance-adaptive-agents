@@ -1,6 +1,6 @@
 ---
 name: systemd-root-units-and-sandbox-pitfalls
-description: Use when auditing or changing what a root-run systemd unit executes — its executable and ancestor directories, EnvironmentFile, root steps marked + or ! inside a sandboxed unit, or secrets passed on its command line. Not for ordinary non-root units, memory or exit-code tuning, or SSH listener checks.
+description: Use when auditing or changing what a root-run systemd unit executes — its executable and ancestor directories, EnvironmentFile, root steps marked + or ! inside a sandboxed unit, secrets passed on its command line, or host drop-ins, aliases, instance files, other unit load paths and manager environment that change the unit without editing its file. Not for ordinary non-root units, memory or exit-code tuning, or SSH listener checks.
 ---
 
 # systemd root units and sandbox pitfalls
@@ -16,6 +16,12 @@ own host before relying on it.
 
 For the details, read
 [references/root-inputs-and-privilege.md](references/root-inputs-and-privilege.md).
+To decide whether the host still runs the reviewed unit, read
+[references/host-inputs-beyond-the-unit-file.md](references/host-inputs-beyond-the-unit-file.md):
+drop-in, alias, instance and load-path overrides, the manager environment, and the rule that
+held up in review (host files must be byte-identical to the reviewed file for the same unit
+and path). Its evidence is a 2026-12 review of a read-only checker on fake host trees, checked
+against the systemd 255 man pages.
 
 ## The two rules that caught real problems
 
@@ -35,7 +41,7 @@ To find root execution paths writable by an unprivileged account:
    files/templates and `systemctl --system list-units --type=service --all --no-pager` for
    currently loaded instances, including active, failed and transient services. Reconcile the
    union by unit identity and inspect relevant templates, runtime/generated configuration and
-   drop-ins. Record command failures, access limits, version and capture time; neither listing
+   drop-ins, including prefix (`foo-.service.d/`), type (`service.d/`) and alias drop-ins. Record command failures, access limits, version and capture time; neither listing
    alone nor their union proves every short-lived service over an interval was captured.
    Recheck or use authorised lifecycle records if services can appear during the audit. A user
    manager's units run as that user; include its privileged interactions only when in scope.
