@@ -83,6 +83,15 @@ instalado aceita a chave nova num teste autorizado e sem efeitos). Se não conse
 estado instalado, o passo seguinte espera, e o relatório diz que a pré-condição está por
 confirmar.
 
+Quando a leitura do estado de deploy não está disponível e o manifesto de release do repositório
+de infraestrutura é o único caminho de instalação (nada se aplica fora dele), esse repositório
+pode ainda provar uma **ausência**: se nem o manifesto no `main` nem o histórico desse ficheiro
+registam a versão N (de esquema, de componente) e o seu gate, N não está instalada, e tudo o que
+depende dela espera. Isto prova "não instalado", nunca "instalado": a presença no manifesto só
+diz que a instalação é possível. Regista a conclusão num sítio durável (comentário no issue,
+resultado registado da unidade) com o commit do manifesto que leste, em vez de a deixar na
+conversa.
+
 ## 4. Quando o merge instala e a infraestrutura não
 
 Repositórios com deploy automático no merge e infraestrutura instalada à mão (ou por um

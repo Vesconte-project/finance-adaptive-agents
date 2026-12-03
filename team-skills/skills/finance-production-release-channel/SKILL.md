@@ -133,6 +133,13 @@ Re-check against finance-infra whenever you use one; if any has drifted, fix thi
   **both** pools. The pending warning is forecast-relative (Lote 10).
 - The runner identity was designed with no sudo, Docker, service secrets, or PAT; host batches
   were applied by a human with interactive sudo.
+- Platform schema versions: `deploy/finance-operations/manifest.json` on `finance-infra` `main`
+  registers each platform schema apply step. When the deploy state cannot be read, that file
+  bounds what can be installed, provided nothing was applied outside it (host batches are applied
+  by hand; check the batch records too). Example, not current state: on 2026-12-02 (`main`
+  8e3b418) the latest registered apply was V13, so V14 was not installed and every backend
+  release that needed V14 waited for it. Record such a finding in the Linear issue and the
+  station's `work result`, not only in chat.
 
 ## Stop conditions
 

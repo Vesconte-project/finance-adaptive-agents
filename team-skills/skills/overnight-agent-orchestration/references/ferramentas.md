@@ -29,3 +29,15 @@ estação). Não são universais: confirma no teu ambiente e usa só os que corr
   reenvia de dentro do WSL o endereço de retorno que o dono colar. O código é de uso único e
   expira depressa: não o guardes, registes nem reencaminhes para outro sítio.
 - **«Não está instalado»** só depois de confirmar que uma imagem Docker já não resolve.
+- **Corrigir a CI de um PR já aberto** numa estação que liga cada entrega à execução que a
+  publicou: um checkout novo não pode simplesmente fazer push para o ramo do PR. Rota que
+  funcionou: (1) terminar a tarefa, deixando o commit no seu ramo; (2) registar o handoff do PR
+  sem execução associada; (3) retomar a unidade (`resume`) com a revisão atual; (4) abrir uma
+  tarefa gerida nova e fazer merge do ramo atual do PR no ramo atribuído; (5) publicar para o
+  mesmo PR com o caminho de continuação guardado (URL do PR e head esperado). Recusas vistas
+  pelo caminho, cada uma a indicar o passo saltado: entrega de continuação sem registo
+  (`recorded_continuation_delivery_required`), entrega que não corresponde ao ramo e
+  repositório da execução associada, e falta de reserva de escritor
+  (`current_writer_reservation_required`) depois de o wrapper ser morto pelo limite de 30
+  minutos. Segue a ordem; não contornes a recusa. O procedimento canónico é o da documentação
+  da estação; isto é o caminho observado.
