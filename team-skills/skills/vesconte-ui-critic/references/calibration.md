@@ -141,6 +141,22 @@ another page, or a day that moves with the reader's zone, is a finding.
 Rule: `design-system.md` "Dates"; `lib/format-date.ts`; playbook "Future: locale-aware dates
 and languages".
 
+**2026-12-02 · Model Lab top bar, every navigation control** · direction (FV-29)
+> não gosto de continuar a ter ai a tab quando não tem significado, tipo nem dá para
+> escolher... e depois nem gosto da posição onde está esses guided, advanced,... e para lançar
+> novos. tipo fica mal quando fazemos scroll e tudo isso. investiga lá isso
+
+His screenshot: one bar on `/lab` with a single underlined tab, "Theses", on the left, and
+Guided/Advanced, the allowance and "New thesis" on the right.
+Gist: a tab that cannot be chosen means nothing; Guided/Advanced and New thesis are in the
+wrong place; the bar looks bad on scroll. On his delegation the orchestrator chose option A
+(controls where they act) and generalised his objection to every navigation control.
+Calibration point: a one-option tab row, segmented control or select is a finding even when it
+is tidy and labelled; so is a control that changes one block sitting in the section's bar.
+Rule: a navigation control with fewer than two options does not render; a control that changes
+content sits next to that content. `design-system.md` "Navigation";
+`tests/navigation-choice.test.ts`; critic pass H item 6.
+
 ## Rejected
 
 **2026-11-30 · redesign wave 1 (states, personal area, markets, signals)** · rejected (FV-10)
@@ -240,7 +256,8 @@ Rule produced: critic pass H (section 3 H). Where the rule now lives: `SKILL.md`
 ## Gaps
 
 The 2026-12-02 Model Lab IA verdict now carries the founder's verbatim words; its FV number is
-still pending. Replace "FV pending" with the number when finance-frontoffice
+still pending (checked 2026-12-03: `founder-verdicts.md` on main runs to FV-29 and has no entry
+for it). Replace "FV pending" with the number when finance-frontoffice
 `docs/design/founder-verdicts.md` on main records it.
 
 The founder's nitpicks on the accepted wave are still to come; record each with his words and

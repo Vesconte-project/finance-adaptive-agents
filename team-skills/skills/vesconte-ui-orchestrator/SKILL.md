@@ -111,9 +111,15 @@ produced PRs #154–#160 at 5–30M each. Rules:
    long logs to files and grep them; never cat them.
 5. **Fresh agents for new rounds.** After a rate limit or for a fix round, start a new agent
    from the branch with a short summary; never resume an agent with a bloated context.
-6. **Parallelism fits the machine.** At most two heavy UI units (dev server plus Playwright) at
-   once on the 15 GB laptop; one Next server per unit; reuse installed `node_modules` where the
-   station allows.
+6. **Parallelism fits the machine** (brief rule; ENG-335 investigates a measured budget). At
+   most two heavy UI units (dev server plus Playwright) and about three agents at once on the
+   15 GB laptop; per unit one Next server and one Playwright run at a time, on free ports; reuse
+   installed `node_modules` where the station allows. No Docker databases or full-schema
+   rehearsals on the laptop: heavy proofs go to CI or to the server operator. No background job
+   over about 20 minutes: stop and report. Before any step expected to take over about 15
+   minutes, the agent says in a visible message what it is and how long it should take
+   (2026-12-02: the founder twice took a working agent for idle, and stopped a schema rehearsal,
+   relaunched after a 30-minute cut, that he could not read).
 7. **Cost reporting and stop.** Every unit report states approximate token use (calls and
    context). Stop any unit that passes about 40M tokens or 2 h without a contact sheet, and ask
    the founder before continuing.
@@ -134,6 +140,15 @@ produced PRs #154–#160 at 5–30M each. Rules:
   subscription); a choice between directions; anything he said he wants to see.
 - Decide yourself, recorded with a reason: critic recommendations that apply existing rules,
   copy within budgets, IA cleanup consistent with recorded decisions.
+- **A taste objection ("investiga lá isso") gets a research-only unit, then options.** It reports
+  the current behaviour, cites how comparable products solve it, and returns one page with
+  options A, B, C, one marked recommended. On 2026-12-02 (FV-29) the Lab bar options page, citing
+  Linear, GitHub, Vercel, Notion, W&B and QuantConnect, got his answer: he delegated, and the
+  orchestrator chose the recommended A. Method: `prior-art-before-design`.
+- "Vai como achares melhor" (2026-12-02) delegates the product and taste decisions that were open
+  when he said it: those become orchestrator calls, decided and recorded with a reason. Money
+  (purchases, data licences), legal (counsel), production installs, security, irreversible data
+  and anything he said he wants to see stay with him or the server operator even then.
 
 ## 6. Contact sheets
 
@@ -157,6 +172,12 @@ produced PRs #154–#160 at 5–30M each. Rules:
 4. CI lessons from 2026-12-01: browser QA needed more shards (2 → 4) to fit its time budget;
    review-only screenshot specs and specs that create Clerk users stay opt-in.
 5. When the tracker refuses new issues, list the gaps in the PR and tell the founder.
+6. When a unit ends, sweep orphans: list `docker ps` and the agents' processes, inspect each, and
+   remove only what its label or recorded session ties to a unit the station records as finished
+   or that you stopped (never inferred from idleness). Anything you cannot attribute is left
+   alone and reported; checkouts and leases follow station recovery. Agents label their
+   containers with their session (2026-12-02: a Playwright container from a "before" capture had
+   been up 29 h). Station-side cleanup is ENG-335.
 
 ## 8. The learning loop
 
@@ -166,7 +187,14 @@ the next round:
 1. an entry in finance-frontoffice `docs/design/founder-verdicts.md`, following its "How to
    add a verdict": the next FV number, verdict, screen, his words verbatim in Portuguese, a
    one-line English gist, what changed, the rule, evidence. Your own calls on his delegation
-   go under its "Orchestrator calls", never as verdicts;
+   go under its "Orchestrator calls", never as verdicts. **Parallel branches collide on "the
+   next number"** (FV and decision IDs alike): in the round-4 units (2026-12-01/02) two
+   branches reached for FV-22; one numbered from FV-25 because FV-22–24 were held on an
+   unpublished branch, and appends at the same end of the file cost three conflict resolutions
+   on 2026-12-02. Either reserve a range per unit in the brief (unit A FV-30–34, unit B
+   FV-35–39) or have builders write `FV-NEXT` and number at merge, in merge order (until the
+   repo's "How to add a verdict" says the same, state it in the brief). Neither avoids the
+   append conflicts; expect to resolve them at merge;
 2. the rule in `docs/design/design-system.md` or `playbook.md`, and in the copy lint or a test
    when code can check it;
 3. a dated calibration example in `vesconte-ui-critic/references/calibration.md` through a
@@ -211,4 +239,4 @@ A brief that asks for explanatory sentences; two branches editing PromptPanel or
 `state-copy.ts`; a critic reusing the builder's screenshots; one critic pass reused after a
 fix round; a third fix round nobody announced; a contact sheet with seven questions; a PR
 opened before the founder saw the screens; a founder verdict that lives only in the chat; a
-wave closed without a retro; a unit with no effort or model line in its brief; a lead agent running builders; a Monitor or heartbeat; a unit past 40M tokens or 2 h with no contact sheet.
+wave closed without a retro; two branches adding the same FV number; a unit with no effort or model line in its brief; a lead agent running builders; a Monitor or heartbeat; a unit past 40M tokens or 2 h with no contact sheet.
