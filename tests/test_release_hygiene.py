@@ -121,6 +121,7 @@ def test_canonical_skill_catalog_is_safe_and_portable():
         ("registry-selection-changes", "registry-selection-changes", "active"),
         ("research-dispatch-transport-boundary", "research-dispatch-transport-boundary", "active"),
         ("research-job-quota-ledger", "research-job-quota-ledger", "active"),
+        ("root-git-in-untrusted-checkouts", "root-git-in-untrusted-checkouts", "active"),
         ("shipping-on-time-with-gates", "shipping-on-time-with-gates", "active"),
         ("stateful-service-migrations", "stateful-service-migrations", "active"),
         ("stripe-entitlement-reconciliation", "stripe-entitlement-reconciliation", "active"),
@@ -334,6 +335,20 @@ def test_canonical_skill_catalog_is_safe_and_portable():
         )
         assert ui_candidate.name == ui_skill_id
         assert len(skills[ui_skill_id].skill_text.splitlines()) <= 260
+    root_git = flat(skills["root-git-in-untrusted-checkouts"].skill_text)
+    assert "`safe.directory` over another account's checkout is a privilege escalation" in root_git
+    assert "`-c protocol.allow=never` alone is not enough" in root_git
+    assert "Do not pin `GIT_DIR`, which switches the ownership check off." in root_git
+    assert "**Before the first Git call, check every component and every entry under `.git`, files included.**" in root_git
+    for reference in ("attack-paths-and-git-behaviour.md", "checks-invocation-and-tests.md"):
+        assert reference in root_git
+        assert (ui_skill_dir / "root-git-in-untrusted-checkouts/references" / reference).is_file()
+    systemd_root = flat(skills["systemd-root-units-and-sandbox-pitfalls"].skill_text)
+    assert "host-inputs-beyond-the-unit-file.md" in systemd_root
+    assert "byte-identical to the reviewed file for the same unit and path" in systemd_root
+    assert (
+        ui_skill_dir / "systemd-root-units-and-sandbox-pitfalls/references/host-inputs-beyond-the-unit-file.md"
+    ).is_file()
     dify = skills["dify-workflow-operations"]
     assert "Workspace-dependent" in dify.skill_text
     assert "trace-repair.md" in dify.skill_text
