@@ -69,15 +69,18 @@ def test_canonical_skill_catalog_is_safe_and_portable():
         ("codex-mcp-project-scope", "codex-mcp-project-scope", "active"),
         ("compatibility-ordered-rollout", "compatibility-ordered-rollout", "active"),
         ("credential-source-cutovers", "credential-source-cutovers", "active"),
+        ("delegating-to-subagents", "delegating-to-subagents", "active"),
         ("deploy-outcome-visibility", "deploy-outcome-visibility", "active"),
         ("diagnose-host-failures", "diagnose-host-failures", "active"),
         ("dify-workflow-operations", "dify-workflow-operations", "active"),
+        ("documentation-code-drift-audit", "documentation-code-drift-audit", "active"),
         ("effective-config-tracing", "effective-config-tracing", "active"),
         (
             "enforceable-invariants-for-agent-code",
             "enforceable-invariants-for-agent-code",
             "active",
         ),
+        ("fact-ledger-from-large-sources", "fact-ledger-from-large-sources", "active"),
         ("failure-mode-self-review", "failure-mode-self-review", "active"),
         ("finance-production-release-channel", "finance-production-release-channel", "active"),
         ("greenfield-host-setup", "greenfield-host-setup", "active"),
@@ -93,7 +96,9 @@ def test_canonical_skill_catalog_is_safe_and_portable():
         ("independent-review-of-agent-work", "independent-review-of-agent-work", "active"),
         ("jira-data-center-operations", "jira-data-center-operations", "active"),
         ("lets-encrypt-dns01-octodns-renewal", "lets-encrypt-dns01-octodns-renewal", "active"),
+        ("linear-notion-connector-pitfalls", "linear-notion-connector-pitfalls", "active"),
         ("mcp-api-capability-triage", "mcp-api-capability-triage", "active"),
+        ("measuring-agent-investigations", "measuring-agent-investigations", "active"),
         ("openssh-socket-activation-listeners", "openssh-socket-activation-listeners", "active"),
         ("orchestrator-runtime-ops", "orchestrator-runtime-ops", "active"),
         ("organization-resource-authorization", "organization-resource-authorization", "active"),
@@ -342,3 +347,23 @@ def test_canonical_skill_catalog_is_safe_and_portable():
     jira = skills["jira-data-center-operations"]
     assert "unknown outcome" in jira.skill_text
     assert "workflow-transitions.md" in jira.skill_text
+    for agent_practice_id in (
+        "delegating-to-subagents",
+        "documentation-code-drift-audit",
+        "fact-ledger-from-large-sources",
+        "linear-notion-connector-pitfalls",
+        "measuring-agent-investigations",
+    ):
+        practice_dir = ui_skill_dir / agent_practice_id
+        cited = set(re.findall(r"references/([A-Za-z0-9_-]+\.md)", skills[agent_practice_id].skill_text))
+        assert cited, agent_practice_id
+        for reference in cited:
+            assert (practice_dir / "references" / reference).is_file(), (agent_practice_id, reference)
+    local_marker = re.compile(
+        r"192\.168\.|/home/|/tmp/|/root/|claude\.ai/code/session|\bsession_0"
+    )
+    for skill in catalog.skills:
+        for relative_path, content in skill.files:
+            if relative_path.endswith(".md"):
+                match = local_marker.search(content.decode("utf-8"))
+                assert match is None, (skill.id, relative_path, match and match.group(0))

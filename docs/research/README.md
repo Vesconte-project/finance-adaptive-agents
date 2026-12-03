@@ -33,3 +33,14 @@ knowledge v0.1 has not been implemented in this baseline.
 See [ARTIFACT_REGISTRY.json](ARTIFACT_REGISTRY.json) for hashes, provenance,
 sensitivity, and backup status.
 
+## Agent investigation lessons, 2026-12
+
+A separate line of research measured how agents investigate a topic from a
+one-sentence goal, audit documentation against code, and read sources too large
+for one reading. It is evidence for team Skills, not for the product direction
+above, and it does not change the three stages. See
+[agent-investigation-lessons/](agent-investigation-lessons/SUMMARY.md) for the
+lessons, the canonical Skill that carries each one, the methodology, and the
+aggregate results. Its raw material stays in the organization's private
+knowledge repository; it has no entry in the artifact registry because no
+hashed archive was produced.

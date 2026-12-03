@@ -25,10 +25,8 @@ respondes a nenhuma pergunta, não resumes, não decides o que é importante nem
 "dentro do tema": outro agente fará isso depois, só a partir do registo. Se deixares um facto
 de fora, ele deixa de existir.
 
-TEMA DO REGISTO: <descrição larga do tema, com os subtemas, sistemas e termos que lhe
-pertencem; por exemplo, para uma integração de dados: fontes, rubricas e definições,
-cobertura, fornecedores e precedência, o passo nos flows, gates, a interface que mostra os
-dados, decisões e pendências associadas>. Na dúvida, extrai.
+TEMA DO REGISTO: <descrição larga do tema: os subtemas, sistemas, termos, processos e
+interfaces que lhe pertencem, e as decisões e pendências associadas>. Na dúvida, extrai.
 
 O QUE EXTRAIR — uma linha por FACTO ATÓMICO (um só facto por linha; se uma frase tem três
 pendências, são três linhas):
@@ -78,6 +76,12 @@ Não uses outra fonte além da atribuída (em particular, não leias respostas o
 anteriores sobre o mesmo tema). Não lances subagentes. Só leitura em tudo exceto no teu
 ficheiro de saída.
 ```
+
+Nota sobre o «TEMA DO REGISTO»: no registo medido, com este texto, pelo menos dois leitores
+deixaram de fora partes que julgaram fora do tema e declararam-no na cobertura. Dar um tema e
+proibir que se julgue o tema é contraditório. Se a fonte mistura temas, mantém o tema só como
+orientação de onde procurar e confere nas linhas de cobertura se algum leitor declarou
+exclusões; se não precisas dele, retira-o.
 
 ## Reconciliador
 

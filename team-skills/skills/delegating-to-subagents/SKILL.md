@@ -1,6 +1,6 @@
 ---
 name: delegating-to-subagents
-description: Delegar trabalho em subagentes a partir de uma sessão coordenadora (implementação em paralelo, leitura ou extração em massa, revisão independente seguida de correção), quando é preciso dividir a posse de ficheiros, escrever pedidos curtos, lançar por vagas dentro do limite de agentes simultâneos e aceitar o que volta sem confiar no auto-relato. Inclui o que tornar mecânico na receção de uma investigação delegada e onde pôr esse rigor. Não para uma tarefa que o próprio agente faz de uma vez, nem para decidir merges, contas de modelo ou autorizações na ausência do dono.
+description: Delegar trabalho em subagentes a partir de uma sessão coordenadora com o dono presente ou contactável, sobretudo leitura ou extração em massa, receção de uma investigação delegada (o que tornar mecânico e onde pôr o rigor) e revisão independente seguida de correção; também implementação em paralelo acompanhada pelo dono. Usa quando é preciso escrever pedidos curtos com instruções em ficheiro e resposta de uma linha, lançar por vagas dentro do limite de agentes simultâneos e aceitar o que volta sem confiar no auto-relato. Não para uma tarefa que o próprio agente faz de uma vez, nem para coordenar implementação, merges ou contas de modelo na ausência do dono (overnight-agent-orchestration).
 ---
 
 # Delegar em subagentes e aceitar o que volta
@@ -13,12 +13,12 @@ em vez de o pedir ao modelo.
 Esta Skill organiza a delegação dentro da autorização que já existe. Não autoriza push,
 merge, deploy, gastos nem escrita em sistemas externos; essas decisões continuam com o dono.
 Para coordenação sem o dono, com merges e contas de modelo, há a Skill
-`overnight-agent-orchestration`; para rever um PR ou relatório entregue,
-`independent-review-of-agent-work`; ambas opcionais, se estiverem disponíveis.
+`overnight-agent-orchestration`, opcional, se estiver disponível.
 
 **Evidência.** Dois dias de trabalho com dezenas de subagentes por sessão (2026-12): leitura
-de um tema por 29 leitores, implementação em worktrees paralelos e medições de fecho mecânico.
-Números e limites em [references/evidencia.md](references/evidencia.md).
+de um tema por 29 leitores e implementação em worktrees paralelos, sem medição comparativa.
+Observações e limites em [references/evidencia.md](references/evidencia.md); as medições do
+fecho mecânico estão em [references/fecho-mecanico.md](references/fecho-mecanico.md).
 
 ## Procedimento
 
@@ -26,14 +26,18 @@ Números e limites em [references/evidencia.md](references/evidencia.md).
    mesma base; ficheiros atribuídos sem sobreposição e escritos no pedido; commits locais. O
    coordenador junta os ramos, corre a suite completa e só depois publica, se estiver
    autorizado. Um agente só de leitura não precisa de worktree: escreve só o seu ficheiro.
+   Aqui fica só o mínimo para uma sessão que o dono acompanha; para cortar um plano em
+   unidades com dependências e integrar sem o dono, usa `overnight-agent-orchestration`, se
+   estiver disponível.
 2. **Escreve pedidos que se cumprem sem o teu histórico:** estado atual (refs, SHAs), âmbito,
    ficheiros que pode tocar, o que não fazer, como validar, e sempre «diz o que não foi
    verificado». Para trabalho em massa, as instruções vão num ficheiro e cada agente recebe
    um pedido curto com caminhos; a saída vai para ficheiro e a resposta é uma linha (estado,
    contagens), para não encher o teu contexto.
-3. **Lança por vagas.** Há um limite de agentes simultâneos (20 numa sessão observada; varia
-   com o ambiente) e limites de uso nos conectores. Primeiro os mais lentos, que são os que
-   leem por conectores. Um subagente não lança subagentes: diz-lho, e orquestra tu.
+3. **Lança por vagas.** Há um limite de agentes simultâneos (20 numa sessão observada;
+   depende do ambiente, confirma o teu) e limites de uso nos conectores. Primeiro os mais
+   lentos, que são os que leem por conectores. Quem orquestra és tu: diz a cada subagente que
+   não lance subagentes (se o ambiente o impede ou só o desaconselha, varia).
 4. **Confere a receção por script.** Ficheiro presente, formato válido, contagens iguais às
    da entrada, cada id de entrada presente uma vez, linha de cobertura presente. Relança o
    que falhe. A frase de resposta do agente não é a prova.
@@ -44,25 +48,17 @@ Números e limites em [references/evidencia.md](references/evidencia.md).
    com contexto limpo, instruído a formar opinião a partir do código e não da descrição do
    autor, classifica os achados por gravidade com um cenário concreto. Depois, um agente de
    correção confirma cada achado (reproduz ou lê o código) antes de o corrigir e diz quais
-   rejeitou e porquê.
+   rejeitou e porquê. Para o método de revisão em si, `independent-review-of-agent-work`,
+   se estiver disponível.
 7. **Integra e reporta estados separados:** implementado, revisto, integrado localmente,
    suite completa verde, publicado. Não digas mais do que o último estado que verificaste.
 
-## O que tornar mecânico numa investigação delegada
+## Quando recebes uma investigação delegada
 
-- **Garante por código o que tem de acontecer sempre:** cada linha extraída tem destino
-  visível (resposta ou lista do que ficou de fora, com o texto); cada fonte enumerada e não
-  lida tem motivo; cada fonte grande foi fatiada ou lida acima de um mínimo; cada veredicto
-  traz citação do outro lado. Corre tu a verificação na receção, com a tua configuração: o
-  executor não se dispensa a si próprio.
-- **Põe o rigor onde se perde mais:** volume lido e fontes enumeradas que ninguém abriu.
-  O orçamento do agente é fixo; exaustividade num sítio tira atenção dos outros. Obrigar a
-  dar conta de cada frase das fontes centrais levou a ler 12 de 197 comentários.
-- **Uma verificação garante que há veredicto, não que está certo.** Amostra e confere.
-- **Saída em duas partes:** um resumo curto para o dono, só com o que pede ação, e um anexo
-  verificável à parte. Uma resposta de 40 a 69 mil caracteres não é resposta.
-- **O que o agente exclui por âmbito aparece ao dono** numa lista curta «talvez do tema», com
-  o texto de cada item. O dono decide o âmbito.
+Se o subagente leu fontes e volta com «o que há por fazer» ou «o que está desatualizado»,
+garante por código que cada linha extraída chega ao dono ou a uma lista visível do que ficou
+de fora, e põe o rigor no volume lido e nas fontes enumeradas e não abertas. O que verificar,
+onde isso saiu pela culatra e o que foi medido: [references/fecho-mecanico.md](references/fecho-mecanico.md).
 
 ## Sinais de que a delegação falhou
 

@@ -1,6 +1,6 @@
 ---
 name: topic-investigation-depth
-description: Use when investigating or taking responsibility for a topic whose planning context is distributed across tracker issues and comments, parent or project content, wiki plans or specifications, and cited repository sources. Also use when an owner gives a one-sentence goal for such a topic without naming sources, such as "see what we have to do on topic X" or "prepare the implementation of X", and before proposing implementation phases for it. Prevents partial reading from overlooking an existing plan. Excludes explicitly preliminary backlog surveys and self-contained tasks whose requirements are fully supplied in the prompt without external planning sources.
+description: Use when investigating or taking responsibility for a topic whose planning context is distributed across tracker issues and comments, parent or project content, wiki plans or specifications, and cited repository sources. Also use when an owner gives a one-sentence goal for such a topic without naming sources, such as "see what we have to do on topic X" or "prepare the implementation of X", and before proposing implementation phases for it. A request for a topic's pending, undecided or missing items is investigation. Prevents partial reading from overlooking an existing plan. Excludes surveys the requester calls preliminary or a skim, checks of whether documentation matches code, and self-contained tasks whose requirements are fully supplied in the prompt without external planning sources.
 ---
 
 # Investigate a topic before proposing work
@@ -31,7 +31,7 @@ Before proposing phases, compare the recommendation with the existing plan: its 
 
 ## From a one-sentence goal
 
-When the owner states only a goal and expects the pending, undecided and missing items back, enumerate sources before reading, extract to a working file before summarising, give every extracted line a visible destination, and end with coverage. Read [references/goal-surveys.md](references/goal-surveys.md) for the procedure, the measured pitfalls and their limits. When a single source does not fit in one read, that reference also says when to slice it instead.
+When the owner states only a goal and expects the pending, undecided and missing items back, treat it as investigation unless the owner calls it preliminary or a skim. Enumerate sources before reading, extract to a working file before summarising, give every extracted line a visible destination, and end with coverage. Read [references/goal-surveys.md](references/goal-surveys.md) for the procedure, the measured pitfalls and their limits. When a single source does not fit in one read, that reference also says when to slice it instead.
 
 ## Match claims to coverage
 
