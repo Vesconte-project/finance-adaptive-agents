@@ -185,7 +185,8 @@ porque não havia forma de ver o que fazia (por isso o aviso de passos longos na
 **Varredura de órfãos no fim de cada unidade.** Agentes que terminam ou são parados deixam
 contentores e processos a correr (um contentor de testes de browser ficou 29 horas ligado; uma
 base de dados de prova sobreviveu ao agente parado). Quando uma unidade acaba, lista os
-contentores (`docker ps`) e os processos de agentes, inspeciona cada um e remove só o que
+contentores (por exemplo `docker ps`, se o ambiente os usa) e os processos de agentes a que
+tens acesso, inspeciona cada um e remove só o que
 consegues atribuir, pela etiqueta ou pela sessão registada, a uma unidade terminada. Terminada
 quer dizer registada como terminada pelo ambiente (handoff ou resultado) ou parada por ti, nunca
 inferida por inatividade ou por um PID ausente. O que não consegues atribuir (sem etiqueta, do
