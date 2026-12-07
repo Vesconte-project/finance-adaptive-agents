@@ -21,7 +21,7 @@ You do not need to clone this repository to consume team skills. A new user need
 Install the CLI once:
 
 ```sh
-pipx install "git+https://github.com/franciscoabadesantos/finance-adaptive-agents.git@main"
+pipx install "git+https://github.com/Vesconte-project/finance-adaptive-agents.git@main"
 ```
 
 Then enter any Git repository where you want to work and use the normal entry point:
