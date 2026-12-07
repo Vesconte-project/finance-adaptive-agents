@@ -9,10 +9,10 @@ description: Organization-private (Vesconte-project). Use when merging to main, 
 production server; it is of no use anywhere else. An agent working in one application repository
 cannot see how its merge reaches production; this Skill closes that gap.
 
-This Skill does not authorise a merge, deploy, host change, or credential change. The
-organization's governance rules (Company OS, in `Vesconte-project/company-os` `AGENTS.md`: work
-admission, human merge, human Acceptance) apply to every change; if you cannot read them, say so
-and do not treat any change as admitted.
+This Skill does not authorise a merge, deploy, host change, or credential change. The rules for
+every change are the target repository's `AGENTS.md`, and work comes from Linear issues and
+Francisco's requests. Production operations, credentials, and spending stay with Francisco unless
+he explicitly delegates them; if that repository's rules do not allow a step, do not take it.
 
 ## Source of truth and precondition
 
