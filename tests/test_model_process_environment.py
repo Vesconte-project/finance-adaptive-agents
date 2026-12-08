@@ -5,6 +5,7 @@ import json
 from importlib.util import find_spec
 import os
 from pathlib import Path
+import subprocess
 
 import pytest
 
@@ -123,3 +124,106 @@ def test_all_entry_points_launch_detached_processes(provider, host, role, custom
     assert dict(os.environ) == before
     observed = json.loads(capture.read_text())
     assert observed == expected_environment
+
+
+ASSESSMENT = {'decision': 'ready', 'summary': 'Suitable.', 'required_changes': [], 'findings': [],
+              'in_scope_exercise': 'Review DNS.', 'out_of_scope_exercise': 'Tune SQL.'}
+PROMPT = 'synthetic assessment prompt'
+
+
+def _assess(provider, monkeypatch, runner):
+    """Run one assessor against a fake subprocess runner and return the model call it made."""
+    calls = []
+
+    def fake_run(command, **kwargs):
+        if command[0] == 'git':
+            return subprocess.CompletedProcess(command, 0)
+        calls.append((command, kwargs))
+        return runner(command, kwargs)
+
+    monkeypatch.setattr(skill_quality, 'assessment_prompt', lambda candidate: PROMPT)
+    monkeypatch.setattr(skill_quality.subprocess, 'run', fake_run)
+    try:
+        return getattr(skill_quality, 'assess_with_' + provider)(object(), 'fake-' + provider, timeout_seconds=7), calls
+    finally:
+        assert len(calls) == 1
+
+
+def _answer(command, kwargs):
+    if '--output-last-message' in command:
+        Path(command[command.index('--output-last-message') + 1]).write_text(json.dumps(ASSESSMENT))
+        return subprocess.CompletedProcess(command, 0, '', '')
+    body = {'structured_output': ASSESSMENT} if '--json-schema' in command else ASSESSMENT
+    return subprocess.CompletedProcess(command, 0, json.dumps(body), '')
+
+
+def test_codex_assessment_sends_the_prompt_on_stdin_like_the_selector(monkeypatch):
+    assessment, [(command, kwargs)] = _assess('codex', monkeypatch, _answer)
+    assert assessment.decision == 'ready'
+    assert command[-1] == '-'
+    assert PROMPT not in command
+    assert kwargs['input'] == PROMPT
+    assert 'stdin' not in kwargs  # subprocess.run turns input= into its own pipe
+    assert kwargs['timeout'] == 7
+
+
+@pytest.mark.parametrize('provider', ['claude', 'copilot'])
+def test_argument_prompt_assessors_do_not_inherit_the_callers_stdin(provider, monkeypatch):
+    assessment, [(command, kwargs)] = _assess(provider, monkeypatch, _answer)
+    assert assessment.decision == 'ready'
+    assert PROMPT in command
+    assert kwargs['stdin'] is subprocess.DEVNULL
+    assert 'input' not in kwargs
+
+
+@pytest.mark.parametrize('provider', SELECTOR_HOMES)
+def test_assessment_timeout_names_selector_limit_and_what_to_check(provider, monkeypatch):
+    def time_out(command, kwargs):
+        raise subprocess.TimeoutExpired(command, kwargs['timeout'], stderr=b'warming up\nstream disconnected\n')
+
+    with pytest.raises(skill_quality.SkillAssessmentUnavailable) as error:
+        _assess(provider, monkeypatch, time_out)
+    message = str(error.value)
+    assert message.startswith(f'isolated {provider.capitalize()} assessment is unavailable: the {provider} selector ')
+    assert "'fake-" + provider + "' for 7 seconds" in message
+    assert SELECTOR_HOMES[provider][1] in message
+    assert 'stream disconnected' in message and 'warming up' not in message
+    assert PROMPT not in message
+
+
+def test_assessment_missing_executable_names_the_executable(monkeypatch):
+    def missing(command, kwargs):
+        raise FileNotFoundError(2, 'No such file or directory', command[0])
+
+    with pytest.raises(skill_quality.SkillAssessmentUnavailable, match="'fake-codex' executable was not found"):
+        _assess('codex', monkeypatch, missing)
+
+
+@pytest.mark.parametrize('provider', SELECTOR_HOMES)
+def test_assessment_finishes_while_the_callers_stdin_is_an_open_pipe(provider, tmp_path, monkeypatch):
+    """An agent runs the CLI with stdin held open; the child must still see end of input."""
+    seen = tmp_path/'stdin.txt'
+    executable = tmp_path/provider
+    executable.write_text(
+        '#!/usr/bin/env python3\n'
+        'import sys, json\nfrom pathlib import Path\n'
+        f'Path({str(seen)!r}).write_text(sys.stdin.read())\n'
+        f'payload = {json.dumps(ASSESSMENT)!r}\n'
+        "if '--output-last-message' in sys.argv:\n"
+        " Path(sys.argv[sys.argv.index('--output-last-message')+1]).write_text(payload)\n"
+        + ("else: print(json.dumps({'structured_output': json.loads(payload)}))\n"
+           if provider == 'claude' else 'else: print(payload)\n')
+    )
+    executable.chmod(0o755)
+    monkeypatch.setattr(skill_quality, 'assessment_prompt', lambda candidate: PROMPT)
+    read_end, write_end = os.pipe()
+    saved = os.dup(0)
+    os.dup2(read_end, 0)
+    try:
+        assessment = getattr(skill_quality, 'assess_with_'+provider)(object(), str(executable), timeout_seconds=30)
+    finally:
+        os.dup2(saved, 0)
+        for descriptor in (saved, read_end, write_end):
+            os.close(descriptor)
+    assert assessment.decision == 'ready'
+    assert seen.read_text() == (PROMPT if provider == 'codex' else '')
