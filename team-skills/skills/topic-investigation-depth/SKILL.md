@@ -1,6 +1,6 @@
 ---
 name: topic-investigation-depth
-description: Use when investigating or taking responsibility for a topic whose planning context is distributed across tracker issues and comments, parent or project content, wiki plans or specifications, and cited repository sources. Also use before proposing implementation phases for such a topic. Prevents partial reading from overlooking an existing plan. Excludes explicitly preliminary backlog surveys and self-contained tasks whose requirements are fully supplied in the prompt without external planning sources.
+description: Use when investigating or taking responsibility for a topic whose planning context is distributed across tracker issues and comments, parent or project content, wiki plans or specifications, and cited repository sources. Also use when an owner gives a one-sentence goal for such a topic without naming sources, such as "see what we have to do on topic X" or "prepare the implementation of X", and before proposing implementation phases for it. A request for a topic's pending, undecided or missing items is investigation. Prevents partial reading from overlooking an existing plan. Excludes surveys the requester calls preliminary or a skim, checks of whether documentation matches code, and self-contained tasks whose requirements are fully supplied in the prompt without external planning sources.
 ---
 
 # Investigate a topic before proposing work
@@ -28,6 +28,10 @@ Do not assume every work item has its own issue. Project content and wiki sectio
 Read required planning documents completely. For larger surrounding logs, distinguish required documents and sections from unrelated history, and record the exact boundary of what you read. A heading index or fetched export is navigation, not completed reading.
 
 Before proposing phases, compare the recommendation with the existing plan: its sequence, dependencies, acceptance criteria and work already underway. Explain whether the recommendation implements that plan, addresses a demonstrated gap, or proposes a justified change.
+
+## From a one-sentence goal
+
+When the owner states only a goal and expects the pending, undecided and missing items back, treat it as investigation unless the owner calls it preliminary or a skim. Enumerate sources before reading, extract to a working file before summarising, give every extracted line a visible destination, and end with coverage. Read [references/goal-surveys.md](references/goal-surveys.md) for the procedure, the measured pitfalls and their limits. When a single source does not fit in one read, that reference also says when to slice it instead.
 
 ## Match claims to coverage
 
