@@ -138,8 +138,8 @@ Re-check against finance-infra whenever you use one; if any has drifted, fix thi
   bounds what can be installed, provided nothing was applied outside it (host batches are applied
   by hand; check the batch records too). Example, not current state: on 2026-12-02 (`main`
   8e3b418) the latest registered apply was V13, so V14 was not installed and every backend
-  release that needed V14 waited for it. Record such a finding in the Linear issue and the
-  station's `work result`, not only in chat.
+  release that needed V14 waited for it. Per Records, record it in a new linked Linear issue
+  and the station's `work result`.
 
 ## Stop conditions
 
