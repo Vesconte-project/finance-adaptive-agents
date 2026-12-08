@@ -35,8 +35,8 @@ para o objetivo concreto. Usa os estados do workflow existente, sem inventar
 etapas obrigatórias para tarefas simples. "Aceite" pode significar pedido em fila
 ou aprovação humana: escreve qual. Se o ambiente já tem um protocolo de resultados
 de deploy, segue-o e não cries outro no handoff. Se não tem, regista no handoff qual
-etapa a evidência disponível prova (por exemplo, recibo de instalação) e que critério
-de aceitação continua aberto (por exemplo, verificação funcional pendente).
+etapa a evidência disponível prova (por exemplo, recibo de instalação); o que falta
+provar (por exemplo, verificação funcional) é um item novo ligado.
 
 CI verde prova os checks que correram. Se o workflow já espera e valida o deploy,
 usa esse resultado e recibo; não peças uma nova bateria manual por rotina. Uma
@@ -56,14 +56,14 @@ acordo só exige que o handoff não esconda a lacuna entre essas provas.
 Segue o fluxo de registo que a equipa já usa e para o qual tens autorização de
 escrita. Se existir um gestor de tarefas (por exemplo, Linear ou Jira), usa o item
 existente para ação, responsável, dependências, estado e resultado curto, ligado
-ao PR ou à alteração revista e à evidência. Se existir uma base de conhecimento
-(por exemplo, Notion ou uma wiki), usa a página existente para contexto, razões,
-decisões e interpretação histórica. Confirma a convenção local: esses sistemas não
-são universalmente fontes de aceitação. Se nenhum destino estiver configurado ou
+ao PR ou à alteração revista e à evidência; o merge do PR que cumpre o seu
+critério fecha-o. Achado, seguimento ou resíduo é um item novo ligado, não
+comentário no existente; não cries um segundo item para a mesma ação. Se existir
+uma base de conhecimento (por exemplo, Notion ou uma wiki), usa a página existente
+para contexto, razões, decisões e interpretação histórica. Se nenhum destino
 puder ser escrito, entrega o texto do handoff e identifica o que falta registar e
-onde. Não copies um diário completo para ambos nem cries uma segunda issue
-para a mesma ação. Corrige uma afirmação antiga indicando data e âmbito da
-substituição; um comentário novo não torna toda a página atual.
+onde. Não dupliques o diário nos dois. Corrige uma afirmação antiga indicando
+data e âmbito da substituição; um comentário novo não torna toda a página atual.
 
 No handoff final, indica o que foi realmente gravado e onde. Prosa nesta conversa
 não significa ficheiro criado, PR aberto, issue atualizada ou skill distribuída.
