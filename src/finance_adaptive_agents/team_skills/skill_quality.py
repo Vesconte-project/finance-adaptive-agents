@@ -113,7 +113,7 @@ def _last_line(output: str | bytes | None) -> str:
 
 
 def _unavailable(selector: str, executable: str, error: FileNotFoundError | subprocess.TimeoutExpired) -> SkillAssessmentUnavailable:
-    """Name the selector, the limit and what the operator can check; never echo the prompt."""
+    """Name the selector, the limit and what the operator can check; never echo the command line."""
     label = f"isolated {selector.capitalize()} assessment is unavailable"
     if isinstance(error, FileNotFoundError):
         return SkillAssessmentUnavailable(
@@ -123,7 +123,7 @@ def _unavailable(selector: str, executable: str, error: FileNotFoundError | subp
     _native, override = SELECTOR_HOMES[selector]
     last = _last_line(error.stderr)
     return SkillAssessmentUnavailable(
-        f"{label}: --selector {selector} ran {executable!r} for {error.timeout:g} seconds without an answer and was stopped. "
+        f"{label}: the {selector} selector ran {executable!r} for {error.timeout:g} seconds without an answer and was stopped. "
         "It did not inherit the caller's standard input, so it was not waiting for input; the likely cause is that the CLI "
         f"could not reach its service, is not signed in for the login this command uses (its default home, or {override} when set), "
         "or the model needed longer than the limit. "

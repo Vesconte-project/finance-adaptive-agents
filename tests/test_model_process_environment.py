@@ -184,7 +184,7 @@ def test_assessment_timeout_names_selector_limit_and_what_to_check(provider, mon
     with pytest.raises(skill_quality.SkillAssessmentUnavailable) as error:
         _assess(provider, monkeypatch, time_out)
     message = str(error.value)
-    assert message.startswith(f'isolated {provider.capitalize()} assessment is unavailable: --selector {provider} ')
+    assert message.startswith(f'isolated {provider.capitalize()} assessment is unavailable: the {provider} selector ')
     assert "'fake-" + provider + "' for 7 seconds" in message
     assert SELECTOR_HOMES[provider][1] in message
     assert 'stream disconnected' in message and 'warming up' not in message
