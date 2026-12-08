@@ -9,7 +9,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from .repository import TeamSkillsError
-from .process_environment import model_environment
+from .process_environment import SELECTOR_HOMES, model_environment
 from .skill_validation import SkillCandidate
 
 
@@ -107,6 +107,31 @@ def _parse_assessment(data: object) -> SkillAssessment:
     return SkillAssessment(decision, summary.strip(), tuple(item.strip() for item in required_changes), tuple(item.strip() for item in findings), exercises[0].strip(), exercises[1].strip())
 
 
+def _last_line(output: str | bytes | None) -> str:
+    text = output.decode("utf-8", errors="replace") if isinstance(output, bytes) else output or ""
+    return text.strip().splitlines()[-1].strip() if text.strip() else ""
+
+
+def _unavailable(selector: str, executable: str, error: FileNotFoundError | subprocess.TimeoutExpired) -> SkillAssessmentUnavailable:
+    """Name the selector, the limit and what the operator can check; never echo the prompt."""
+    label = f"isolated {selector.capitalize()} assessment is unavailable"
+    if isinstance(error, FileNotFoundError):
+        return SkillAssessmentUnavailable(
+            f"{label}: the {executable!r} executable was not found on PATH. "
+            f"Install the {selector} CLI or choose another --selector."
+        )
+    _native, override = SELECTOR_HOMES[selector]
+    last = _last_line(error.stderr)
+    return SkillAssessmentUnavailable(
+        f"{label}: --selector {selector} ran {executable!r} for {error.timeout:g} seconds without an answer and was stopped. "
+        "It did not inherit the caller's standard input, so it was not waiting for input; the likely cause is that the CLI "
+        f"could not reach its service, is not signed in for the login this command uses (its default home, or {override} when set), "
+        "or the model needed longer than the limit. "
+        + (f"Last line it wrote to stderr: {last[:500]} " if last else "It wrote nothing to stderr. ")
+        + f"Check that the {selector} CLI answers a one-line prompt non-interactively in this shell, then retry or choose another --selector."
+    )
+
+
 def assess_with_codex(candidate: SkillCandidate, executable: str = "codex", timeout_seconds: int = 300) -> SkillAssessment:
     """Run one fresh Codex process with no working tree or tool access."""
     prompt = assessment_prompt(candidate)
@@ -126,13 +151,16 @@ def assess_with_codex(candidate: SkillCandidate, executable: str = "codex", time
                 [
                     executable, "exec", "--ephemeral", "--sandbox", "read-only", "--ignore-user-config",
                     "--ignore-rules", "--output-schema", str(schema_path), "--output-last-message",
-                    str(output_path), prompt,
+                    str(output_path), "-",
                 ],
                 cwd=root, check=False, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
                 timeout=timeout_seconds, env=model_environment("codex"),
+                # The prompt travels on stdin, as in the Codex selector. Given as an argument, the child
+                # inherited the caller's stdin and `codex exec` could wait on an open pipe until the timeout.
+                input=prompt,
             )
         except (FileNotFoundError, subprocess.TimeoutExpired) as error:
-            raise SkillAssessmentUnavailable(f"isolated Codex assessment is unavailable: {error}") from error
+            raise _unavailable("codex", executable, error) from error
         if result.returncode != 0:
             detail = result.stderr.strip().splitlines()[-1] if result.stderr.strip() else "Codex exited unsuccessfully"
             raise SkillAssessmentUnavailable(f"isolated Codex assessment is unavailable: {detail}")
@@ -150,10 +178,11 @@ def assess_with_claude(candidate: SkillCandidate, executable: str = "claude", ti
         "--json-schema", schema, prompt,
     ]
     try:
-        result = subprocess.run(command, cwd=tempfile.gettempdir(), check=False, stdout=subprocess.PIPE,
-                                stderr=subprocess.PIPE, text=True, timeout=timeout_seconds, env=model_environment("claude"))
+        result = subprocess.run(command, cwd=tempfile.gettempdir(), check=False, stdin=subprocess.DEVNULL,
+                                stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+                                timeout=timeout_seconds, env=model_environment("claude"))
     except (FileNotFoundError, subprocess.TimeoutExpired) as error:
-        raise SkillAssessmentUnavailable(f"isolated Claude assessment is unavailable: {error}") from error
+        raise _unavailable("claude", executable, error) from error
     if result.returncode != 0:
         raise SkillAssessmentUnavailable("isolated Claude assessment is unavailable")
     try:
@@ -172,10 +201,11 @@ def assess_with_copilot(candidate: SkillCandidate, executable: str = "copilot", 
     command = [executable, "-p", assessment_prompt(candidate), "-s", "--no-ask-user", "--no-custom-instructions",
                "--disable-builtin-mcps", "--no-experimental", "--available-tools="]
     try:
-        result = subprocess.run(command, cwd=tempfile.gettempdir(), check=False, stdout=subprocess.PIPE,
-                                stderr=subprocess.PIPE, text=True, timeout=timeout_seconds, env=environment)
+        result = subprocess.run(command, cwd=tempfile.gettempdir(), check=False, stdin=subprocess.DEVNULL,
+                                stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+                                timeout=timeout_seconds, env=environment)
     except (FileNotFoundError, subprocess.TimeoutExpired) as error:
-        raise SkillAssessmentUnavailable(f"isolated Copilot assessment is unavailable: {error}") from error
+        raise _unavailable("copilot", executable, error) from error
     if result.returncode != 0:
         raise SkillAssessmentUnavailable("isolated Copilot assessment is unavailable")
     try:
