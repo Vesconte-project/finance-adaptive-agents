@@ -46,9 +46,9 @@ made before a dense block of scheduled runs can legitimately stay deferred for h
 Since the Marco 0 engine (installed 2026-10-30, finance-infra #169–#174) the gate is stricter
 and applies to **every** component:
 
-- it refuses to start inside the forbidden windows, with no run active in any pool (nor the
-  weekly Atlas service), when work is scheduled within about 45 minutes, or when the attempt
-  budget (30 min) would cross the start of a forbidden window;
+- it refuses to start inside the forbidden windows, while any run is active in any pool or the
+  weekly Atlas service is running, when work is scheduled within about 45 minutes, or when the
+  attempt budget (30 min) would cross the start of a forbidden window;
 - a deferred request is retried every few minutes but is installed **only inside the supervised
   window** of the release-windows policy. It expires after 24 h with an alert and is never
   forced. A newer request for the same component supersedes it;
@@ -113,7 +113,7 @@ updating them has already had to be reconstructed once. Update them only if you 
 the user has authorised it; otherwise end your report with exactly what needs recording and
 where.
 
-## Environment facts (state as of 2026-09-25, updated 2026-10-30 — confirm, do not rely)
+## Environment facts (recorded 2026-09-25, last changed 2026-12-02 — confirm, do not rely)
 
 Re-check against finance-infra whenever you use one; if any has drifted, fix this section.
 
@@ -138,8 +138,8 @@ Re-check against finance-infra whenever you use one; if any has drifted, fix thi
   bounds what can be installed, provided nothing was applied outside it (host batches are applied
   by hand; check the batch records too). Example, not current state: on 2026-12-02 (`main`
   8e3b418) the latest registered apply was V13, so V14 was not installed and every backend
-  release that needed V14 waited for it. Per Records, record it in a new linked Linear issue
-  and the station's `work result`.
+  release that needed V14 waited for it. Per Records, record such a gap in a new linked Linear
+  issue.
 
 ## Stop conditions
 
