@@ -68,8 +68,8 @@ Also write the one focal element and the one primary action.
 
 ## 2. Questions before words (founder, 2026-12-01)
 
-Before writing any copy, list the reader's questions for the screen (start from the job in
-`docs/product/decision-register.md`) and give each one a **visual encoding**: a chart, mark,
+Before writing any copy, list the reader's questions for the screen (start from the job on the Notion live page
+«Visão · princípios e regras de interface» and the Decisões database) and give each one a **visual encoding**: a chart, mark,
 image or control that answers it at a glance. Copy only labels what the visuals show.
 
 | Reader question | Encoding | Before → after |
