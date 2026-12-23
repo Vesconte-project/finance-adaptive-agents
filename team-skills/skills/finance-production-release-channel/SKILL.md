@@ -1,6 +1,6 @@
 ---
 name: finance-production-release-channel
-description: Organization-private (Vesconte-project). Use when merging to main, deploying, or diagnosing a deploy of a Vesconte-project Finance component to the Finance self-hosted production server (finance-backend, finance-model-registry, finance-data-ops, finance-feature-store, finance-research-orchestrator and its pinned research repositories), or when preparing, applying, or reviewing a host change batch for that server. Not for ordinary feature, test, or docs work in those repositories, and not for same-named repositories outside Vesconte-project.
+description: Organization-private (Vesconte-project). Use when merging to main, deploying, or diagnosing a deploy of a Vesconte-project Finance component to the Finance self-hosted production server (finance-backend, finance-data-ops, finance-feature-store, finance-research-orchestrator and its pinned research repositories), or when preparing, applying, or reviewing a host change batch for that server. Not for ordinary feature, test, or docs work in those repositories, and not for same-named repositories outside Vesconte-project.
 ---
 
 # Finance production release channel
@@ -118,7 +118,7 @@ where.
 Re-check against finance-infra whenever you use one; if any has drifted, fix this section.
 
 - Active release pointer: `/srv/finance/current/<component>`; releases are immutable directories.
-- Components: `backend-api` (finance-backend), `model-registry-api` (finance-model-registry),
+- Components: `backend-api` (finance-backend),
   `prefect-control-plane`, `data-ops-worker`, `finance-jobs-api` (finance-data-ops),
   `feature-store-worker`, `relationship-map-builder` (finance-feature-store), `research-runtime`
   (finance-research-orchestrator). `finance-ml-lab`, `finance-strategy-lab` and
