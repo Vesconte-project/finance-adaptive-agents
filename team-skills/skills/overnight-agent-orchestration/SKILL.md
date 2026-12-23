@@ -1,6 +1,6 @@
 ---
 name: overnight-agent-orchestration
-description: Coordenar vários agentes de implementação sem o dono presente (por exemplo durante a noite), quando o coordenador delega unidades de trabalho, revê e faz merge dentro de uma autorização explícita, gere contas de modelo que esgotam, a carga da máquina, agentes que parecem parados e recursos órfãos, e deixa um relatório para a manhã. As regras de carga, triagem e órfãos valem também com o dono presente. Não para uma tarefa única feita pelo próprio agente nem para decidir autorizações que o dono não deu.
+description: Coordenar vários agentes de implementação sem o dono presente (por exemplo durante a noite), quando o coordenador delega unidades de trabalho, revê e faz merge dentro de uma autorização explícita, gere contas de modelo que esgotam, a carga da máquina, agentes que parecem parados e recursos órfãos, e deixa um relatório para a manhã. Usa também quando o dono te passa a coordenação de um agente que caiu ou ficou sem créditos. As regras de carga, triagem e órfãos valem também com o dono presente. Não para uma tarefa única feita pelo próprio agente nem para decidir autorizações que o dono não deu.
 ---
 
 # Orquestrar agentes de implementação na ausência do dono
@@ -112,6 +112,22 @@ Para cada PR entregue:
 Uma afirmação como "a suite local tem 3 falhas iguais à base" é para confirmar ou anotar, não
 para ignorar.
 
+**Travão nas rondas.** Quando cada ronda de revisão traz casos mais raros do que a anterior, pede um
+caso real medido antes de abrir a seguinte. Exceções: segurança, perda de dados e operações que não
+se desfazem.
+
+**A CI pode ter testado uma junção antiga.** Se um PR falha em testes já corrigidos no `main`, vê o
+que foi testado. No GitHub Actions, `pull_request` testa `refs/pull/<n>/merge`, e repetir a execução
+mantém o SHA antigo. Se um commit novo anula a aprovação da revisão, faz assim sem commit:
+
+1. `git fetch origin main refs/pull/<n>/merge` e compara o primeiro pai da junção com o `main` atual.
+2. Se forem diferentes, fecha e reabre o PR (se a autorização o cobre) e volta a ler.
+3. Só com a junção certa lança a CI por um evento que o workflow ouça (na origem, passar de rascunho
+   a pronto). Confirma no registo de um job o SHA testado.
+
+Visto num repositório, num dia: passar de rascunho a pronto não refez a junção; fechar e reabrir
+refê-la, mas a execução lançada por esse gesto ainda usou a antiga.
+
 Antes de lançar uma unidade que escolhe uma ferramenta, um fornecedor ou um desenho difícil de
 desfazer, aplica a Skill `prior-art-before-design` (ou faz tu essa pesquisa e passa o resultado
 no pedido). A primeira proposta de um agente que raciocina do zero muda muitas vezes depois de
@@ -203,6 +219,16 @@ Relança com uma identidade nova (por exemplo `…/r2`) e diz ao novo agente que
 antiga. Se o agente morto deixou trabalho por gravar, o novo pode lê-lo (diff e ficheiros, só
 leitura), rever e portar o que estiver bem para o seu próprio checkout. Sem registo, usa pelo menos um ramo novo e não reutilizes o diretório do agente morto.
 Lista o que ficou preso no relatório para o dono.
+
+### Assumir a coordenação de um agente que caiu
+
+Só com o papel dado pelo dono. Antes de agir, lê o fio do anterior, as reservas, os PRs e as issues.
+Copia as palavras do dono e os limites, e confirma que a autorização dada ao anterior passa para ti. Separa os agentes vivos dos mortos e diz aos vivos quem coordena agora.
+
+**Continuar o plano herdado é uma decisão nova.** Para cada trabalho aberto, responde: que facto
+medido o justifica, quantas rondas já leva, o que acontece se parar. Sem facto medido, conta os casos
+antes de continuar. Num caso (2026-12) o plano seguiu sem este passo, e só horas depois se viu que
+nenhuma contagem justificava o trabalho aberto.
 
 ## 7. Relatório para o dono
 

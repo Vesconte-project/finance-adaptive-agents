@@ -68,6 +68,7 @@ def test_canonical_skill_catalog_is_safe_and_portable():
         ),
         ("codex-mcp-project-scope", "codex-mcp-project-scope", "active"),
         ("compatibility-ordered-rollout", "compatibility-ordered-rollout", "active"),
+        ("count-cases-before-fixing", "count-cases-before-fixing", "active"),
         ("credential-source-cutovers", "credential-source-cutovers", "active"),
         ("deploy-outcome-visibility", "deploy-outcome-visibility", "active"),
         ("diagnose-host-failures", "diagnose-host-failures", "active"),
@@ -83,6 +84,7 @@ def test_canonical_skill_catalog_is_safe_and_portable():
         ("greenfield-host-setup", "greenfield-host-setup", "active"),
         ("guards-that-pass-blindly", "guards-that-pass-blindly", "active"),
         ("healthchecks-io-job-alerting", "healthchecks-io-job-alerting", "active"),
+        ("heavy-read-query-rewrites", "heavy-read-query-rewrites", "active"),
         ("host-mutation-batches", "host-mutation-batches", "active"),
         ("immutable-deploys-single-host", "immutable-deploys-single-host", "active"),
         (
@@ -98,6 +100,7 @@ def test_canonical_skill_catalog_is_safe_and_portable():
         ("orchestrator-runtime-ops", "orchestrator-runtime-ops", "active"),
         ("organization-resource-authorization", "organization-resource-authorization", "active"),
         ("overnight-agent-orchestration", "overnight-agent-orchestration", "active"),
+        ("pilot-pipeline-retirement", "pilot-pipeline-retirement", "active"),
         (
             "postgres-logical-restore-proofs",
             "postgres-logical-restore-proofs",
@@ -112,6 +115,7 @@ def test_canonical_skill_catalog_is_safe_and_portable():
             "production-faithful-integration-proofs",
             "active",
         ),
+        ("provider-event-date-revisions", "provider-event-date-revisions", "active"),
         (
             "public-projections-of-confidential-data",
             "public-projections-of-confidential-data",
