@@ -80,7 +80,10 @@ O agente delegado não tem o teu histórico. Cada pedido inclui, por esta ordem:
    e páginas de desenho com as secções relevantes.
 2. Estado atual já integrado: números de PR e SHAs de merge. Sem isto o agente refaz ou
    contradiz trabalho feito.
-3. Âmbito numerado, testes exigidos e o que fica de fora.
+3. Âmbito numerado, testes exigidos e o que fica de fora. Se a unidade cria uma tabela, um job, uma
+   agenda, uma flag ou um caminho próprio para um caso, diz também quem já faz isto no código, quem usa
+   essa peça e o que o PR apaga. Em cinco de oito casos de caminhos a mais (2026-12), a issue ou o
+   desenho já pedia a peça à parte.
 4. Regras de coordenação do ambiente. Se houver registo de reservas, checkouts geridos ou
    handoffs, diz qual a chave da unidade e os comandos. Se não houver, pede pelo menos um ramo
    próprio por agente, nada de push para `main`, uma espera pela CI, no máximo duas rondas de

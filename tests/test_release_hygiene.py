@@ -82,6 +82,7 @@ def test_canonical_skill_catalog_is_safe_and_portable():
         ("failure-mode-self-review", "failure-mode-self-review", "active"),
         ("finance-production-release-channel", "finance-production-release-channel", "active"),
         ("greenfield-host-setup", "greenfield-host-setup", "active"),
+        ("grow-the-existing-path", "grow-the-existing-path", "active"),
         ("guards-that-pass-blindly", "guards-that-pass-blindly", "active"),
         ("healthchecks-io-job-alerting", "healthchecks-io-job-alerting", "active"),
         ("heavy-read-query-rewrites", "heavy-read-query-rewrites", "active"),

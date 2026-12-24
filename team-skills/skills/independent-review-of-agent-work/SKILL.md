@@ -51,14 +51,27 @@ relatórios e textos com fontes, a evidência está na referência respetiva.
    autorização para os correr, não assumas resultado: pede-o ao autor, nomeia o consumidor e o
    comando, e põe "consumidor não testado" na lista do que bloqueia. Método em
    `compatibility-ordered-rollout`, se estiver disponível.
-6. **Pergunta pelos modos de falha.** Falha parcial que bloqueia tudo, custo sem trabalho,
+6. **Conta os caminhos.** Se a mudança cria uma tabela, um job, uma agenda, uma flag, uma rota ou uma
+   exceção, responde: quantas formas de fazer isto existem depois do PR, e qual desaparece? Faz tu a
+   procura no código: o nome do dado, o objeto que o representa, views, funções e permissões de
+   escrita. Se antes não havia nenhuma, passa. Uma forma a mais, ou o id de uma conta dentro de uma
+   regra, **bloqueia**: diz o dano (dados que divergem, um defeito corrigido só numa delas). Não bloqueia
+   com uma destas razões escritas: segurança, credenciais ou falhas que um limite não isola; migração com
+   a remoção marcada; duas coisas que mudam por razões diferentes; código que responde a uma pergunta e se
+   apaga sem ser instalado; remendo urgente com a issue da raiz aberta; regra do projeto; decisão
+   registada de quem decide. «É temporário» e «só corre em QA» não chegam. Pede a correção mais pequena, não uma reescrita. Os caminhos repetidos que já existiam ficam
+   em «para saber».
+   Se a mudança mexe numa peça que existia, procura os chamadores e as cópias da regra que ficaram de
+   fora. Vê também o que se perdeu sem o PR o dizer: o que resistia quando só uma parte falhava, um
+   estado que outra origem também escreve, uma aprovação que era de uma pessoa.
+7. **Pergunta pelos modos de falha.** Falha parcial que bloqueia tudo, custo sem trabalho,
    verificação que só prova existência, ausência de dado a fabricar dado, rollback testado e
    passos humanos em falta. Lê cada caminho de erro como se fosse acontecer amanhã.
-7. **Separa o veredito em três listas.** O que **bloqueia** (com o risco concreto e o teste ou
+8. **Separa o veredito em três listas.** O que **bloqueia** (com o risco concreto e o teste ou
    prova que o resolve), o que é **para saber** (limites aceitáveis, documentar) e o que o
    **humano tem de fazer** (credenciais, decisões, quando fazer merge). Termina com uma decisão
    clara: aprovado, aprovado com condições, ou não aprovado e porquê.
-8. **Escreve a mensagem de volta ao autor**, autossuficiente: o identificador revisto, o que está bem
+9. **Escreve a mensagem de volta ao autor**, autossuficiente: o identificador revisto, o que está bem
    numa linha, as correções numeradas com os testes esperados e o que não fazer. Sem pedir
    mais do que o necessário para a decisão.
 
@@ -78,6 +91,7 @@ a ser decisões do dono.
 - Não identifica o objeto nem distingue provas verificadas de afirmações do autor.
 - Omite a base instalada ou PRs paralelos quando influenciam a decisão.
 - Aprova uma mudança de contrato sem dizer que consumidor a lê nem se os testes dele correram.
+- Aprova uma peça nova sem dizer que código já fazia o mesmo.
 - Omite limites de verificação ou passos humanos necessários; se não existirem, diz isso.
 - Repete suites completas sem dizer que mudança ou dúvida nova essa repetição esclarece.
 - Confirma que as citações existem e não diz se sustentam a conclusão.
