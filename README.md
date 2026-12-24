@@ -308,7 +308,7 @@ installs from that checkout, and a session without it starts as before.
 #!/bin/bash
 export HOME="${HOME:-/root}" PATH="${HOME:-/root}/.local/bin:$PATH"
 if [ -d finance-adaptive-agents/.git ]; then
-  uv tool install --quiet --force "git+file://$PWD/finance-adaptive-agents" \
+  uv tool install --quiet --force "$PWD/finance-adaptive-agents" \
     && team-skills setup --only --selector claude \
     || echo "Team Skills were not installed. The session starts without them." >&2
 fi
