@@ -174,6 +174,12 @@ Rules:
   hide it until the alert carries its own. Same failure: counts over a paged list, a
   benchmark named from today's text beside a return from the last test, a plan table that is
   not what the code gates.
+- **When the brief says the reader decides and the site gives no view**, start with no filled
+  example, "popular" mark or default direction. Other tools keep their defaults.
+- **A tool the reader sets keeps their work** (critic review, 2026-12-23): an unfinished second
+  criterion keeps the last valid order. Generated sentences hold for ties ("Same as {n} others").
+  On a phone the first result row is in sight, with direction and period. Terms say how they are
+  calculated.
 - A missing field is a recorded gap (an issue, or the PR when the tracker refuses), not a guess.
 
 ## 6. Copy and finance presentation

@@ -1,6 +1,6 @@
 ---
 name: guards-that-pass-blindly
-description: Rever scanners de segurança ou gates em que um `PASS` pode ocultar inputs obrigatórios não lidos ou não analisados, zero valores extraídos quando eram esperados, ou deteção incompleta de segredos. Não para health checks comuns nem validadores sem esse risco específico.
+description: Rever scanners de segurança, gates ou testes que guardam uma regra (textos, cores ou formas proibidas, paridade entre línguas), quando um `PASS` pode ocultar inputs obrigatórios não lidos ou não analisados, zero itens verificados quando eram esperados, um âmbito mais estreito do que o declarado ou deteção incompleta. Não para health checks comuns nem validadores sem esse risco específico.
 ---
 
 # Um guarda que não vê passa sempre
@@ -9,6 +9,11 @@ O código de um guarda descreve uma intenção. O que interessa é o que ele
 consegue **ler** na máquina onde corre. Entre as duas coisas cabe a falha mais
 perigosa deste tipo de sistema: a verificação que devolve `PASS` porque não
 conseguiu abrir nada.
+
+Se o guarda é um teste que protege uma regra de conteúdo ou de código (uma palavra,
+uma cor, a paridade entre duas línguas), lê
+[references/content-and-rule-guards.md](references/content-and-rule-guards.md) e
+usa o resto só se ele também depender de inputs que pode não conseguir ler.
 
 Exemplo ilustrativo de um scanner de segredos que comparava blobs de um
 repositório com valores de referência protegidos:
@@ -208,6 +213,8 @@ Para distinguir falha de execução de resultado lógico e decidir a consequênc
 - Uma regra de deteção construída com sufixos de nomes.
 - Uma etapa privilegiada cujo privilégio ninguém demonstrou.
 - Um lock com caminho literal diferente do que a outra parte usa.
+- Um ciclo de verificação sobre uma lista filtrada que hoje está vazia.
+- Um guarda provado com uma só forma do erro, ou cuja descrição promete mais pastas do que lê.
 
 ## Quando não aplicar
 

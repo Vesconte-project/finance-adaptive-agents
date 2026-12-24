@@ -11,7 +11,8 @@ cegamente. Uma revisão útil reproduz o que importa, procura o que o autor não
 veredito que diz o que bloqueia, o que é só para saber e o que o humano tem de fazer.
 
 **Evidência.** Revisões de PRs, blocos root e leitores numa plataforma com um único host,
-2026-10. Ver os casos em [references/casos-2026-10.md](references/casos-2026-10.md).
+2026-10. Ver os casos em [references/casos-2026-10.md](references/casos-2026-10.md). Para
+relatórios e textos com fontes, a evidência está na referência respetiva.
 
 ## Método
 
@@ -19,8 +20,11 @@ veredito que diz o que bloqueia, o que é só para saber e o que o humano tem de
    com digest do relatório. Num PR, confirma a base Git; quando a conclusão depende do que
    está instalado, compara também essa versão, se houver evidência disponível.
 2. **Lê o artefacto, não apenas a descrição.** Num PR, lê o diff do código antes dos testes;
-   num relatório, confronta afirmações e fontes. Para blocos e leitores, procura escritas,
-   chamadas de rede, leitura de segredos ou valores confidenciais e o que sai para o ecrã.
+   num relatório, confronta afirmações e fontes. Uma citação exata não prova a conclusão: quando
+   o texto assenta em fontes escritas, lê
+   [references/relatorios-e-fontes.md](references/relatorios-e-fontes.md).
+   Para blocos e leitores, procura escritas, chamadas de rede, leitura de segredos ou valores
+   confidenciais e o que sai para o ecrã.
    Verifica as salvaguardas aplicáveis, como identidade efetiva, transação READ ONLY e saída
    por allowlist. O rótulo "só leitura" não prova segurança nem concede acesso.
 3. **Reproduz as afirmações que decidem.** Executa código candidato apenas num ambiente
@@ -76,6 +80,8 @@ a ser decisões do dono.
 - Aprova uma mudança de contrato sem dizer que consumidor a lê nem se os testes dele correram.
 - Omite limites de verificação ou passos humanos necessários; se não existirem, diz isso.
 - Repete suites completas sem dizer que mudança ou dúvida nova essa repetição esclarece.
+- Confirma que as citações existem e não diz se sustentam a conclusão.
+- Dá uma correção por feita sem procurar a frase antiga nos outros ficheiros.
 
 ## Quando não aplicar
 

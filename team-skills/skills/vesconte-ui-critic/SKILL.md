@@ -163,9 +163,28 @@ before and still break the site: the before can share the same flaw.
    placed in a section's navigation instead of next to the content it changes → 3. Check every
    audience: a row with two tabs for admins can have one for everyone else.
 
-Why (2026-12-02): critics passed a thesis page with two stacked tab rows and an "Alerts" tab that
-collided with the site's Alerts, because each judged one unit against its before and both
-versions had the flaw. See the calibration set.
+**I · Tools the reader sets** (a sort, a filter, weights, a builder). Items 2 to 5 come from one
+independent review of one design, 2026-12-23: critic findings, not founder verdicts. The
+severities are proposed here; that critic gave none.
+
+1. **Blank means blank.** Rule from the brief, not a critic finding: only when the brief says the
+   reader decides and the site gives no view. Then order, direction and weights start empty, with
+   no filled example or "popular" mark → 2, and the way in and the next page do not decide for
+   them. Other tools keep their defaults.
+2. **Test each generated sentence at the edges**: ties, a missing value, a group of one. "Higher
+   than 24.3%" is false when others share the value; use the share strictly below and "Same as
+   {n} others" → 3.
+3. **Half a step never erases a whole one.** Adding a second criterion emptied a valid order. Keep
+   the last valid result until the new criterion is complete, and mark its column "Not counted".
+4. **Measure where the results start** at 390×844. Here it was at 790–840 px with two criteria and
+   915 px with three, so no row was in sight → 3. The action that leads to the result is at least
+   as visible as "Save". The phone result still names direction and period; without them a long
+   bar reads as "good".
+5. **An unknown term gets one line on how it is calculated**, never on which way is better.
+
+Why pass H (2026-12-02): critics passed a thesis page with two stacked tab rows and an "Alerts"
+tab that collided with the site's Alerts, because each judged one unit against its before and
+both versions had the flaw. See the calibration set.
 
 ## 4. Findings
 
