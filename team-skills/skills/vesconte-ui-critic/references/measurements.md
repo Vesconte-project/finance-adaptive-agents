@@ -65,6 +65,19 @@ preferred. A control that only works on tap needs a visible cue on touch.
 
 Any canary found, or the gated endpoint requested for an unentitled reader: severity 4.
 
+## Columns of values
+
+Draw the column with the longest real values, in the site's own font, at 390 and 320 px: a
+six-digit price (`$716,097.32`), a two-letter currency prefix (`HK$1,629.94`), a currency in
+millions. Neighbouring cells that touch cannot be read → 3. In one board these overlapped by 4 px
+at 390 and 10 px at 320, while the author had tested only short currencies (critic finding,
+2026-12-23). Also check the smallest values: two decimals can round a real difference to zero.
+The two ends of a scale printed under a column title read as values of the table; label them or
+move them to the axis.
+
+For each empty cell, ask whether any item can ever fill it. A reason such as "needs more days" on
+a cell that no item can fill is false → 3.
+
 ## Contract truth
 
 For each derived visual, write the source: the response field, or the file and line of the
