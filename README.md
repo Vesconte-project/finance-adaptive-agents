@@ -298,6 +298,26 @@ selector they choose. By default it prepares all four consumers, including ones 
 plugin can later package the same conversational onboarding, but it is optional: the CLI
 remains the cross-agent installation path.
 
+### Claude Code cloud sessions
+
+A cloud session starts on a new machine, so the installation belongs in the setup script of its
+cloud environment. This repository must be one of the repositories of the environment: the script
+installs from that checkout, and a session without it starts as before.
+
+```sh
+#!/bin/bash
+export HOME="${HOME:-/root}" PATH="${HOME:-/root}/.local/bin:$PATH"
+if [ -d finance-adaptive-agents/.git ]; then
+  uv tool install --quiet --force "git+file://$PWD/finance-adaptive-agents" \
+    && team-skills setup --only --selector claude \
+    || echo "Team Skills were not installed. The session starts without them." >&2
+fi
+```
+
+The selector uses the account of the session itself. Agents consult the catalog because the
+description of the onboarding Skill asks them to, so test a change to that description with new
+agents before publishing it.
+
 Set the user-level default semantic selector during setup; it is stored in the person's local
 configuration, never in a repository or lock:
 

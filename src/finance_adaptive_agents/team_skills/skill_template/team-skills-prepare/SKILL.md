@@ -1,6 +1,6 @@
 ---
 name: team-skills-prepare
-description: Use shared team Skills temporarily for a task, or prepare a repository when the user explicitly wants durable local Skill state.
+description: Look up what this team already learned before you plan, change, review or investigate anything in one of its repositories. Load this first, once per task, even when the task looks simple and nobody mentions Skills. It runs one read-only lookup of a few seconds that returns the team's Skills for this exact task, or none. Load it again when the work enters an unfamiliar area. Also use it to install team Skills durably in a repository, or to contribute one, when the user explicitly asks.
 ---
 
 # Route shared team skills
