@@ -43,7 +43,8 @@ age. Pesquisar tudo também é uma forma de não avançar.
    confirmar antes de decidir. Nunca apresentes como fonte uma página que não abriste, nem
    como «confirmado» um limite que não verificaste.
 3. **Põe na mesa pelo menos duas alternativas, sendo uma «adotar o que já existe».** Inclui
-   também a opção mínima (não fazer, ou usar o que o dono já tem).
+   também a opção mínima (não fazer, ou usar o que o dono já tem). Numa plataforma que já existe,
+   procura primeiro no código quem já faz isto e vê se basta alargá-lo.
 4. **Confronta com as restrições do dono**, ditas ou registadas: custo (há plano gratuito?),
    manutenção (quem opera isto daqui a seis meses?), portabilidade (a máquina é temporária?),
    ferramentas que já usa, região e dados pessoais.

@@ -1,6 +1,6 @@
 ---
 name: pilot-pipeline-retirement
-description: Retirar por ordem um piloto, uma pipeline duplicada ou um processo agendado antigo quando outra pipeline já deve fazer o trabalho, sem perder dados, provas nem cobertura. Usa ao planear desligar ou apagar um piloto; ao rever um PR que remove uma agenda, um flow ou um deployment (por exemplo em Prefect); ao decidir o que fazer às linhas que só o piloto gravou; ou quando a pipeline que fica muda de comportamento dias depois de o piloto parar. Não para criar um piloto, migrar um esquema nem retirar um serviço sem dados nem leitores.
+description: Retirar por ordem um piloto, uma pipeline duplicada ou um processo agendado antigo quando outra pipeline já deve fazer o trabalho, sem perder dados, provas nem cobertura. Usa ao planear desligar ou apagar um piloto; ao rever um PR que remove uma agenda, um flow ou um deployment (por exemplo em Prefect); ao decidir o que fazer às linhas que só o piloto gravou; ou quando a pipeline que fica muda de comportamento dias depois de o piloto parar. Não para experimentar algo novo, migrar um esquema nem retirar um serviço sem dados nem leitores.
 ---
 
 # Retirar um piloto por ordem
@@ -65,5 +65,10 @@ não contava.
 
 Um só caso, com um só motor de releases. A primeira integral sem o piloto ainda não tinha sido
 vista. Se o piloto não tem agenda, linhas próprias, leitores, chamadas manuais nem estado partilhado, estes
-passos são demais: segue as regras do repositório. Esta Skill não
-autoriza leituras em produção, instalações, revogação de credenciais nem apagar dados.
+passos são demais: segue as regras do repositório.
+
+Esta Skill só ensina a sair. Um registo de prazos serve para retirar, não para autorizar outro piloto.
+Para experimentar algo novo, usa o caminho oficial: num ramo por integrar, ou integrado e aberto só em QA.
+Método em `grow-the-existing-path`, se estiver disponível.
+
+Esta Skill não autoriza leituras em produção, instalações, revogação de credenciais nem apagar dados.

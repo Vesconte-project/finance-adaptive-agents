@@ -50,6 +50,9 @@ recuperações. Essas ações vão para revisão humana separada, com quem as ex
    consegues explicar porque é que funcionou até àquela data, a causa ainda não está encontrada.
 6. **Corrige a causa, depois considera o sintoma.** A correção principal deve tornar a condição
    inofensiva (resolução correta, streaming, confiar no dado validado). O gatilho pode continuar.
+   Antes de acrescentar uma guarda, lê as correções anteriores do mesmo passo. À segunda falha,
+   procura o contrato que falta, e a correção nova retira a guarda que substitui. Numa pipeline,
+   pelo menos 10 de 24 guardas criadas depois de incidentes causaram outra falha.
    A limpeza de dados e as recuperações são operações à parte e revistas. Acrescenta
    visibilidade, para que a próxima ocorrência não seja silenciosa.
 7. **Prova com o caso real.** Com acesso autorizado, a correção deve demonstrar, contra os dados
