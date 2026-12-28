@@ -70,3 +70,7 @@ age. Pesquisar tudo também é uma forma de não avançar.
 
 Passos reversíveis e locais; tarefas em que o enunciado já fixa a solução; emergências em
 que a mitigação imediata vem antes da escolha definitiva (regista a escolha para depois).
+
+Quando o desenho já está escolhido e falta pagar por um produto, um plano ou um fornecedor em concreto, o
+trabalho é outro: oferta exata, prazo mínimo, custo total e saída. Há uma Skill para isso no catálogo, se
+estiver disponível (`purchase-decision-research`).
