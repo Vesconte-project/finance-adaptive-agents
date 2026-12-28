@@ -1,6 +1,6 @@
 ---
 name: postgres-logical-restore-proofs
-description: Desenhar, rever ou diagnosticar uma prova de restauro de um dump lógico PostgreSQL (pg_dumpall de roles mais pg_dump plain, restaurados por psql numa base descartável, por exemplo num contentor da imagem oficial). Usa ao preparar ou diagnosticar esta prova descartável, incluindo falhas sem causa clara, SIGPIPE no produtor ou reprodução de roles e memberships em PostgreSQL 16 ou posterior. Não para backups físicos (pg_basebackup, WAL) nem para restauros de produção.
+description: Desenhar, rever ou diagnosticar uma prova de restauro de um dump lógico PostgreSQL (pg_dumpall de roles mais pg_dump plain, restaurados por psql numa base descartável, por exemplo num contentor da imagem oficial). Usa ao preparar ou diagnosticar esta prova descartável, incluindo falhas sem causa clara, uma cópia incompleta que passa sem erro, SIGPIPE no produtor ou reprodução de roles e memberships em PostgreSQL 16 ou posterior. Não para backups físicos (pg_basebackup, WAL) nem para restauros de produção.
 ---
 
 # A prova de restauro tem de falhar pela razão certa
@@ -113,6 +113,40 @@ Memberships novas podem expor este desvio sem alteração no código de backup;
   leitura é um erro próprio (por exemplo `role_catalog_read_failed`), não um
   JSON inválido genérico.
 
+## 5. A prova que passa com um dump incompleto
+
+Um dump plain cortado pode restaurar sem erro. Num dump sintético cortado no fim de uma linha (dezembro de
+2026), o `psql` devolveu 0 com 982 801 de 1 638 168 linhas; um filtro que exigia o fim do dump devolveu erro
+no mesmo fluxo. Repetido em pequeno com PostgreSQL 16.16 e `ON_ERROR_STOP=1`:
+
+- cortado no fim de uma linha: saída 0, stderr vazio, linhas a menos, e a tabela sem chave primária, porque o
+  dump cria chaves, índices e restrições depois dos dados;
+- cortado dentro do último valor: saída 0, todas as linhas, e um valor truncado (200 em vez de 2000);
+- cortado antes da última coluna: erro, saída 3.
+
+O exit code do `psql` sozinho não prova o restauro, e a contagem de linhas também não.
+
+- Exige a linha `-- PostgreSQL database dump complete` perto do fim do fluxo. Não exijas que seja a última: em
+  16.16 vem depois dela uma linha `\unrestrict`. O dump de roles do `pg_dumpall` tem outra marca:
+  `-- PostgreSQL database cluster dump complete`. Confirma em dumps inteiros da tua versão.
+- Exige o estado de saída de **cada** parte do pipe: leitura do armazenamento, descompressão, filtro, `psql`.
+- Compara chaves, índices e restrições com o que o schema declara. Dá pela falta do fim mesmo quando ninguém
+  sabe quantas linhas deviam lá estar.
+- Compara contagens com uma origem que não seja o próprio dump: um registo feito à hora da cópia, ou um
+  mínimo por tabela com a sua data. Não exijas igualdade se a origem continuou a mudar.
+- A verificação rápida de um repositório de backup pode não ver um byte trocado. Num teste com um bit
+  alterado só a leitura dos dados da cópia o apanhou.
+
+O que falta sem dar erro, num dump de roles sem passwords mais uma base:
+
+- **Passwords das roles.** Podem ficar com LOGIN e sem password, e um serviço que entra com password não entra.
+- **Outras bases do mesmo cluster**, e os grants e definições ao nível da base que o comando usado não inclui.
+- **O que os scripts de primeiro arranque criam.** Se o diretório de dados já está inicializado, a imagem
+  oficial salta-os. Uma segunda base criada só por um desses scripts não apareceu.
+- **Tudo o que não é a base**: ficheiros, configuração, segredos.
+
+Escreve essa lista no resultado da prova. «A cópia restaura» e «o serviço arranca com ela» são duas provas.
+
 ## Ordem de diagnóstico
 
 1. Quanto tempo viveu o contentor e o que mostram os eventos disponíveis e
@@ -151,3 +185,4 @@ subprocessos de um projeto.
   de produção.
 - `cloudflare-r2-backups-and-bucket-lock`: falhas do lado do armazenamento.
 - `guards-that-pass-blindly`: uma prova que conta linhas e não roles passa sem ver.
+- `first-install-from-a-copy`: quando a cópia vai dar origem a uma instalação nova.

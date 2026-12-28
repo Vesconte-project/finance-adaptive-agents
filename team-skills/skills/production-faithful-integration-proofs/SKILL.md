@@ -35,6 +35,12 @@ lê [references/evidence-through-transformations.md](references/evidence-through
 Mapeia a observação até à decisão e liga a saída real do produtor ao consumidor real:
 um teste isolado de rejeição não prova que essa rejeição chegou ao gate final.
 
+## Dizer quão forte é a prova
+
+Quando escreves o relatório de uma prova, juntas resultados de várias, ou alguém vai decidir com base em
+«testado», lê [references/escada-de-prova.md](references/escada-de-prova.md). Marca cada afirmação como lida,
+corrida ou suposta, com o degrau onde correu, e põe a diferença do laboratório ao lado dela.
+
 ## Antes de concluir, confirma as dimensões
 
 Se a decisão depende de um instalador empacotado ou de um consumidor com outra

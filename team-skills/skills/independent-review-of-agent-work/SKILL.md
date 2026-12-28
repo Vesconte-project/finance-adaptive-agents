@@ -95,6 +95,7 @@ a ser decisões do dono.
 - Omite limites de verificação ou passos humanos necessários; se não existirem, diz isso.
 - Repete suites completas sem dizer que mudança ou dúvida nova essa repetição esclarece.
 - Confirma que as citações existem e não diz se sustentam a conclusão.
+- Dá por verificada uma síntese porque os estudos de onde saiu já o estavam.
 - Dá uma correção por feita sem procurar a frase antiga nos outros ficheiros.
 
 ## Quando não aplicar
