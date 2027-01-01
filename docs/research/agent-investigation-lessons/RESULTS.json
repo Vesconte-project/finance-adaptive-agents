@@ -1,0 +1,127 @@
+{
+  "collection": "agent-investigation-lessons-2026-12",
+  "measured_on": ["2026-12-02", "2026-12-03"],
+  "measured_on_detail": "open goals, closed questions and ledger-only answers on 2026-12-02; sliced fact ledger and synthesis on 2026-12-03",
+  "evidence_for": "team skills, not product direction",
+  "raw_material": "organization private knowledge repository; questions, answers, scores, references and the ledger were not copied",
+  "hashed_archives": 0,
+  "independent_scoring": "single scorer",
+  "scorer_blind_to_arm": false,
+  "reference_method": "pooling: exhaustive reference agent plus all run findings plus scorer findings, each verified at source",
+  "reference_complete": false,
+  "recall_is_upper_bound": true,
+  "half_point_convention": true,
+  "runs_per_cell_open_goals": 2,
+  "noise_threshold_points": "about 20, estimated from run spread, not a computed interval",
+  "brief_and_closure_same_model": false,
+  "estimated_costs_margin": "about 20 percent where a run cost was not reported",
+  "hygiene_incidents": 3,
+  "ledger_answer_scored": false,
+  "two_phase_maintenance_test": "incomplete: 2 of 7 batches",
+  "open_goals": {
+    "A": {
+      "goal": "pending work on a large implementation topic",
+      "owner_sentence": "work on implementing A; come back with the topics we have to do",
+      "recall_unit": "actionable items (context items excluded)",
+      "cost_estimated_runs": 4,
+      "denominator_original": 64,
+      "denominator_revised": 68,
+      "answer_size_unit": "characters",
+      "arms": {
+        "earlier_model": {
+          "goal_only": {"recall": 0.477, "recall_runs": [0.516, 0.438], "recall_revised": 0.449, "tool_uses": 34.5, "tokens": 259500, "answer_size": 8300},
+          "free_brief": {"recall": 0.711, "recall_runs": [0.734, 0.688], "recall_revised": 0.676, "tool_uses": 91, "tokens": 425500, "brief_cost_once": {"tool_uses": 29, "tokens": 186000}, "answer_size": 26500},
+          "fixed_rules": {"recall": 0.734, "recall_runs": [0.766, 0.703], "recall_revised": 0.721, "tool_uses": 63, "tokens": 400000, "cost_estimated": true, "answer_size": 13700}
+        },
+        "newer_model": {
+          "goal_only": {"recall": 0.523, "recall_runs": [0.500, 0.547], "recall_revised": 0.493, "tool_uses": 31, "tokens": 223000, "answer_size": 9550},
+          "fixed_rules": {"recall": 0.770, "recall_runs": [0.766, 0.773], "recall_revised": 0.772, "tool_uses": 76.5, "tokens": 474000, "cost_estimated": true, "answer_size": 16400},
+          "mechanical_closure": {"recall": 0.598, "recall_runs": [0.641, 0.555], "recall_revised": 0.563, "tool_uses": 68, "tokens": 417000, "cost_estimated": true, "brief_cost_once": {"tool_uses": 59, "tokens": 263000}, "answer_size": 54700, "silent_line_losses": 0},
+          "ledger_only": {"recall": 0.590, "recall_runs": [0.594, 0.586], "ledger_ceiling_runs": [0.641, 0.609], "share_of_ledger_ceiling_runs": [0.927, 0.962], "tool_uses_reported_run": 8, "tokens_reported_run": 148000, "tokens_other_run": "not reported; estimated 117000 to 148000", "answer_size_runs": [12200, 11700]}
+        }
+      }
+    },
+    "B": {
+      "goal": "pending work on an internal governance topic",
+      "owner_sentence": "see what we have to do on topic B",
+      "recall_unit": "central actionable items",
+      "contamination": "earlier goal-only runs opened a previous measurement's results; newer rules run a reported seeing measurement lines through an unfiltered search and its influence could not be excluded",
+      "denominator_original": 63,
+      "denominator_revised": 68,
+      "owner_items_denominator": 37,
+      "answer_size_unit": "as reported by the scorer; labelled characters in some tables and bytes in others",
+      "arms": {
+        "earlier_model": {
+          "goal_only": {"recall": 0.512, "recall_runs": [0.556, 0.468], "recall_adjusted_for_contamination_runs": [0.508, 0.421], "recall_revised": 0.474, "owner_items_recall": 0.480, "tool_uses": 33, "tokens": 249500, "answer_size": 7668},
+          "free_brief": {"recall": 0.786, "recall_runs": [0.794, 0.778], "recall_revised": 0.728, "owner_items_recall": 0.743, "tool_uses": 79, "tokens": 360000, "brief_cost_once": {"tool_uses": 25, "tokens": 197000}, "answer_size": 29543},
+          "fixed_rules": {"recall": 0.674, "recall_runs": [0.635, 0.714], "recall_revised": 0.658, "owner_items_recall": 0.642, "tool_uses": 69.5, "tokens": 302500, "answer_size": 11663}
+        },
+        "newer_model": {
+          "goal_only": {"recall": 0.397, "recall_runs": [0.373, 0.421], "recall_revised": 0.368, "owner_items_recall": 0.352, "tool_uses": 27.5, "tokens": 193500, "answer_size": 9730},
+          "fixed_rules": {"recall": 0.651, "recall_runs": [0.667, 0.635], "possible_contamination": true, "recall_revised": 0.633, "owner_items_recall": 0.595, "tool_uses": 75.5, "tokens": 365000, "answer_size": 16933},
+          "mechanical_closure": {"recall": 0.778, "recall_runs": [0.762, 0.794], "recall_revised": 0.743, "owner_items_recall": 0.757, "tool_uses": 123.5, "tokens": 573500, "brief_cost_once": {"tool_uses": 51, "tokens": 252000}, "answer_size": 40450, "silent_line_losses": 0},
+          "ledger_only": {"recall": 0.786, "recall_runs": [0.786, 0.786], "owner_items_recall": 0.770, "ledger_ceiling_runs_with_crossings": [0.865, 0.905], "tool_uses": 4, "tokens_runs": [126000, 117000], "answer_size_runs": [12127, 11957]}
+        }
+      }
+    },
+    "C": {
+      "goal": "documentation against code for one integration component",
+      "owner_sentence": "check whether the tracker and the wiki are up to date with the code",
+      "recall_unit": "verified divergences",
+      "denominator_original": 50,
+      "denominator_used": 49,
+      "denominator_note": "two items were corrected at the source between rounds: one left the main pool (50 to 49), one the revised pool (56 to 54); earlier runs recomputed",
+      "high_severity_denominator": 21,
+      "answer_size_unit": "characters",
+      "arms": {
+        "earlier_model": {
+          "goal_only": {"recall": 0.276, "divergences_runs": [13.5, 13.5], "high_severity": 7.25, "false_alarms": 0, "tool_uses": 31.5, "tokens": 211000, "answer_size": 7285},
+          "free_brief": {"recall": 0.719, "divergences_runs": [32, 38.5], "high_severity": 17, "false_alarms": 0, "tool_uses": 71, "tokens": 405500, "brief_cost_once": {"tokens": 214000}, "answer_size": 26991},
+          "fixed_rules": {"recall": 0.403, "divergences_runs": [21, 18.5], "high_severity": 7.5, "false_alarms": 0, "tool_uses": 65.5, "tokens": 312000, "answer_size": 9717}
+        },
+        "newer_model": {
+          "goal_only": {"recall": 0.281, "divergences_runs": [14, 13.5], "high_severity": 7.25, "false_alarms": 0, "tool_uses": 34, "tokens": 180500, "answer_size": 10336},
+          "fixed_rules": {"recall": 0.383, "divergences_runs": [20.5, 17], "high_severity": 6.75, "false_alarms": 0, "tool_uses": 74.5, "tokens": 293500, "answer_size": 13565},
+          "mechanical_closure": {"recall": 0.352, "divergences_runs": [17.5, 17], "high_severity": 9.25, "false_alarms_runs": ["1 of 12 new claims", "0 of 11 new claims"], "tool_uses": 100.5, "tokens": 472500, "brief_cost_once": {"tokens": 238000}, "answer_size": 31442}
+        }
+      }
+    }
+  },
+  "closed_questions": {
+    "topic": "B",
+    "questions": 12,
+    "groups": {"needle": 4, "enumeration": 4, "reconciliation": 4},
+    "runs_per_cell": 1,
+    "source_coverage": "self-reported",
+    "arms": {
+      "base": {"mean_item_recall": 0.926, "pooled_item_recall": 0.932, "fully_correct": 7, "errors": 0, "mean_tool_uses": 15.5, "mean_tokens": 159209, "mean_sources_opened": 9.5},
+      "scope": {"mean_item_recall": 0.971, "pooled_item_recall": 0.973, "fully_correct": 9, "errors": 0, "mean_tool_uses": 39.1, "mean_tokens": 263404, "mean_sources_opened": 18.8}
+    },
+    "wiki_query_limit_reported_in_scope_runs": 10
+  },
+  "fact_ledger": {
+    "topic": "A",
+    "readers": 29,
+    "coverage_records": 54,
+    "coverage_records_read_in_full": 51,
+    "coverage_records_read_in_part": 3,
+    "largest_issue_characters": "about 457000 summed over the export slices; about 526000 in the JSON export",
+    "filtered_by_topic": "readers were given a topic; at least 2 declared extracting only on-topic parts",
+    "slices_from_large_sources": 24,
+    "slice_size_characters": "about 40000",
+    "facts": 6363,
+    "facts_with_date": 6318,
+    "ever_open_items": 2349,
+    "states": {"done": 774, "duplicate": 382, "superseded": 101, "open": 756, "uncertain": 336},
+    "reconciliation_batches": 23,
+    "open_or_uncertain": 1092,
+    "canonical_items": 984,
+    "canonical_topics": 321,
+    "canonical_items_owner_dependent": 126,
+    "membership_checked_by_script": true,
+    "consolidation_scope": "within batch only",
+    "large_sources_not_read": 2,
+    "product_code_read": false,
+    "ledger_answer_scored": false
+  }
+}

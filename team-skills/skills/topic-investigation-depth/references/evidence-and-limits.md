@@ -38,6 +38,12 @@ This is a narrow lesson supported by one concrete failure and its recovery. The 
 
 The procedure applies to topics with distributed external planning context. It does not justify exhaustive research for self-contained tasks, reading unrelated history, or treating every hyperlink as a prerequisite. It also does not prescribe a particular integration, API field name or retrieval depth across environments.
 
-The candidate assessment required removing a company-specific designation and narrowing activation to distributed planning topics. The package therefore retains an organization-only catalog audience while describing an organization-independent practice.
+The candidate assessment required removing a company-specific designation and narrowing activation to distributed planning topics. The package is therefore published for the shared catalog audience, not as an organization-only Skill, and describes an organization-independent practice.
+
+## 2026-12 goal-survey measurement
+
+The one-sentence-goal procedure in [goal-surveys.md](goal-surveys.md) rests on a separate, later measurement, which that reference reports with its numbers. It compared a goal given alone with the same goal plus written investigation rules. Its scope is narrow: one organization, two open goals, two runs per variant, one scorer, and reference lists built by pooling an exhaustive agent with every run's findings. Percentages are ceilings against that pooled reference, and differences below about 20 points between variants are noise. It measured rules given in the prompt, not this Skill's discovery or activation, and it does not show whether the failure described above would recur.
+
+## Proposed validation
 
 A useful later exercise would supply an issue with paginated comments, a project with separate summary and planning body, an oversized wiki log, and a linked specification for work without its own issue. Check whether the investigator finds the existing order, discloses unread material and corrects unsupported claims before proposing phases. Contrast that with a self-contained conversion-script request, which should not activate this Skill. These are proposed validation exercises, not reported successful tests.
